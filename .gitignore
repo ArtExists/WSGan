@@ -1,0 +1,13 @@
+# Never commit large datasets, checkpoints, or python caches
+data/
+*.mat
+*.pt
+*.pth
+*.ckpt
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+.DS_Store
+

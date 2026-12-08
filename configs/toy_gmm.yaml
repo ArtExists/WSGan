@@ -1,0 +1,33 @@
+experiment_id: phase1_toy_gmm
+dataset: toy_gmm
+seeds: [0, 1, 2]
+toy:
+  n_families: 4
+  n_species_per_family: 3
+  dim: 64
+  delta1: 6.0
+  delta2: 1.2
+  sigma0: 0.25
+  n_train_per_class: 400
+  n_eval_per_class: 300
+diffusion:
+  T: 1000
+  num_steps: 50
+  guidance_scale_oracle: 0.15
+  guidance_scale_mlp: 0.0
+model:
+  hidden_dim: 256
+  n_blocks: 3
+  time_dim: 64
+  attr_emb_dim: 64
+  p_uncond: 0.1
+  lr: 5.0e-4
+  batch_size: 256
+  epochs: 400
+  ema_decay: 0.995
+split_time:
+  n_grid: 30
+  delta: 0.05
+  e_com_restarts: 12
+  e_com_max_points: 32
+t_h_grid: [100, 200, 350, 500, 600, 700, 780, 850, 910, 960, 980]
