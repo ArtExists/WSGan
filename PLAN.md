@@ -90,7 +90,7 @@ Diffusion models decide coarse class identity before fine identity: at high nois
 - The score is exact (a closed-form mixture score), so no network is needed for the oracle. Also train the same MLP denoiser to check that learned and exact behaviour agree.
 - Hold out 1 species per family as unseen. Train the conditional denoiser on the seen species only.
 - **Measure:** the analytic split times (where the noised family/species components overlap; compute the TV or classification accuracy from the exact posteriors); the E-cls and E-com estimates; and the unseen-species sample quality (W2 distance to the true unseen Gaussian) versus t_h for all trunks.
-- **Gate:** the W2-versus-t_h curve for T-real and T-gauss has its minimum near the analytic species split, and beats T-noise. If not, debug before touching the real data.
+- **Gate:** for the learned denoiser, the W2-versus-t_h curve for T-real and T-gauss has its minimum near the analytic species split and beats T-noise in a paired test across seeds (Wilcoxon, at least 10 seeds), with the denoiser trained to convergence (the gap must be re-measured at a larger training budget to confirm it does not vanish). The oracle panel is expected to show a plateau near T-noise rather than a strong U-shape, since a perfect score needs no warm start; its role is to show the cost of handing over too late (high W2 for t_h << t_a). If not, debug before touching the real data.
 
 ## 7. Phases, gates and rough timing
 
@@ -164,4 +164,3 @@ Write tests first for: forward-noise mean and variance; a DDIM round trip on the
 - **Kaggle time limits:** keep each run under ~1 h, checkpoint everything, and resume from checkpoints.
 - **Tuning leakage:** asserts in the code; the final configs are frozen in git before the test runs.
 - **A reviewer says "this is HGAN with diffusion":** the answer is the α-mix ablation, plus H2, where the predicted handover lands at the empirical optimum without tuning, plus the inductive setting. If H2 fails (the optimum is far from t_a), the novelty argument is weak. Treat that as part of the kill criterion.
-

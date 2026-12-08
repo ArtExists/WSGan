@@ -5,33 +5,62 @@ import hashlib
 import json
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional
+from typing import Any, Dict, Iterable, Optional, Sequence, Union
 import numpy as np
 import torch
 
 
+def nearest_seen_sibling_by_mean(
+    target_mean: np.ndarray,
+    seen_means_by_class: Dict[int, np.ndarray],
+) -> int:
+    """Return the seen class ID whose mean is closest in L2 distance to `target_mean`."""
+    best_cid = None
+    best_dist = float("inf")
+    for cid in sorted(seen_means_by_class.keys()):
+        dist = float(np.linalg.norm(target_mean - seen_means_by_class[cid]))
+        if dist < best_dist:
+            best_dist = dist
+            best_cid = int(cid)
+    if best_cid is None:
+        raise ValueError("seen_means_by_class must not be empty.")
+    return best_cid
+
+
 @torch.no_grad()
 def sibling_capture_rate(
-    x_synth: torch.Tensor,
+    x_generated: torch.Tensor,
     seen_classifier: torch.nn.Module,
-    src_y: Optional[torch.Tensor] = None,
+    src_y: Optional[Union[torch.Tensor, np.ndarray, int]] = None,
     trunk_seen_classes: Optional[Iterable[int]] = None,
+    seen_classes: Optional[Sequence[int]] = None,
 ) -> Dict[str, float]:
-    """Compute sibling capture diagnostics using a seen-only classifier.
+    """Compute sibling capture diagnostics on GENERATED outputs (at t=0).
 
-    - `exact_source_capture`: share assigned to the exact seen class `src_y` each
-      trunk sample came from (applicable to T-real / T-real-sim).
-    - `ancestor_capture`: share assigned to any seen descendant of the trunk
-      ancestor `trunk_seen_classes`.
+    - `exact_source_capture`: fraction of generated samples assigned by the
+      seen-only classifier to `src_y` (per-sample source sibling for T-real,
+      or nearest seen sibling by mean for T-gauss / T-noise).
+    - `ancestor_capture`: fraction assigned to any class in `trunk_seen_classes`.
     """
     device = next(seen_classifier.parameters()).device
-    logits = seen_classifier(x_synth.to(device))
-    preds = torch.argmax(logits, dim=-1).cpu().numpy()
+    logits = seen_classifier(x_generated.to(device))
+
+    if seen_classes is not None:
+        seen_arr = np.array(list(seen_classes), dtype=np.int64)
+        sub_logits = logits[:, seen_arr]
+        preds = seen_arr[torch.argmax(sub_logits, dim=-1).cpu().numpy()]
+    else:
+        preds = torch.argmax(logits, dim=-1).cpu().numpy()
 
     out: Dict[str, float] = {}
     if src_y is not None:
-        src_np = src_y.detach().cpu().numpy()
-        out["exact_source_capture"] = float(np.mean(preds == src_np))
+        if isinstance(src_y, (int, np.integer)):
+            target_np = np.full(preds.shape, int(src_y), dtype=np.int64)
+        elif isinstance(src_y, torch.Tensor):
+            target_np = src_y.detach().cpu().numpy().astype(np.int64)
+        else:
+            target_np = np.asarray(src_y, dtype=np.int64)
+        out["exact_source_capture"] = float(np.mean(preds == target_np))
     if trunk_seen_classes is not None:
         allowed = set(int(c) for c in trunk_seen_classes)
         out["ancestor_capture"] = float(np.mean([int(p) in allowed for p in preds]))
@@ -94,4 +123,3 @@ def log_experiment_result(
         if write_header:
             writer.writeheader()
         writer.writerow(row)
-
