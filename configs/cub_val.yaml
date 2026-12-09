@@ -1,0 +1,29 @@
+experiment_id: phase2_cub_val_train
+dataset: CUB
+mode: val
+seeds: [0]
+diffusion:
+  T: 1000
+  num_steps: 50
+model:
+  hidden_dim: 1024
+  n_blocks: 4
+  time_dim: 128
+  attr_emb_dim: 256
+  dropout: 0.0
+  p_uncond: 0.1
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 512
+  epochs: 1500
+  ema_decay: 0.999
+  eval_every: 50
+eval_t_noise:
+  guidance_scales: [0.0, 1.0, 2.0, 4.0]
+  n_per_class: [100, 300]
+  clf_epochs: 60
+  clf_lr: 1.0e-3
+  clf_batch_size: 256
+  clf_weight_decay: 1.0e-4
+checkpoint_dir: data/checkpoints
+

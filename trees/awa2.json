@@ -1,0 +1,525 @@
+{
+  "nodes": {
+    "root": {
+      "parent": null,
+      "depth": 0
+    },
+    "order_Artiodactyla": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Bovidae": {
+      "parent": "order_Artiodactyla",
+      "depth": 2
+    },
+    "genus_Antilope": {
+      "parent": "family_Bovidae",
+      "depth": 3
+    },
+    "antelope": {
+      "parent": "genus_Antilope",
+      "depth": 4
+    },
+    "order_Carnivora": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Ursidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Ursus": {
+      "parent": "family_Ursidae",
+      "depth": 3
+    },
+    "grizzly+bear": {
+      "parent": "genus_Ursus",
+      "depth": 4
+    },
+    "order_Cetacea": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Delphinidae": {
+      "parent": "order_Cetacea",
+      "depth": 2
+    },
+    "genus_Orcinus": {
+      "parent": "family_Delphinidae",
+      "depth": 3
+    },
+    "killer+whale": {
+      "parent": "genus_Orcinus",
+      "depth": 4
+    },
+    "order_Rodentia": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Castoridae": {
+      "parent": "order_Rodentia",
+      "depth": 2
+    },
+    "genus_Castor": {
+      "parent": "family_Castoridae",
+      "depth": 3
+    },
+    "beaver": {
+      "parent": "genus_Castor",
+      "depth": 4
+    },
+    "family_Canidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Canis": {
+      "parent": "family_Canidae",
+      "depth": 3
+    },
+    "dalmatian": {
+      "parent": "genus_Canis",
+      "depth": 4
+    },
+    "family_Felidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Felis": {
+      "parent": "family_Felidae",
+      "depth": 3
+    },
+    "persian+cat": {
+      "parent": "genus_Felis",
+      "depth": 4
+    },
+    "order_Perissodactyla": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Equidae": {
+      "parent": "order_Perissodactyla",
+      "depth": 2
+    },
+    "genus_Equus": {
+      "parent": "family_Equidae",
+      "depth": 3
+    },
+    "horse": {
+      "parent": "genus_Equus",
+      "depth": 4
+    },
+    "german+shepherd": {
+      "parent": "genus_Canis",
+      "depth": 4
+    },
+    "family_Balaenopteridae": {
+      "parent": "order_Cetacea",
+      "depth": 2
+    },
+    "genus_Balaenoptera": {
+      "parent": "family_Balaenopteridae",
+      "depth": 3
+    },
+    "blue+whale": {
+      "parent": "genus_Balaenoptera",
+      "depth": 4
+    },
+    "siamese+cat": {
+      "parent": "genus_Felis",
+      "depth": 4
+    },
+    "family_Mephitidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Mephitis": {
+      "parent": "family_Mephitidae",
+      "depth": 3
+    },
+    "skunk": {
+      "parent": "genus_Mephitis",
+      "depth": 4
+    },
+    "order_Eulipotyphla": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Talpidae": {
+      "parent": "order_Eulipotyphla",
+      "depth": 2
+    },
+    "genus_Talpa": {
+      "parent": "family_Talpidae",
+      "depth": 3
+    },
+    "mole": {
+      "parent": "genus_Talpa",
+      "depth": 4
+    },
+    "genus_Panthera": {
+      "parent": "family_Felidae",
+      "depth": 3
+    },
+    "tiger": {
+      "parent": "genus_Panthera",
+      "depth": 4
+    },
+    "family_Hippopotamidae": {
+      "parent": "order_Artiodactyla",
+      "depth": 2
+    },
+    "genus_Hippopotamus": {
+      "parent": "family_Hippopotamidae",
+      "depth": 3
+    },
+    "hippopotamus": {
+      "parent": "genus_Hippopotamus",
+      "depth": 4
+    },
+    "leopard": {
+      "parent": "genus_Panthera",
+      "depth": 4
+    },
+    "family_Cervidae": {
+      "parent": "order_Artiodactyla",
+      "depth": 2
+    },
+    "genus_Alces": {
+      "parent": "family_Cervidae",
+      "depth": 3
+    },
+    "moose": {
+      "parent": "genus_Alces",
+      "depth": 4
+    },
+    "order_Primates": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Atelidae": {
+      "parent": "order_Primates",
+      "depth": 2
+    },
+    "genus_Ateles": {
+      "parent": "family_Atelidae",
+      "depth": 3
+    },
+    "spider+monkey": {
+      "parent": "genus_Ateles",
+      "depth": 4
+    },
+    "genus_Megaptera": {
+      "parent": "family_Balaenopteridae",
+      "depth": 3
+    },
+    "humpback+whale": {
+      "parent": "genus_Megaptera",
+      "depth": 4
+    },
+    "order_Proboscidea": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Elephantidae": {
+      "parent": "order_Proboscidea",
+      "depth": 2
+    },
+    "genus_Elephas": {
+      "parent": "family_Elephantidae",
+      "depth": 3
+    },
+    "elephant": {
+      "parent": "genus_Elephas",
+      "depth": 4
+    },
+    "family_Hominidae": {
+      "parent": "order_Primates",
+      "depth": 2
+    },
+    "genus_Gorilla": {
+      "parent": "family_Hominidae",
+      "depth": 3
+    },
+    "gorilla": {
+      "parent": "genus_Gorilla",
+      "depth": 4
+    },
+    "genus_Bos": {
+      "parent": "family_Bovidae",
+      "depth": 3
+    },
+    "ox": {
+      "parent": "genus_Bos",
+      "depth": 4
+    },
+    "genus_Vulpes": {
+      "parent": "family_Canidae",
+      "depth": 3
+    },
+    "fox": {
+      "parent": "genus_Vulpes",
+      "depth": 4
+    },
+    "genus_Ovis": {
+      "parent": "family_Bovidae",
+      "depth": 3
+    },
+    "sheep": {
+      "parent": "genus_Ovis",
+      "depth": 4
+    },
+    "family_Phocidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Phoca": {
+      "parent": "family_Phocidae",
+      "depth": 3
+    },
+    "seal": {
+      "parent": "genus_Phoca",
+      "depth": 4
+    },
+    "genus_Pan": {
+      "parent": "family_Hominidae",
+      "depth": 3
+    },
+    "chimpanzee": {
+      "parent": "genus_Pan",
+      "depth": 4
+    },
+    "family_Cricetidae": {
+      "parent": "order_Rodentia",
+      "depth": 2
+    },
+    "genus_Mesocricetus": {
+      "parent": "family_Cricetidae",
+      "depth": 3
+    },
+    "hamster": {
+      "parent": "genus_Mesocricetus",
+      "depth": 4
+    },
+    "family_Sciuridae": {
+      "parent": "order_Rodentia",
+      "depth": 2
+    },
+    "genus_Sciurus": {
+      "parent": "family_Sciuridae",
+      "depth": 3
+    },
+    "squirrel": {
+      "parent": "genus_Sciurus",
+      "depth": 4
+    },
+    "family_Rhinocerotidae": {
+      "parent": "order_Perissodactyla",
+      "depth": 2
+    },
+    "genus_Rhinoceros": {
+      "parent": "family_Rhinocerotidae",
+      "depth": 3
+    },
+    "rhinoceros": {
+      "parent": "genus_Rhinoceros",
+      "depth": 4
+    },
+    "order_Lagomorpha": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Leporidae": {
+      "parent": "order_Lagomorpha",
+      "depth": 2
+    },
+    "genus_Oryctolagus": {
+      "parent": "family_Leporidae",
+      "depth": 3
+    },
+    "rabbit": {
+      "parent": "genus_Oryctolagus",
+      "depth": 4
+    },
+    "order_Chiroptera": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_Vespertilionidae": {
+      "parent": "order_Chiroptera",
+      "depth": 2
+    },
+    "genus_Myotis": {
+      "parent": "family_Vespertilionidae",
+      "depth": 3
+    },
+    "bat": {
+      "parent": "genus_Myotis",
+      "depth": 4
+    },
+    "family_Giraffidae": {
+      "parent": "order_Artiodactyla",
+      "depth": 2
+    },
+    "genus_Giraffa": {
+      "parent": "family_Giraffidae",
+      "depth": 3
+    },
+    "giraffe": {
+      "parent": "genus_Giraffa",
+      "depth": 4
+    },
+    "wolf": {
+      "parent": "genus_Canis",
+      "depth": 4
+    },
+    "chihuahua": {
+      "parent": "genus_Canis",
+      "depth": 4
+    },
+    "family_Muridae": {
+      "parent": "order_Rodentia",
+      "depth": 2
+    },
+    "genus_Rattus": {
+      "parent": "family_Muridae",
+      "depth": 3
+    },
+    "rat": {
+      "parent": "genus_Rattus",
+      "depth": 4
+    },
+    "family_Mustelidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Mustela": {
+      "parent": "family_Mustelidae",
+      "depth": 3
+    },
+    "weasel": {
+      "parent": "genus_Mustela",
+      "depth": 4
+    },
+    "genus_Lutra": {
+      "parent": "family_Mustelidae",
+      "depth": 3
+    },
+    "otter": {
+      "parent": "genus_Lutra",
+      "depth": 4
+    },
+    "genus_Bubalus": {
+      "parent": "family_Bovidae",
+      "depth": 3
+    },
+    "buffalo": {
+      "parent": "genus_Bubalus",
+      "depth": 4
+    },
+    "zebra": {
+      "parent": "genus_Equus",
+      "depth": 4
+    },
+    "genus_Ailuropoda": {
+      "parent": "family_Ursidae",
+      "depth": 3
+    },
+    "giant+panda": {
+      "parent": "genus_Ailuropoda",
+      "depth": 4
+    },
+    "genus_Cervus": {
+      "parent": "family_Cervidae",
+      "depth": 3
+    },
+    "deer": {
+      "parent": "genus_Cervus",
+      "depth": 4
+    },
+    "genus_Lynx": {
+      "parent": "family_Felidae",
+      "depth": 3
+    },
+    "bobcat": {
+      "parent": "genus_Lynx",
+      "depth": 4
+    },
+    "family_Suidae": {
+      "parent": "order_Artiodactyla",
+      "depth": 2
+    },
+    "genus_Sus": {
+      "parent": "family_Suidae",
+      "depth": 3
+    },
+    "pig": {
+      "parent": "genus_Sus",
+      "depth": 4
+    },
+    "lion": {
+      "parent": "genus_Panthera",
+      "depth": 4
+    },
+    "genus_Mus": {
+      "parent": "family_Muridae",
+      "depth": 3
+    },
+    "mouse": {
+      "parent": "genus_Mus",
+      "depth": 4
+    },
+    "polar+bear": {
+      "parent": "genus_Ursus",
+      "depth": 4
+    },
+    "collie": {
+      "parent": "genus_Canis",
+      "depth": 4
+    },
+    "family_Odobenidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Odobenus": {
+      "parent": "family_Odobenidae",
+      "depth": 3
+    },
+    "walrus": {
+      "parent": "genus_Odobenus",
+      "depth": 4
+    },
+    "family_Procyonidae": {
+      "parent": "order_Carnivora",
+      "depth": 2
+    },
+    "genus_Procyon": {
+      "parent": "family_Procyonidae",
+      "depth": 3
+    },
+    "raccoon": {
+      "parent": "genus_Procyon",
+      "depth": 4
+    },
+    "cow": {
+      "parent": "genus_Bos",
+      "depth": 4
+    },
+    "genus_Tursiops": {
+      "parent": "family_Delphinidae",
+      "depth": 3
+    },
+    "dolphin": {
+      "parent": "genus_Tursiops",
+      "depth": 4
+    }
+  },
+  "metadata": {
+    "source": "Biological taxonomy (Order -> Family -> Genus -> Species), awaiting user review",
+    "counts": {
+      "orders": 10,
+      "families": 27,
+      "genera": 40,
+      "species": 50
+    }
+  }
+}

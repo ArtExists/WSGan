@@ -55,12 +55,14 @@ class FeatureDenoiserMLP(nn.Module):
         time_dim: int = 128,
         attr_emb_dim: int = 256,
         dropout: float = 0.0,
+        use_x_skip: bool = True,
     ) -> None:
         super().__init__()
         self.feature_dim = feature_dim
         self.attr_dim = attr_dim
         self.time_dim = time_dim
         self.attr_emb_dim = attr_emb_dim
+        self.use_x_skip = use_x_skip
 
         self.attr_mlp = nn.Sequential(
             nn.Linear(attr_dim, attr_emb_dim),
@@ -77,6 +79,13 @@ class FeatureDenoiserMLP(nn.Module):
         self.out_norm = nn.LayerNorm(hidden_dim)
         self.out_act = nn.SiLU()
         self.out_proj = nn.Linear(hidden_dim, feature_dim)
+        if self.use_x_skip:
+            # Time-gated identity skip prevents rank-bottleneck collapse when hidden_dim < feature_dim.
+            self.t_skip_gate = nn.Sequential(
+                nn.Linear(time_dim, 64),
+                nn.SiLU(),
+                nn.Linear(64, 1),
+            )
 
     def forward(
         self,
@@ -102,5 +111,8 @@ class FeatureDenoiserMLP(nn.Module):
         for block in self.blocks:
             h = block(h)
         h = self.out_act(self.out_norm(h))
-        return self.out_proj(h)
+        out = self.out_proj(h)
+        if self.use_x_skip:
+            out = self.t_skip_gate(t_emb) * x_t + out
+        return out
 

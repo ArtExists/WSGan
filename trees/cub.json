@@ -1,0 +1,1505 @@
+{
+  "nodes": {
+    "root": {
+      "parent": null,
+      "depth": 0
+    },
+    "order_1": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_1": {
+      "parent": "order_1",
+      "depth": 2
+    },
+    "genus_1": {
+      "parent": "family_1",
+      "depth": 3
+    },
+    "002.Laysan_Albatross": {
+      "parent": "genus_1",
+      "depth": 4
+    },
+    "genus_2": {
+      "parent": "family_1",
+      "depth": 3
+    },
+    "003.Sooty_Albatross": {
+      "parent": "genus_2",
+      "depth": 4
+    },
+    "order_3": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_4": {
+      "parent": "order_3",
+      "depth": 2
+    },
+    "genus_7": {
+      "parent": "family_4",
+      "depth": 3
+    },
+    "005.Crested_Auklet": {
+      "parent": "genus_7",
+      "depth": 4
+    },
+    "007.Parakeet_Auklet": {
+      "parent": "genus_7",
+      "depth": 4
+    },
+    "order_4": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_7": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_21": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "010.Red_winged_Blackbird": {
+      "parent": "genus_21",
+      "depth": 4
+    },
+    "genus_20": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "011.Rusty_Blackbird": {
+      "parent": "genus_20",
+      "depth": 4
+    },
+    "genus_22": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "012.Yellow_headed_Blackbird": {
+      "parent": "genus_22",
+      "depth": 4
+    },
+    "genus_23": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "013.Bobolink": {
+      "parent": "genus_23",
+      "depth": 4
+    },
+    "family_8": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_28": {
+      "parent": "family_8",
+      "depth": 3
+    },
+    "015.Lazuli_Bunting": {
+      "parent": "genus_28",
+      "depth": 4
+    },
+    "016.Painted_Bunting": {
+      "parent": "genus_28",
+      "depth": 4
+    },
+    "genus_29": {
+      "parent": "family_8",
+      "depth": 3
+    },
+    "017.Cardinal": {
+      "parent": "genus_29",
+      "depth": 4
+    },
+    "family_9": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_32": {
+      "parent": "family_9",
+      "depth": 3
+    },
+    "018.Spotted_Catbird": {
+      "parent": "genus_32",
+      "depth": 4
+    },
+    "family_13": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_43": {
+      "parent": "family_13",
+      "depth": 3
+    },
+    "019.Gray_Catbird": {
+      "parent": "genus_43",
+      "depth": 4
+    },
+    "family_20": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_71": {
+      "parent": "family_20",
+      "depth": 3
+    },
+    "020.Yellow_breasted_Chat": {
+      "parent": "genus_71",
+      "depth": 4
+    },
+    "family_10": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_33": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "021.Eastern_Towhee": {
+      "parent": "genus_33",
+      "depth": 4
+    },
+    "order_5": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_28": {
+      "parent": "order_5",
+      "depth": 2
+    },
+    "genus_95": {
+      "parent": "family_28",
+      "depth": 3
+    },
+    "022.Chuck_will_Widow": {
+      "parent": "genus_95",
+      "depth": 4
+    },
+    "order_6": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_29": {
+      "parent": "order_6",
+      "depth": 2
+    },
+    "genus_96": {
+      "parent": "family_29",
+      "depth": 3
+    },
+    "024.Red_faced_Cormorant": {
+      "parent": "genus_96",
+      "depth": 4
+    },
+    "025.Pelagic_Cormorant": {
+      "parent": "genus_96",
+      "depth": 4
+    },
+    "genus_24": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "026.Bronzed_Cowbird": {
+      "parent": "genus_24",
+      "depth": 4
+    },
+    "027.Shiny_Cowbird": {
+      "parent": "genus_24",
+      "depth": 4
+    },
+    "family_11": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_35": {
+      "parent": "family_11",
+      "depth": 3
+    },
+    "028.Brown_Creeper": {
+      "parent": "genus_35",
+      "depth": 4
+    },
+    "family_12": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_36": {
+      "parent": "family_12",
+      "depth": 3
+    },
+    "030.Fish_Crow": {
+      "parent": "genus_36",
+      "depth": 4
+    },
+    "order_2": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_3": {
+      "parent": "order_2",
+      "depth": 2
+    },
+    "genus_5": {
+      "parent": "family_3",
+      "depth": 3
+    },
+    "032.Mangrove_Cuckoo": {
+      "parent": "genus_5",
+      "depth": 4
+    },
+    "family_15": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_51": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "039.Least_Flycatcher": {
+      "parent": "genus_51",
+      "depth": 4
+    },
+    "genus_54": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "040.Olive_sided_Flycatcher": {
+      "parent": "genus_54",
+      "depth": 4
+    },
+    "genus_52": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "041.Scissor_tailed_Flycatcher": {
+      "parent": "genus_52",
+      "depth": 4
+    },
+    "genus_55": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "042.Vermilion_Flycatcher": {
+      "parent": "genus_55",
+      "depth": 4
+    },
+    "family_30": {
+      "parent": "order_6",
+      "depth": 2
+    },
+    "genus_97": {
+      "parent": "family_30",
+      "depth": 3
+    },
+    "044.Frigatebird": {
+      "parent": "genus_97",
+      "depth": 4
+    },
+    "family_2": {
+      "parent": "order_1",
+      "depth": 2
+    },
+    "genus_3": {
+      "parent": "family_2",
+      "depth": 3
+    },
+    "045.Northern_Fulmar": {
+      "parent": "genus_3",
+      "depth": 4
+    },
+    "order_8": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_32": {
+      "parent": "order_8",
+      "depth": 2
+    },
+    "genus_104": {
+      "parent": "family_32",
+      "depth": 3
+    },
+    "046.Gadwall": {
+      "parent": "genus_104",
+      "depth": 4
+    },
+    "family_14": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_48": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "047.American_Goldfinch": {
+      "parent": "genus_48",
+      "depth": 4
+    },
+    "genus_50": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "048.European_Goldfinch": {
+      "parent": "genus_50",
+      "depth": 4
+    },
+    "order_9": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_33": {
+      "parent": "order_9",
+      "depth": 2
+    },
+    "genus_108": {
+      "parent": "family_33",
+      "depth": 3
+    },
+    "050.Eared_Grebe": {
+      "parent": "genus_108",
+      "depth": 4
+    },
+    "genus_109": {
+      "parent": "family_33",
+      "depth": 3
+    },
+    "052.Pied_billed_Grebe": {
+      "parent": "genus_109",
+      "depth": 4
+    },
+    "054.Blue_Grosbeak": {
+      "parent": "genus_28",
+      "depth": 4
+    },
+    "genus_47": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "055.Evening_Grosbeak": {
+      "parent": "genus_47",
+      "depth": 4
+    },
+    "genus_49": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "056.Pine_Grosbeak": {
+      "parent": "genus_49",
+      "depth": 4
+    },
+    "genus_31": {
+      "parent": "family_8",
+      "depth": 3
+    },
+    "057.Rose_breasted_Grosbeak": {
+      "parent": "genus_31",
+      "depth": 4
+    },
+    "genus_10": {
+      "parent": "family_4",
+      "depth": 3
+    },
+    "058.Pigeon_Guillemot": {
+      "parent": "genus_10",
+      "depth": 4
+    },
+    "family_5": {
+      "parent": "order_3",
+      "depth": 2
+    },
+    "genus_11": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "059.California_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "060.Glaucous_winged_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "061.Heermann_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "062.Herring_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "genus_18": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "063.Ivory_Gull": {
+      "parent": "genus_18",
+      "depth": 4
+    },
+    "064.Ring_billed_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "065.Slaty_backed_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "order_10": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_34": {
+      "parent": "order_10",
+      "depth": 2
+    },
+    "genus_111": {
+      "parent": "family_34",
+      "depth": 3
+    },
+    "067.Anna_Hummingbird": {
+      "parent": "genus_111",
+      "depth": 4
+    },
+    "genus_112": {
+      "parent": "family_34",
+      "depth": 3
+    },
+    "068.Ruby_throated_Hummingbird": {
+      "parent": "genus_112",
+      "depth": 4
+    },
+    "genus_113": {
+      "parent": "family_34",
+      "depth": 3
+    },
+    "069.Rufous_Hummingbird": {
+      "parent": "genus_113",
+      "depth": 4
+    },
+    "genus_114": {
+      "parent": "family_34",
+      "depth": 3
+    },
+    "070.Green_Violetear": {
+      "parent": "genus_114",
+      "depth": 4
+    },
+    "family_6": {
+      "parent": "order_3",
+      "depth": 2
+    },
+    "genus_19": {
+      "parent": "family_6",
+      "depth": 3
+    },
+    "071.Long_tailed_Jaeger": {
+      "parent": "genus_19",
+      "depth": 4
+    },
+    "genus_37": {
+      "parent": "family_12",
+      "depth": 3
+    },
+    "073.Blue_Jay": {
+      "parent": "genus_37",
+      "depth": 4
+    },
+    "genus_39": {
+      "parent": "family_12",
+      "depth": 3
+    },
+    "074.Florida_Jay": {
+      "parent": "genus_39",
+      "depth": 4
+    },
+    "genus_38": {
+      "parent": "family_12",
+      "depth": 3
+    },
+    "075.Green_Jay": {
+      "parent": "genus_38",
+      "depth": 4
+    },
+    "genus_34": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "076.Dark_eyed_Junco": {
+      "parent": "genus_34",
+      "depth": 4
+    },
+    "077.Tropical_Kingbird": {
+      "parent": "genus_52",
+      "depth": 4
+    },
+    "078.Gray_Kingbird": {
+      "parent": "genus_52",
+      "depth": 4
+    },
+    "order_11": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_35": {
+      "parent": "order_11",
+      "depth": 2
+    },
+    "genus_116": {
+      "parent": "family_35",
+      "depth": 3
+    },
+    "080.Green_Kingfisher": {
+      "parent": "genus_116",
+      "depth": 4
+    },
+    "genus_117": {
+      "parent": "family_35",
+      "depth": 3
+    },
+    "081.Pied_Kingfisher": {
+      "parent": "genus_117",
+      "depth": 4
+    },
+    "genus_115": {
+      "parent": "family_35",
+      "depth": 3
+    },
+    "082.Ringed_Kingfisher": {
+      "parent": "genus_115",
+      "depth": 4
+    },
+    "family_27": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_122": {
+      "parent": "family_27",
+      "depth": 3
+    },
+    "085.Horned_Lark": {
+      "parent": "genus_122",
+      "depth": 4
+    },
+    "genus_107": {
+      "parent": "family_32",
+      "depth": 3
+    },
+    "087.Mallard": {
+      "parent": "genus_107",
+      "depth": 4
+    },
+    "genus_26": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "088.Western_Meadowlark": {
+      "parent": "genus_26",
+      "depth": 4
+    },
+    "genus_106": {
+      "parent": "family_32",
+      "depth": 3
+    },
+    "089.Hooded_Merganser": {
+      "parent": "genus_106",
+      "depth": 4
+    },
+    "genus_105": {
+      "parent": "family_32",
+      "depth": 3
+    },
+    "090.Red_breasted_Merganser": {
+      "parent": "genus_105",
+      "depth": 4
+    },
+    "genus_120": {
+      "parent": "family_28",
+      "depth": 3
+    },
+    "092.Nighthawk": {
+      "parent": "genus_120",
+      "depth": 4
+    },
+    "genus_40": {
+      "parent": "family_12",
+      "depth": 3
+    },
+    "093.Clark_Nutcracker": {
+      "parent": "genus_40",
+      "depth": 4
+    },
+    "family_16": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_57": {
+      "parent": "family_16",
+      "depth": 3
+    },
+    "094.White_breasted_Nuthatch": {
+      "parent": "genus_57",
+      "depth": 4
+    },
+    "genus_25": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "097.Orchard_Oriole": {
+      "parent": "genus_25",
+      "depth": 4
+    },
+    "family_17": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_58": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "099.Ovenbird": {
+      "parent": "genus_58",
+      "depth": 4
+    },
+    "order_13": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_37": {
+      "parent": "order_13",
+      "depth": 2
+    },
+    "genus_121": {
+      "parent": "family_37",
+      "depth": 3
+    },
+    "100.Brown_Pelican": {
+      "parent": "genus_121",
+      "depth": 4
+    },
+    "family_19": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_70": {
+      "parent": "family_19",
+      "depth": 3
+    },
+    "104.American_Pipit": {
+      "parent": "genus_70",
+      "depth": 4
+    },
+    "105.Whip_poor_Will": {
+      "parent": "genus_95",
+      "depth": 4
+    },
+    "genus_8": {
+      "parent": "family_4",
+      "depth": 3
+    },
+    "106.Horned_Puffin": {
+      "parent": "genus_8",
+      "depth": 4
+    },
+    "107.Common_Raven": {
+      "parent": "genus_36",
+      "depth": 4
+    },
+    "108.White_necked_Raven": {
+      "parent": "genus_36",
+      "depth": 4
+    },
+    "genus_59": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "109.American_Redstart": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_6": {
+      "parent": "family_3",
+      "depth": 3
+    },
+    "110.Geococcyx": {
+      "parent": "genus_6",
+      "depth": 4
+    },
+    "family_21": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_72": {
+      "parent": "family_21",
+      "depth": 3
+    },
+    "111.Loggerhead_Shrike": {
+      "parent": "genus_72",
+      "depth": 4
+    },
+    "family_22": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_73": {
+      "parent": "family_22",
+      "depth": 3
+    },
+    "113.Baird_Sparrow": {
+      "parent": "genus_73",
+      "depth": 4
+    },
+    "genus_76": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "115.Brewer_Sparrow": {
+      "parent": "genus_76",
+      "depth": 4
+    },
+    "116.Chipping_Sparrow": {
+      "parent": "genus_76",
+      "depth": 4
+    },
+    "117.Clay_colored_Sparrow": {
+      "parent": "genus_76",
+      "depth": 4
+    },
+    "genus_74": {
+      "parent": "family_22",
+      "depth": 3
+    },
+    "118.House_Sparrow": {
+      "parent": "genus_74",
+      "depth": 4
+    },
+    "genus_77": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "120.Fox_Sparrow": {
+      "parent": "genus_77",
+      "depth": 4
+    },
+    "genus_82": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "122.Harris_Sparrow": {
+      "parent": "genus_82",
+      "depth": 4
+    },
+    "genus_78": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "123.Henslow_Sparrow": {
+      "parent": "genus_78",
+      "depth": 4
+    },
+    "124.Le_Conte_Sparrow": {
+      "parent": "genus_78",
+      "depth": 4
+    },
+    "genus_79": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "125.Lincoln_Sparrow": {
+      "parent": "genus_79",
+      "depth": 4
+    },
+    "126.Nelson_Sharp_tailed_Sparrow": {
+      "parent": "genus_78",
+      "depth": 4
+    },
+    "genus_80": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "127.Savannah_Sparrow": {
+      "parent": "genus_80",
+      "depth": 4
+    },
+    "128.Seaside_Sparrow": {
+      "parent": "genus_78",
+      "depth": 4
+    },
+    "129.Song_Sparrow": {
+      "parent": "genus_79",
+      "depth": 4
+    },
+    "genus_81": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "131.Vesper_Sparrow": {
+      "parent": "genus_81",
+      "depth": 4
+    },
+    "132.White_crowned_Sparrow": {
+      "parent": "genus_82",
+      "depth": 4
+    },
+    "133.White_throated_Sparrow": {
+      "parent": "genus_82",
+      "depth": 4
+    },
+    "family_23": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_83": {
+      "parent": "family_23",
+      "depth": 3
+    },
+    "134.Cape_Glossy_Starling": {
+      "parent": "genus_83",
+      "depth": 4
+    },
+    "family_24": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_85": {
+      "parent": "family_24",
+      "depth": 3
+    },
+    "136.Barn_Swallow": {
+      "parent": "genus_85",
+      "depth": 4
+    },
+    "genus_86": {
+      "parent": "family_24",
+      "depth": 3
+    },
+    "137.Cliff_Swallow": {
+      "parent": "genus_86",
+      "depth": 4
+    },
+    "genus_30": {
+      "parent": "family_8",
+      "depth": 3
+    },
+    "139.Scarlet_Tanager": {
+      "parent": "genus_30",
+      "depth": 4
+    },
+    "140.Summer_Tanager": {
+      "parent": "genus_30",
+      "depth": 4
+    },
+    "genus_12": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "141.Artic_Tern": {
+      "parent": "genus_12",
+      "depth": 4
+    },
+    "genus_14": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "142.Black_Tern": {
+      "parent": "genus_14",
+      "depth": 4
+    },
+    "genus_15": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "143.Caspian_Tern": {
+      "parent": "genus_15",
+      "depth": 4
+    },
+    "144.Common_Tern": {
+      "parent": "genus_12",
+      "depth": 4
+    },
+    "genus_16": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "145.Elegant_Tern": {
+      "parent": "genus_16",
+      "depth": 4
+    },
+    "146.Forsters_Tern": {
+      "parent": "genus_12",
+      "depth": 4
+    },
+    "148.Green_tailed_Towhee": {
+      "parent": "genus_33",
+      "depth": 4
+    },
+    "genus_44": {
+      "parent": "family_13",
+      "depth": 3
+    },
+    "149.Brown_Thrasher": {
+      "parent": "genus_44",
+      "depth": 4
+    },
+    "genus_45": {
+      "parent": "family_13",
+      "depth": 3
+    },
+    "150.Sage_Thrasher": {
+      "parent": "genus_45",
+      "depth": 4
+    },
+    "family_25": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_88": {
+      "parent": "family_25",
+      "depth": 3
+    },
+    "151.Black_capped_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "152.Blue_headed_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "153.Philadelphia_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "154.Red_eyed_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "155.Warbling_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "157.Yellow_throated_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "158.Bay_breasted_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_61": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "159.Black_and_white_Warbler": {
+      "parent": "genus_61",
+      "depth": 4
+    },
+    "160.Black_throated_Blue_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_67": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "161.Blue_winged_Warbler": {
+      "parent": "genus_67",
+      "depth": 4
+    },
+    "genus_63": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "162.Canada_Warbler": {
+      "parent": "genus_63",
+      "depth": 4
+    },
+    "164.Cerulean_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "167.Hooded_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_60": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "168.Kentucky_Warbler": {
+      "parent": "genus_60",
+      "depth": 4
+    },
+    "169.Magnolia_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "170.Mourning_Warbler": {
+      "parent": "genus_60",
+      "depth": 4
+    },
+    "171.Myrtle_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_62": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "172.Nashville_Warbler": {
+      "parent": "genus_62",
+      "depth": 4
+    },
+    "173.Orange_crowned_Warbler": {
+      "parent": "genus_62",
+      "depth": 4
+    },
+    "174.Palm_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "175.Pine_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "176.Prairie_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_65": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "177.Prothonotary_Warbler": {
+      "parent": "genus_65",
+      "depth": 4
+    },
+    "genus_66": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "178.Swainson_Warbler": {
+      "parent": "genus_66",
+      "depth": 4
+    },
+    "179.Tennessee_Warbler": {
+      "parent": "genus_62",
+      "depth": 4
+    },
+    "genus_64": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "181.Worm_eating_Warbler": {
+      "parent": "genus_64",
+      "depth": 4
+    },
+    "182.Yellow_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "genus_68": {
+      "parent": "family_17",
+      "depth": 3
+    },
+    "184.Louisiana_Waterthrush": {
+      "parent": "genus_68",
+      "depth": 4
+    },
+    "order_7": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_31": {
+      "parent": "order_7",
+      "depth": 2
+    },
+    "genus_100": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "188.Pileated_Woodpecker": {
+      "parent": "genus_100",
+      "depth": 4
+    },
+    "genus_101": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "189.Red_bellied_Woodpecker": {
+      "parent": "genus_101",
+      "depth": 4
+    },
+    "genus_102": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "190.Red_cockaded_Woodpecker": {
+      "parent": "genus_102",
+      "depth": 4
+    },
+    "191.Red_headed_Woodpecker": {
+      "parent": "genus_101",
+      "depth": 4
+    },
+    "genus_103": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "192.Downy_Woodpecker": {
+      "parent": "genus_103",
+      "depth": 4
+    },
+    "family_26": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_89": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "193.Bewick_Wren": {
+      "parent": "genus_89",
+      "depth": 4
+    },
+    "genus_90": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "194.Cactus_Wren": {
+      "parent": "genus_90",
+      "depth": 4
+    },
+    "genus_91": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "195.Carolina_Wren": {
+      "parent": "genus_91",
+      "depth": 4
+    },
+    "genus_92": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "196.House_Wren": {
+      "parent": "genus_92",
+      "depth": 4
+    },
+    "genus_93": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "198.Rock_Wren": {
+      "parent": "genus_93",
+      "depth": 4
+    },
+    "199.Winter_Wren": {
+      "parent": "genus_92",
+      "depth": 4
+    },
+    "200.Common_Yellowthroat": {
+      "parent": "genus_60",
+      "depth": 4
+    },
+    "001.Black_footed_Albatross": {
+      "parent": "genus_1",
+      "depth": 4
+    },
+    "genus_4": {
+      "parent": "family_3",
+      "depth": 3
+    },
+    "004.Groove_billed_Ani": {
+      "parent": "genus_4",
+      "depth": 4
+    },
+    "006.Least_Auklet": {
+      "parent": "genus_7",
+      "depth": 4
+    },
+    "genus_9": {
+      "parent": "family_4",
+      "depth": 3
+    },
+    "008.Rhinoceros_Auklet": {
+      "parent": "genus_9",
+      "depth": 4
+    },
+    "009.Brewer_Blackbird": {
+      "parent": "genus_20",
+      "depth": 4
+    },
+    "014.Indigo_Bunting": {
+      "parent": "genus_28",
+      "depth": 4
+    },
+    "023.Brandt_Cormorant": {
+      "parent": "genus_96",
+      "depth": 4
+    },
+    "029.American_Crow": {
+      "parent": "genus_36",
+      "depth": 4
+    },
+    "031.Black_billed_Cuckoo": {
+      "parent": "genus_5",
+      "depth": 4
+    },
+    "033.Yellow_billed_Cuckoo": {
+      "parent": "genus_5",
+      "depth": 4
+    },
+    "genus_41": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "034.Gray_crowned_Rosy_Finch": {
+      "parent": "genus_41",
+      "depth": 4
+    },
+    "genus_46": {
+      "parent": "family_14",
+      "depth": 3
+    },
+    "035.Purple_Finch": {
+      "parent": "genus_46",
+      "depth": 4
+    },
+    "genus_98": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "036.Northern_Flicker": {
+      "parent": "genus_98",
+      "depth": 4
+    },
+    "037.Acadian_Flycatcher": {
+      "parent": "genus_51",
+      "depth": 4
+    },
+    "genus_56": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "038.Great_Crested_Flycatcher": {
+      "parent": "genus_56",
+      "depth": 4
+    },
+    "043.Yellow_bellied_Flycatcher": {
+      "parent": "genus_51",
+      "depth": 4
+    },
+    "genus_27": {
+      "parent": "family_7",
+      "depth": 3
+    },
+    "049.Boat_tailed_Grackle": {
+      "parent": "genus_27",
+      "depth": 4
+    },
+    "051.Horned_Grebe": {
+      "parent": "genus_108",
+      "depth": 4
+    },
+    "genus_110": {
+      "parent": "family_33",
+      "depth": 3
+    },
+    "053.Western_Grebe": {
+      "parent": "genus_110",
+      "depth": 4
+    },
+    "066.Western_Gull": {
+      "parent": "genus_11",
+      "depth": 4
+    },
+    "072.Pomarine_Jaeger": {
+      "parent": "genus_19",
+      "depth": 4
+    },
+    "079.Belted_Kingfisher": {
+      "parent": "genus_115",
+      "depth": 4
+    },
+    "genus_118": {
+      "parent": "family_35",
+      "depth": 3
+    },
+    "083.White_breasted_Kingfisher": {
+      "parent": "genus_118",
+      "depth": 4
+    },
+    "genus_13": {
+      "parent": "family_4",
+      "depth": 3
+    },
+    "084.Red_legged_Kittiwake": {
+      "parent": "genus_13",
+      "depth": 4
+    },
+    "order_12": {
+      "parent": "root",
+      "depth": 1
+    },
+    "family_36": {
+      "parent": "order_12",
+      "depth": 2
+    },
+    "genus_119": {
+      "parent": "family_36",
+      "depth": 3
+    },
+    "086.Pacific_Loon": {
+      "parent": "genus_119",
+      "depth": 4
+    },
+    "genus_42": {
+      "parent": "family_13",
+      "depth": 3
+    },
+    "091.Mockingbird": {
+      "parent": "genus_42",
+      "depth": 4
+    },
+    "095.Baltimore_Oriole": {
+      "parent": "genus_25",
+      "depth": 4
+    },
+    "096.Hooded_Oriole": {
+      "parent": "genus_25",
+      "depth": 4
+    },
+    "098.Scott_Oriole": {
+      "parent": "genus_25",
+      "depth": 4
+    },
+    "101.White_Pelican": {
+      "parent": "genus_121",
+      "depth": 4
+    },
+    "102.Western_Wood_Pewee": {
+      "parent": "genus_54",
+      "depth": 4
+    },
+    "genus_53": {
+      "parent": "family_15",
+      "depth": 3
+    },
+    "103.Sayornis": {
+      "parent": "genus_53",
+      "depth": 4
+    },
+    "112.Great_Grey_Shrike": {
+      "parent": "genus_72",
+      "depth": 4
+    },
+    "genus_75": {
+      "parent": "family_10",
+      "depth": 3
+    },
+    "114.Black_throated_Sparrow": {
+      "parent": "genus_75",
+      "depth": 4
+    },
+    "119.Field_Sparrow": {
+      "parent": "genus_76",
+      "depth": 4
+    },
+    "121.Grasshopper_Sparrow": {
+      "parent": "genus_78",
+      "depth": 4
+    },
+    "130.Tree_Sparrow": {
+      "parent": "genus_74",
+      "depth": 4
+    },
+    "genus_84": {
+      "parent": "family_24",
+      "depth": 3
+    },
+    "135.Bank_Swallow": {
+      "parent": "genus_84",
+      "depth": 4
+    },
+    "genus_87": {
+      "parent": "family_24",
+      "depth": 3
+    },
+    "138.Tree_Swallow": {
+      "parent": "genus_87",
+      "depth": 4
+    },
+    "genus_17": {
+      "parent": "family_5",
+      "depth": 3
+    },
+    "147.Least_Tern": {
+      "parent": "genus_17",
+      "depth": 4
+    },
+    "156.White_eyed_Vireo": {
+      "parent": "genus_88",
+      "depth": 4
+    },
+    "163.Cape_May_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "165.Chestnut_sided_Warbler": {
+      "parent": "genus_59",
+      "depth": 4
+    },
+    "166.Golden_winged_Warbler": {
+      "parent": "genus_67",
+      "depth": 4
+    },
+    "180.Wilson_Warbler": {
+      "parent": "genus_63",
+      "depth": 4
+    },
+    "183.Northern_Waterthrush": {
+      "parent": "genus_68",
+      "depth": 4
+    },
+    "family_18": {
+      "parent": "order_4",
+      "depth": 2
+    },
+    "genus_69": {
+      "parent": "family_18",
+      "depth": 3
+    },
+    "185.Bohemian_Waxwing": {
+      "parent": "genus_69",
+      "depth": 4
+    },
+    "186.Cedar_Waxwing": {
+      "parent": "genus_69",
+      "depth": 4
+    },
+    "genus_99": {
+      "parent": "family_31",
+      "depth": 3
+    },
+    "187.American_Three_toed_Woodpecker": {
+      "parent": "genus_99",
+      "depth": 4
+    },
+    "genus_94": {
+      "parent": "family_26",
+      "depth": 3
+    },
+    "197.Marsh_Wren": {
+      "parent": "genus_94",
+      "depth": 4
+    }
+  },
+  "metadata": {
+    "source": "Chen et al., ACM MM 2018 (HCPLab-SYSU/HSE 4-level hierarchy)",
+    "counts": {
+      "orders": 13,
+      "families": 37,
+      "genera": 122,
+      "species": 200
+    }
+  }
+}
