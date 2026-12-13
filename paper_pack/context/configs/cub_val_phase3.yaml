@@ -1,0 +1,23 @@
+experiment_id: phase3_cub_val
+dataset: CUB
+mode: val
+tree: trees/cub.json
+train_config: configs/cub_val.yaml   # denoiser + classifier settings, checkpoint location
+seeds: [0]
+split_time:
+  n_grid: 30
+  delta: 0.05
+  delta_sensitivity: [0.02, 0.05, 0.10]
+  probe_max_iter: 300
+  e_cls_noise_draws: 3     # average the probe over 3 forward-noise draws
+  e_cls_null_z: 1.645      # threshold = chance + max(delta, 1.645 * SE of a chance-level probe)
+  e_com_grid: 20
+  e_com_restarts: 12
+  e_com_decided: 11
+  e_com_max_points: 60
+sweep:
+  trunks: [T-real, T-gauss]
+  t_scales: [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+  guidance_scales: [0.0, 1.0, 2.0, 4.0]
+  n_per_class: [100, 300, 1000]
+  t_abs_grid: [100, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950, 980]

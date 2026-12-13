@@ -1,0 +1,31 @@
+experiment_id: phase3_awa2_val_n3000_train
+dataset: AWA2
+mode: val
+seeds: [0]
+diffusion:
+  T: 1000
+  num_steps: 50
+model:
+  hidden_dim: 1024
+  n_blocks: 4
+  time_dim: 128
+  attr_emb_dim: 256
+  dropout: 0.0
+  p_uncond: 0.1
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 512
+  epochs: 2000
+  save_epochs: [800, 1200, 1600, 2000]   # val H was still rising at 1500 in run v5
+  select_checkpoint: val_h   # pick the epoch with best pure-noise H on validation classes
+  ema_decay: 0.999
+  eval_every: 50
+eval_t_noise:
+  guidance_scales: [0.0, 1.0, 2.0, 4.0]
+  n_per_class: [300, 1000, 3000]   # v5: best AWA2 results all sat at N=1000, the old grid top
+  clf_epochs: 60
+  clf_lr: 1.0e-3
+  clf_batch_size: 256
+  clf_weight_decay: 1.0e-4
+checkpoint_dir: data/checkpoints
+

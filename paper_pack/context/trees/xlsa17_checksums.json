@@ -1,0 +1,26 @@
+{
+  "CUB/res101.mat": {
+    "size": 96995981,
+    "sha256": "9a97c71951f9ac9f5c3708e6e55386e53f3d433289ed5e87a18b4af2a1a0fca1"
+  },
+  "CUB/att_splits.mat": {
+    "size": 496618,
+    "sha256": "f9784218c4b0a037ca80f2c99c82df678445118e43627b1e81ab570ce99c7650"
+  },
+  "AWA2/res101.mat": {
+    "size": 310966408,
+    "sha256": "3592d2002a4e2d7ea4ef19069f9c35b8ad86c5e1a43b2d30257eba7018fd6dfa"
+  },
+  "AWA2/att_splits.mat": {
+    "size": 156278,
+    "sha256": "dfe0e4f26ef5debaa77eff823a9316ac110e9b809b70d19c72dd11404f7be357"
+  },
+  "SUN/res101.mat": {
+    "size": 119990777,
+    "sha256": "f511e7280b28316312b0ddfa1f43a0289c3931b184a6a608b2e264d85e53cf65"
+  },
+  "SUN/att_splits.mat": {
+    "size": 291128,
+    "sha256": "90dcb2a60704ce1117ba1897523ba78dc6b625e606008918c4eade9cd8a5bf43"
+  }
+}

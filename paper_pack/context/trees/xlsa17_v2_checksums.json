@@ -1,0 +1,29 @@
+{
+  "source": "http://datasets.d2.mpi-inf.mpg.de/xian/xlsa17.zip (Proposed Splits v2.0, att_splits dated 2020-08-21), downloaded 2026-12-13",
+  "files": {
+    "CUB/res101.mat": {
+      "size": 96995981,
+      "sha256": "9a97c71951f9ac9f5c3708e6e55386e53f3d433289ed5e87a18b4af2a1a0fca1"
+    },
+    "CUB/att_splits.mat": {
+      "size": 493894,
+      "sha256": "d7f5b4c2cb7853acdce43a9e87607ceed30bdf18c60344be3a266de29b6751e3"
+    },
+    "AWA2/res101.mat": {
+      "size": 310966408,
+      "sha256": "3592d2002a4e2d7ea4ef19069f9c35b8ad86c5e1a43b2d30257eba7018fd6dfa"
+    },
+    "AWA2/att_splits.mat": {
+      "size": 150298,
+      "sha256": "8bb1527856c797dcd3bac981b25832bca8e7fe04f3fc2ab2322850a74e848df1"
+    },
+    "SUN/res101.mat": {
+      "size": 119990777,
+      "sha256": "f511e7280b28316312b0ddfa1f43a0289c3931b184a6a608b2e264d85e53cf65"
+    },
+    "SUN/att_splits.mat": {
+      "size": 287881,
+      "sha256": "274b7f0761d1e76a63fca11dea1db6f5780fb1be919dfed0a24b3fda12f9616b"
+    }
+  }
+}

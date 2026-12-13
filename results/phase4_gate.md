@@ -47,6 +47,6 @@ All warm starts and alpha-mix win 5/5 seeds except CUB T-gauss (3/5) and CUB T-r
   related (CUB Spearman rho = −0.15, p = 0.29), so this is a group-level pattern, not a proven mechanism.
 - **Dataset difference:** on coarse-grained AWA2 the closest seen class helps most (T-real-sim best);
   on fine-grained CUB it leaks (T-real-sim no gain), and a random relative of the ancestor is better.
-- **Robustness (validation):** warm starts beat T-noise at every guidance scale and every N tried, on both
-  datasets (`phase4_val_ablation.md`).
+- **Robustness (validation):** T-real beats T-noise at every guidance scale and every N tried, on both
+  datasets; T-gauss falls below T-noise at CUB N=100, AWA2 w=2 and AWA2 N=3000 (`phase4_val_ablation.md`).
 - **Compute:** warm starts cost 0.93–1.02x the NFE of T-noise; alpha-mix costs 2x (parent and child samples).
