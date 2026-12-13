@@ -55,10 +55,12 @@ def load_denoiser(cfg: dict, seed: int, feat_dim: int, attr_dim: int, device: to
         dropout=m.get("dropout", 0.0),
     ).to(device)
     ck = torch.load(checkpoint_path(cfg, seed), map_location=device, weights_only=False)
-    key = "best_val_ema_state_dict" if m.get("select_checkpoint", "final") == "best_val" else "ema_state_dict"
+    rule = m.get("select_checkpoint", "final")
+    key = "selected_state_dict" if ck.get("selected_state_dict") is not None else (
+        "best_val_ema_state_dict" if rule == "best_val" else "ema_state_dict")
     model.load_state_dict(ck[key])
-    print(f"Loaded {key} from {checkpoint_path(cfg, seed).name}"
-          + (f" (epoch {ck.get('best_val_epoch')})" if key.startswith("best") else ""), flush=True)
+    print(f"Loaded {key} from {checkpoint_path(cfg, seed).name} "
+          f"(epoch {ck.get('selected_epoch')}, rule {ck.get('selection_rule', rule)})", flush=True)
     model.eval()
     return model
 
