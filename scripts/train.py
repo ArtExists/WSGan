@@ -130,6 +130,7 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
     hist_epochs, hist_tr_loss, hist_val_loss, hist_val_hi = [], [], [], []
     best_val_loss = float("inf")
     best_state = None
+    best_epoch = 0
 
     print(
         f"Training {ds} ({mode}) seed={seed} on {device}: "
@@ -171,6 +172,7 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
             hist_val_hi.append(val_hi)
             if val_all < best_val_loss:
                 best_val_loss = val_all
+                best_epoch = ep
                 best_state = copy.deepcopy(ema_model.state_dict())
             print(
                 f"  epoch {ep:4d}/{epochs}: train_loss={tr_m:.4f}, "
@@ -185,6 +187,8 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
         {
             "ema_state_dict": ema_model.state_dict(),
             "best_val_ema_state_dict": best_state,
+            "best_val_epoch": best_epoch,
+            "best_val_loss": best_val_loss,
             "config": cfg,
             "seed": seed,
             "history": {
@@ -199,6 +203,10 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
     print(f"Saved checkpoint to {ckpt_path}", flush=True)
 
     # Evaluate T-noise baseline across guidance scales & N
+    if mcfg.get("select_checkpoint", "final") == "best_val":
+        # Early stopping on held-out SEEN images (seen-val denoising loss); never unseen classes.
+        ema_model.load_state_dict(best_state)
+        print(f"Using best seen-val EMA checkpoint: epoch {best_epoch}, val_loss={best_val_loss:.4f}", flush=True)
     ema_model.eval()
     ecfg = cfg["eval_t_noise"]
     num_total_classes = attrs.shape[0]
@@ -241,6 +249,9 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
                     "w": w,
                     "N": n_gen,
                     "final_val_loss": hist_val_loss[-1],
+                    "checkpoint": mcfg.get("select_checkpoint", "final"),
+                    "best_val_epoch": best_epoch,
+                    "best_val_loss": best_val_loss,
                     "final_val_hi_loss": hist_val_hi[-1],
                     **metrics,
                 },

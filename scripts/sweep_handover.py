@@ -65,6 +65,7 @@ def main() -> None:
         anc, _ = tree.deepest_seen_ancestor(split.class_id_to_name[u], seen)
         anc_seen_ids[u] = {split.class_name_to_id[n] for n in tree.seen_descendants(anc, seen)}
 
+    gauss_cache = {}  # ancestor -> (mu, cov, evals, evecs); x_seen is fixed for the whole sweep
     out_path = ROOT / "results" / f"sweep_{tag}_{args.estimator}.json"
     records = []
     if out_path.exists() and args.stage == "2":
@@ -76,6 +77,7 @@ def main() -> None:
             split.unseen_classes, split.class_id_to_name, split.class_name_to_id, seen, tree,
             split_times, x, y, attrs, eps_fn, schedule, trunk_type=trunk, n_per_class=n_gen,
             t_override=t_abs, t_scale=s, num_steps=num_steps, guidance_scale=w, seed=seed + 100,
+            gauss_cache=gauss_cache,
         )
         with torch.no_grad():
             pred = seen_arr[torch.argmax(seen_clf(x_syn)[:, seen_arr], dim=1)].cpu().numpy()

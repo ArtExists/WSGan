@@ -9,6 +9,8 @@ split_time:
   delta: 0.05
   delta_sensitivity: [0.02, 0.05, 0.10]
   probe_max_iter: 300
+  e_cls_noise_draws: 3     # average the probe over 3 forward-noise draws
+  e_cls_null_z: 1.645      # threshold = chance + max(delta, 1.645 * SE of a chance-level probe)
   e_com_grid: 20
   e_com_restarts: 12
   e_com_decided: 11

@@ -50,13 +50,23 @@ def estimate_split_e_cls(
     seed: int = 0,
     max_iter: int = 300,
     backend: str = "sklearn",
+    n_noise_draws: int = 1,
+    null_z: Optional[float] = None,
 ) -> Tuple[int, Dict[str, np.ndarray]]:
     """Estimate split time t_a via 5-fold logistic regression on noised child features.
 
     backend='sklearn' (default, used for the toy) or 'torch' (same L2 objective, L-BFGS on GPU).
 
     Returns (t_a, curve_dict) where t_a is the smallest t on the log-SNR grid at
-    which balanced accuracy stays <= chance + delta for all t' >= t.
+    which balanced accuracy stays <= threshold for all t' >= t.
+
+    Default threshold: chance + delta (Phase 1 behaviour). Finite-sample guard for small nodes:
+    - n_noise_draws > 1 averages the probe over independent forward-noise draws;
+    - null_z (e.g. 1.645) sets threshold = chance + max(delta, null_z * SE0), where SE0 is the
+      standard error of balanced accuracy for a chance-level predictor,
+      SE0 = sqrt(sum_k p(1-p)/n_k) / K with p = 1/K and n_k the samples of child k.
+      With ~75 samples and 2 children SE0 ~ 0.058, larger than delta = 0.05, so without
+      this guard sampling noise alone keeps the probe "above chance" up to t = T.
     """
     unique_cls, counts = np.unique(child_labels, return_counts=True)
     n_children = len(unique_cls)
@@ -73,21 +83,25 @@ def estimate_split_e_cls(
 
     ts = schedule.log_snr_grid(n_grid)
     chance = 1.0 / float(n_children)
-    threshold = chance + float(delta)
+    se0 = float(np.sqrt(np.sum(chance * (1.0 - chance) / counts)) / n_children)
+    margin = float(delta) if null_z is None else max(float(delta), float(null_z) * se0)
+    threshold = chance + margin
 
     bal_accs = np.zeros(len(ts), dtype=np.float64)
     torch_gen = torch.Generator(device=x_seen.device).manual_seed(seed)
-    eps_fixed = torch.randn(x_seen.shape, generator=torch_gen, device=x_seen.device, dtype=x_seen.dtype)
+    eps_draws = [
+        torch.randn(x_seen.shape, generator=torch_gen, device=x_seen.device, dtype=x_seen.dtype)
+        for _ in range(max(1, int(n_noise_draws)))
+    ]
     skf = StratifiedKFold(n_splits=eff_splits, shuffle=True, random_state=seed)
 
-    for idx, t_val in enumerate(ts):
-        xt, _ = schedule.q_sample(x_seen, int(t_val), noise=eps_fixed)
-        xt_np = xt.detach().cpu().numpy()
+    y_t = torch.from_numpy(y).to(x_seen.device)
 
+    def probe_acc(xt: torch.Tensor) -> float:
+        xt_np = xt.detach().cpu().numpy()
         fold_accs = []
         for train_idx, val_idx in skf.split(xt_np, y):
             if backend == "torch":
-                y_t = torch.from_numpy(y).to(xt.device)
                 preds = _fit_predict_logreg_torch(
                     xt[train_idx], y_t[train_idx], xt[val_idx], n_children, max_iter=max_iter
                 )
@@ -96,7 +110,13 @@ def estimate_split_e_cls(
                 clf.fit(xt_np[train_idx], y[train_idx])
                 preds = clf.predict(xt_np[val_idx])
             fold_accs.append(balanced_accuracy_score(y[val_idx], preds))
-        bal_accs[idx] = float(np.mean(fold_accs))
+        return float(np.mean(fold_accs))
+
+    for idx, t_val in enumerate(ts):
+        draw_accs = [
+            probe_acc(schedule.q_sample(x_seen, int(t_val), noise=eps)[0]) for eps in eps_draws
+        ]
+        bal_accs[idx] = float(np.mean(draw_accs))
 
     # Smallest t such that bal_acc[j] <= threshold for all j >= i
     t_a = int(ts[-1])
@@ -112,6 +132,9 @@ def estimate_split_e_cls(
         "bal_acc": bal_accs,
         "chance": np.full_like(bal_accs, chance),
         "threshold": np.full_like(bal_accs, threshold),
+        "se0": se0,
+        "margin": margin,
+        "n_noise_draws": int(max(1, int(n_noise_draws))),
     }
     return t_a, curve
 

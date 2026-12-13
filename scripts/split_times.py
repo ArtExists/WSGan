@@ -57,6 +57,7 @@ def main() -> None:
         t_cls, curve_cls = estimate_split_e_cls(
             x_a, child, schedule, n_grid=scfg["n_grid"], delta=scfg["delta"],
             seed=seed, backend="torch", max_iter=scfg.get("probe_max_iter", 300),
+            n_noise_draws=scfg.get("e_cls_noise_draws", 1), null_z=scfg.get("e_cls_null_z"),
         )
         rec = {
             "depth": tree.depth(node), "n_children": n_kids, "n_samples": int(len(child)),
@@ -66,11 +67,13 @@ def main() -> None:
             "t_e_cls_by_delta": {},
         }
         chance = 1.0 / n_kids
+        z = scfg.get("e_cls_null_z")
         for d in scfg.get("delta_sensitivity", []):
             ts, acc = curve_cls["t"], curve_cls["bal_acc"]
+            thr_d = chance + (d if z is None else max(d, z * curve_cls["se0"]))
             t_d = int(ts[-1])
             for i in range(len(ts)):
-                if np.all(acc[i:] <= chance + d):
+                if np.all(acc[i:] <= thr_d):
                     t_d = int(ts[i])
                     break
             rec["t_e_cls_by_delta"][str(d)] = t_d
@@ -96,7 +99,7 @@ def main() -> None:
         print(f"  {node:>12s} (depth {rec['depth']}, {n_kids} kids, n={len(child)}): "
               f"E-cls t={t_cls} (logSNR {rec['log_snr_e_cls']:+.2f})"
               + (f", E-com t={rec['t_e_com']} (logSNR {rec['log_snr_e_com']:+.2f})" if "t_e_com" in rec else "")
-              + f"  [{time.time() - t0:.0f}s]", flush=True)
+              + f"  margin={curve_cls['margin']:.3f} [{time.time() - t0:.0f}s]", flush=True)
 
     tag = f"{cfg['dataset'].lower()}_{cfg['mode']}_seed{seed}"
     path = ROOT / "results" / f"split_times_{tag}.json"
@@ -122,13 +125,14 @@ def main() -> None:
     for node, r in nodes.items():
         c = cmap(r["depth"] / 4.0)
         cc = r["curve_e_cls"]
-        axes[0].plot(cc["log_snr"], np.asarray(cc["bal_acc"]) - 1.0 / r["n_children"], color=c, alpha=0.6, lw=1)
+        axes[0].plot(cc["log_snr"], (np.asarray(cc["bal_acc"]) - 1.0 / r["n_children"]) / cc["margin"],
+                     color=c, alpha=0.6, lw=1)
         if model is not None:
             ce = r["curve_e_com"]
             axes[1].plot(ce["log_snr"], ce["frac_decided"], color=c, alpha=0.6, lw=1)
-    axes[0].axhline(scfg["delta"], ls="--", c="k", lw=0.8)
+    axes[0].axhline(1.0, ls="--", c="k", lw=0.8)
     axes[0].set_xlabel("log-SNR (left = high noise)")
-    axes[0].set_ylabel("balanced acc - chance")
+    axes[0].set_ylabel("(balanced acc - chance) / margin  (undecided below 1)")
     axes[0].set_title("E-cls probe per split node (color = depth)")
     if model is not None:
         axes[1].set_xlabel("log-SNR")

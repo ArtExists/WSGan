@@ -15,7 +15,8 @@ model:
   lr: 1.0e-4
   weight_decay: 1.0e-4
   batch_size: 512
-  epochs: 1500
+  epochs: 600
+  select_checkpoint: best_val   # early stop on seen-val denoising loss
   ema_decay: 0.999
   eval_every: 50
 eval_t_noise:

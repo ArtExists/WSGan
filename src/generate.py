@@ -34,6 +34,7 @@ def synthesize_unseen_features(
     num_steps: int = 50,
     guidance_scale: float = 0.0,
     seed: int = 0,
+    gauss_cache: Optional[Dict[str, tuple]] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, float]]:
     """Synthesize `n_per_class` features for each unseen class using the chosen trunk.
 
@@ -41,7 +42,8 @@ def synthesize_unseen_features(
     """
     device = x_seen.device
     seen_set = set(seen_class_names)
-    gauss_cache: Dict[str, tuple] = {}
+    # Pass the same dict across calls (same x_seen) to fit each ancestor's Gaussian only once.
+    gauss_cache = {} if gauss_cache is None else gauss_cache
     gen = torch.Generator(device=device).manual_seed(seed)
 
     xs: List[torch.Tensor] = []

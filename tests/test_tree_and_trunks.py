@@ -97,6 +97,53 @@ class TestTreeAndTrunks(unittest.TestCase):
         self.assertLess(curve["bal_acc"][-1], 0.60)
 
 
+class TestPhase3Fixes(unittest.TestCase):
+    def test_e_cls_guard_small_node_without_signal(self) -> None:
+        """A ~75-sample, 2-child node with no class signal must be 'undecided' everywhere."""
+        from src.split_time import estimate_split_e_cls
+
+        sched = CosineSchedule(T=1000)
+        g = torch.Generator().manual_seed(0)
+        x = torch.randn(76, 128, generator=g)
+        y = np.repeat([0, 1], 38)
+        t_a, curve = estimate_split_e_cls(
+            x, y, sched, n_grid=8, seed=0, backend="torch", n_noise_draws=3, null_z=1.645
+        )
+        self.assertGreater(curve["margin"], 0.05)  # SE term dominates delta at this size
+        self.assertEqual(t_a, int(curve["t"][0]))
+
+    def test_e_cls_guard_keeps_real_split(self) -> None:
+        """With a clear class signal, the guarded estimator still finds a split inside the grid."""
+        from src.split_time import estimate_split_e_cls
+
+        sched = CosineSchedule(T=1000)
+        g = torch.Generator().manual_seed(1)
+        y = np.repeat([0, 1], 40)
+        x = torch.randn(80, 64, generator=g) * 0.3
+        x[:, 0] += torch.from_numpy(np.where(y == 0, -3.0, 3.0)).float()
+        t_a, curve = estimate_split_e_cls(
+            x, y, sched, n_grid=12, seed=0, backend="torch", n_noise_draws=3, null_z=1.645
+        )
+        self.assertGreater(t_a, int(curve["t"][0]))
+        self.assertLess(t_a, int(curve["t"][-1]))
+
+    def test_gauss_trunk_moments(self) -> None:
+        """T-gauss samples have mean sqrt(ab) mu and covariance ab Sigma + (1 - ab) I."""
+        from src.trunks import fit_gauss_trunk_params
+
+        sched = CosineSchedule(T=1000)
+        g = torch.Generator().manual_seed(2)
+        A = torch.randn(5, 5, generator=g)
+        x = torch.randn(400, 5, generator=g) @ A + 2.0
+        params = fit_gauss_trunk_params(x)
+        mu, cov = params[0], params[1]
+        t_h = 600
+        ab = float(sched.alpha_bar[t_h])
+        s = sample_trunk_gauss(x, 200000, t_h, sched, cached_params=params, seed=0).double().numpy()
+        np.testing.assert_allclose(s.mean(0), np.sqrt(ab) * mu, atol=0.03)
+        np.testing.assert_allclose(np.cov(s, rowvar=False), ab * cov + (1 - ab) * np.eye(5), atol=0.05)
+
+
 if __name__ == "__main__":
     unittest.main()
 

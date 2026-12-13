@@ -55,8 +55,12 @@ def sample_trunk_real_sim(
     return sample_trunk_real(x_sub, y_sub, n_samples, t_h, schedule, generator=generator)
 
 
-def fit_gauss_trunk_params(x_seen_anc: torch.Tensor) -> Tuple[np.ndarray, np.ndarray]:
-    """Fit empirical mean and Ledoit-Wolf shrinkage covariance on seen-ancestor features."""
+def fit_gauss_trunk_params(x_seen_anc: torch.Tensor) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Fit empirical mean and Ledoit-Wolf shrinkage covariance on seen-ancestor features.
+
+    Returns (mu, cov, evals, evecs) with cov = evecs diag(evals) evecs^T. The eigendecomposition
+    is computed once per ancestor so that sampling at any t_h needs no new factorization.
+    """
     x_np = x_seen_anc.detach().cpu().numpy().astype(np.float64)
     mu = x_np.mean(axis=0)
     if x_np.shape[0] < 2:
@@ -64,7 +68,10 @@ def fit_gauss_trunk_params(x_seen_anc: torch.Tensor) -> Tuple[np.ndarray, np.nda
     else:
         lw = LedoitWolf(assume_centered=False).fit(x_np)
         cov = lw.covariance_
-    return mu, cov
+    cov = 0.5 * (cov + cov.T)
+    evals, evecs = np.linalg.eigh(cov)
+    evals = np.clip(evals, 0.0, None)
+    return mu, cov, evals, evecs
 
 
 def sample_trunk_gauss(
@@ -72,21 +79,34 @@ def sample_trunk_gauss(
     n_samples: int,
     t_h: int,
     schedule: CosineSchedule,
-    cached_params: Optional[Tuple[np.ndarray, np.ndarray]] = None,
+    cached_params: Optional[tuple] = None,
     seed: Optional[int] = None,
 ) -> torch.Tensor:
-    """T-gauss: draw x_{t_h} ~ N(sqrt(ab) mu_a, ab Sigma_a + (1 - ab) I)."""
-    mu, cov = fit_gauss_trunk_params(x_seen_anc) if cached_params is None else cached_params
+    """T-gauss: draw x_{t_h} ~ N(sqrt(ab) mu_a, ab Sigma_a + (1 - ab) I), a fresh draw each time.
+
+    With Sigma_a = V diag(lam) V^T, the covariance at t_h is V diag(ab lam + 1 - ab) V^T, so
+    x = sqrt(ab) mu + V (sqrt(ab lam + 1 - ab) * z), z ~ N(0, I). Runs on x_seen_anc's device.
+    """
+    params = fit_gauss_trunk_params(x_seen_anc) if cached_params is None else cached_params
+    if len(params) == 2:  # (mu, cov) from older callers
+        mu, cov = params
+        evals, evecs = np.linalg.eigh(0.5 * (cov + cov.T))
+        evals = np.clip(evals, 0.0, None)
+    else:
+        mu, _, evals, evecs = params
+    dev = x_seen_anc.device
     ab = float(schedule.alpha_bar[t_h].item())
-    mean_t = np.sqrt(ab) * mu
-    cov_t = ab * cov + (1.0 - ab) * np.eye(mu.shape[0], dtype=np.float64)
-    # Symmetrize and add tiny jitter for numerical stability
-    cov_t = 0.5 * (cov_t + cov_t.T) + 1e-7 * np.eye(mu.shape[0], dtype=np.float64)
-    rng = np.random.default_rng(seed)
-    L = np.linalg.cholesky(cov_t)
-    z = rng.standard_normal((n_samples, mu.shape[0]))
-    samples = mean_t[None, :] + z @ L.T
-    return torch.from_numpy(samples.astype(np.float32)).to(x_seen_anc.device)
+    mu_t = torch.as_tensor(mu, dtype=torch.float64, device=dev)
+    V = torch.as_tensor(evecs, dtype=torch.float64, device=dev)
+    scale = torch.sqrt(ab * torch.as_tensor(evals, dtype=torch.float64, device=dev) + (1.0 - ab))
+    gen = torch.Generator(device=dev)
+    if seed is not None:
+        gen.manual_seed(int(seed))
+    else:
+        gen.seed()
+    z = torch.randn((n_samples, mu_t.shape[0]), generator=gen, device=dev, dtype=torch.float64)
+    samples = np.sqrt(ab) * mu_t[None, :] + (z * scale[None, :]) @ V.T
+    return samples.to(torch.float32)
 
 
 def sample_trunk_noise(
