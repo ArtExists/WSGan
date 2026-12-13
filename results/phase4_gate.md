@@ -31,9 +31,7 @@ row is paired with the T-noise row. Kaggle notebooks: `shreyaschangder/wsgan-pha
 
 All warm starts and alpha-mix win 5/5 seeds except CUB T-gauss (3/5) and CUB T-real-sim (4/5).
 
-- **Caveat:** on AWA2, validation chose α=0.5, the top of the grid, and validation H was still rising
-  (α=0: 43.15, 0.1: 43.92, 0.2: 44.99, 0.3: 45.64, 0.5: 46.51). The AWA2 alpha-mix baseline is under-tuned;
-  a fair comparison needs α up to about 0.9. On CUB the optimum is interior (α=0.1).
+- **alpha tuning:** chosen on validation only. CUB: α=0.1 (grid 0–0.5, interior optimum). AWA2: the first grid stopped at 0.5 with validation H still rising, so it was widened to 0.9 (run `evildeity/wsgan-phase4b-awa2`, commit b150518). Validation H by α: 0: 43.15, 0.1: 43.92, 0.2: 44.99, 0.3: 45.64, **0.5: 46.51**, 0.6: 46.22, 0.7: 44.16, 0.8: 39.69, 0.9: 32.70. α=0.5 is an interior optimum; the rerun reproduced the AWA2 alpha-mix test rows exactly (every seed and draw).
 - alpha-mix on AWA2 mostly raises seen accuracy (S 86.65 vs 84.54), not unseen.
 
 ## Findings

@@ -1,0 +1,68 @@
+Loaded selected_state_dict from awa2_val_seed0.pt (epoch 1200, rule val_h)
+  val alpha=0.0: rep=0 H=47.06 U=33.05 S=81.71 [32s]
+  val alpha=0.0: rep=1 H=40.74 U=27.12 S=81.81 [26s]
+  val alpha=0.0: rep=2 H=41.64 U=27.90 S=81.99 [26s]
+  val alpha=0.1: rep=0 H=48.11 U=34.00 S=82.20 [41s]
+  val alpha=0.1: rep=1 H=40.61 U=26.93 S=82.53 [41s]
+  val alpha=0.1: rep=2 H=43.03 U=29.14 S=82.23 [41s]
+  val alpha=0.2: rep=0 H=47.83 U=33.51 S=83.53 [41s]
+  val alpha=0.2: rep=1 H=42.28 U=28.31 S=83.50 [42s]
+  val alpha=0.2: rep=2 H=44.85 U=30.70 S=83.13 [42s]
+  val alpha=0.3: rep=0 H=46.55 U=32.21 S=83.92 [42s]
+  val alpha=0.3: rep=1 H=43.33 U=29.14 S=84.47 [42s]
+  val alpha=0.3: rep=2 H=47.03 U=32.75 S=83.39 [42s]
+  val alpha=0.5: rep=0 H=46.82 U=32.36 S=84.67 [42s]
+  val alpha=0.5: rep=1 H=43.48 U=29.22 S=84.93 [42s]
+  val alpha=0.5: rep=2 H=49.22 U=34.63 S=85.03 [42s]
+  val alpha=0.6: rep=0 H=47.38 U=33.02 S=83.79 [43s]
+  val alpha=0.6: rep=1 H=42.64 U=28.49 S=84.73 [42s]
+  val alpha=0.6: rep=2 H=48.65 U=34.14 S=84.60 [42s]
+  val alpha=0.7: rep=0 H=46.14 U=31.97 S=82.93 [42s]
+  val alpha=0.7: rep=1 H=40.17 U=26.49 S=83.10 [42s]
+  val alpha=0.7: rep=2 H=46.16 U=31.87 S=83.70 [42s]
+  val alpha=0.8: rep=0 H=41.82 U=27.97 S=82.79 [42s]
+  val alpha=0.8: rep=1 H=36.23 U=23.25 S=82.04 [42s]
+  val alpha=0.8: rep=2 H=41.04 U=27.25 S=83.04 [43s]
+  val alpha=0.9: rep=0 H=34.06 U=21.50 S=81.85 [43s]
+  val alpha=0.9: rep=1 H=29.78 U=18.28 S=80.30 [43s]
+  val alpha=0.9: rep=2 H=34.25 U=21.66 S=81.85 [43s]
+alpha chosen on validation: 0.5 (val H by alpha: 0.0: 43.15, 0.1: 43.92, 0.2: 44.99, 0.3: 45.64, 0.5: 46.51, 0.6: 46.22, 0.7: 44.16, 0.8: 39.69, 0.9: 32.70)
+Loaded selected_state_dict from awa2_test_seed0.pt (epoch 1200, rule final)
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=0: H=40.65 U=26.54 S=86.83 ZSL=51.14 NFE=98 [37s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=1: H=41.44 U=27.23 S=86.70 ZSL=51.75 NFE=98 [36s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.12 U=26.93 S=86.95 ZSL=51.36 NFE=98 [36s]
+Saved test4_awa2_seed0.json (alpha-mix row only)
+Loaded selected_state_dict from awa2_test_seed1.pt (epoch 1200, rule final)
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=0: H=43.88 U=29.44 S=86.14 ZSL=50.70 NFE=98 [37s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=1: H=40.65 U=26.49 S=87.27 ZSL=50.74 NFE=98 [36s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.52 U=27.21 S=87.62 ZSL=49.91 NFE=98 [36s]
+Saved test4_awa2_seed1.json (alpha-mix row only)
+Loaded selected_state_dict from awa2_test_seed2.pt (epoch 1200, rule final)
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=0: H=41.37 U=27.17 S=86.65 ZSL=50.84 NFE=98 [37s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=1: H=38.63 U=24.89 S=86.26 ZSL=50.81 NFE=98 [35s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.83 U=27.51 S=87.18 ZSL=53.03 NFE=98 [35s]
+Saved test4_awa2_seed2.json (alpha-mix row only)
+Loaded selected_state_dict from awa2_test_seed3.pt (epoch 1200, rule final)
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=0: H=41.50 U=27.25 S=86.94 ZSL=51.08 NFE=98 [37s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=1: H=43.47 U=29.06 S=86.24 ZSL=52.16 NFE=98 [35s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=2: H=44.19 U=29.69 S=86.36 ZSL=53.89 NFE=98 [35s]
+Saved test4_awa2_seed3.json (alpha-mix row only)
+Loaded selected_state_dict from awa2_test_seed4.pt (epoch 1200, rule final)
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=0: H=43.63 U=29.20 S=86.25 ZSL=52.07 NFE=98 [36s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=1: H=41.37 U=27.19 S=86.40 ZSL=53.01 NFE=98 [35s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=2: H=42.08 U=27.86 S=85.97 ZSL=51.10 NFE=98 [35s]
+Saved test4_awa2_seed4.json (alpha-mix row only)
+# Phase 4 Table 2 rows: AWA2 (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.40 ± 1.02 | 84.54 ± 0.32 | 40.22 ± 1.22 | 46.32 ± 0.78 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 29.24 ± 1.03 | 84.29 ± 0.24 | 43.41 ± 1.11 | 49.00 ± 0.89 | +3.19 | 5/5 | 0.031 / 0.062 | [+1.25, +5.66] |
+| T-gauss_w0.0_N3000_s2.0 | 27.78 ± 1.32 | 84.30 ± 0.38 | 41.76 ± 1.50 | 47.25 ± 1.48 | +1.55 | 5/5 | 0.031 / 0.062 | [-0.76, +4.48] |
+| T-real-sim_w0.0_N3000_s2.0 | 30.25 ± 1.15 | 84.47 ± 0.33 | 44.53 ± 1.22 | 50.05 ± 0.65 | +4.32 | 5/5 | 0.031 / 0.062 | [+2.17, +6.85] |
+| alpha-mix_w0.0_N3000_a0.5 | 27.58 ± 0.87 | 86.65 ± 0.31 | 41.82 ± 0.99 | 51.57 ± 0.74 | +1.61 | 5/5 | 0.031 / 0.062 | [-5.68, +6.93] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
