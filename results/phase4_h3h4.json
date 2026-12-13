@@ -1,0 +1,65 @@
+{
+ "CUB": {
+  "order": {
+   "n": 4,
+   "sibling_capture": 0.15024999640882017,
+   "sibling_capture_sim": 0.3604999914765358,
+   "ancestor_capture": 0.7859999805688858,
+   "gain": 0.23352165725046914
+  },
+  "family": {
+   "n": 17,
+   "sibling_capture": 0.32494116857209626,
+   "sibling_capture_sim": 0.4375882235410459,
+   "ancestor_capture": 0.5733529269476146,
+   "gain": 7.112149852350398
+  },
+  "genus": {
+   "n": 29,
+   "sibling_capture": 0.4634482652270075,
+   "sibling_capture_sim": 0.5771034347921097,
+   "ancestor_capture": 0.5787241237751883,
+   "gain": -0.4069095395804927
+  },
+  "spearman_sibling_vs_gain": {
+   "rho": -0.1518884007256701,
+   "p": 0.29235351186627656,
+   "n": 50
+  }
+ },
+ "AWA2": {
+  "root": {
+   "n": 1,
+   "sibling_capture": 0.0449999988079071,
+   "sibling_capture_sim": 0.01899999938905239,
+   "ancestor_capture": 1.0,
+   "gain": 0.3133159268929493
+  },
+  "order": {
+   "n": 3,
+   "sibling_capture": 0.05633333095659813,
+   "sibling_capture_sim": 0.20099999209245045,
+   "ancestor_capture": 0.44166665673255917,
+   "gain": 0.9492078790107198
+  },
+  "family": {
+   "n": 5,
+   "sibling_capture": 0.26979999527335163,
+   "sibling_capture_sim": 0.3083999954164028,
+   "ancestor_capture": 0.3881999935209751,
+   "gain": 4.638349538761352
+  },
+  "genus": {
+   "n": 1,
+   "sibling_capture": 0.10099999830126763,
+   "sibling_capture_sim": 0.10099999830126763,
+   "ancestor_capture": 0.10099999830126763,
+   "gain": 2.0344478216818644
+  },
+  "spearman_sibling_vs_gain": {
+   "rho": 0.32121212121212117,
+   "p": 0.36546831043867045,
+   "n": 10
+  }
+ }
+}

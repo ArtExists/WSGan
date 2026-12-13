@@ -1,0 +1,252 @@
+Loaded selected_state_dict from awa2_val_seed0.pt (epoch 1200, rule val_h)
+  val alpha=0.0: rep=0 H=47.06 U=33.05 S=81.71 [35s]
+  val alpha=0.0: rep=1 H=40.74 U=27.12 S=81.81 [27s]
+  val alpha=0.0: rep=2 H=41.64 U=27.90 S=81.99 [27s]
+  val alpha=0.1: rep=0 H=48.11 U=34.00 S=82.20 [45s]
+  val alpha=0.1: rep=1 H=40.61 U=26.93 S=82.53 [45s]
+  val alpha=0.1: rep=2 H=43.03 U=29.14 S=82.23 [45s]
+  val alpha=0.2: rep=0 H=47.83 U=33.51 S=83.53 [45s]
+  val alpha=0.2: rep=1 H=42.28 U=28.31 S=83.50 [45s]
+  val alpha=0.2: rep=2 H=44.85 U=30.70 S=83.13 [45s]
+  val alpha=0.3: rep=0 H=46.55 U=32.21 S=83.92 [45s]
+  val alpha=0.3: rep=1 H=43.33 U=29.14 S=84.47 [45s]
+  val alpha=0.3: rep=2 H=47.03 U=32.75 S=83.39 [45s]
+  val alpha=0.5: rep=0 H=46.82 U=32.36 S=84.67 [45s]
+  val alpha=0.5: rep=1 H=43.48 U=29.22 S=84.93 [45s]
+  val alpha=0.5: rep=2 H=49.22 U=34.63 S=85.03 [45s]
+alpha chosen on validation: 0.5 (val H by alpha: 0.0: 43.15, 0.1: 43.92, 0.2: 44.99, 0.3: 45.64, 0.5: 46.51)
+Loaded selected_state_dict from awa2_test_seed0.pt (epoch 1200, rule final)
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=0: H=43.78 U=29.51 S=84.78 ZSL=48.47 NFE=50 [26s]
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=1: H=42.93 U=28.77 S=84.55 ZSL=50.58 NFE=50 [25s]
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=2: H=42.87 U=28.62 S=85.41 ZSL=49.05 NFE=50 [25s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=0: H=40.65 U=26.54 S=86.83 ZSL=51.14 NFE=98 [37s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=1: H=41.44 U=27.23 S=86.70 ZSL=51.75 NFE=98 [37s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.12 U=26.93 S=86.95 ZSL=51.36 NFE=98 [37s]
+  H4 T-noise           T: sib=nan anc=0.395 div=0.756
+  H4 T-real        t=500: sib=0.983 anc=0.994 div=0.959
+  H4 T-real        t=700: sib=0.944 anc=0.969 div=0.927
+  H4 T-real        t=800: sib=0.891 anc=0.941 div=0.879
+  H4 T-real        t=850: sib=0.831 anc=0.914 div=0.832
+  H4 T-real        t=900: sib=0.662 anc=0.819 div=0.766
+  H4 T-real        t=950: sib=0.354 anc=0.603 div=0.722
+  H4 T-real        t=980: sib=0.200 anc=0.459 div=0.750
+  H4 T-real        s=2.0: sib=0.168 anc=0.423 div=0.789
+  H4 T-real-sim    t=500: sib=0.985 anc=0.993 div=0.854
+  H4 T-real-sim    t=700: sib=0.955 anc=0.974 div=0.827
+  H4 T-real-sim    t=800: sib=0.911 anc=0.951 div=0.787
+  H4 T-real-sim    t=850: sib=0.874 anc=0.932 div=0.753
+  H4 T-real-sim    t=900: sib=0.756 anc=0.858 div=0.713
+  H4 T-real-sim    t=950: sib=0.465 anc=0.648 div=0.703
+  H4 T-real-sim    t=980: sib=0.276 anc=0.478 div=0.745
+  H4 T-real-sim    s=2.0: sib=0.227 anc=0.430 div=0.787
+  H4 T-gauss       t=500: sib=nan anc=0.981 div=0.678
+  H4 T-gauss       t=700: sib=nan anc=0.961 div=0.668
+  H4 T-gauss       t=800: sib=nan anc=0.929 div=0.673
+  H4 T-gauss       t=850: sib=nan anc=0.892 div=0.676
+  H4 T-gauss       t=900: sib=nan anc=0.800 div=0.682
+  H4 T-gauss       t=950: sib=nan anc=0.606 div=0.702
+  H4 T-gauss       t=980: sib=nan anc=0.468 div=0.744
+  H4 T-gauss       s=2.0: sib=nan anc=0.432 div=0.784
+Saved test4_awa2_seed0.json and phase4_h4_awa2_seed0.json
+# Phase 4 Table 2 rows: AWA2 (test split, 1 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 25.87 ± 0.00 | 84.45 ± 0.00 | 39.59 ± 0.00 | 45.61 ± 0.00 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 27.99 ± 0.00 | 84.54 ± 0.00 | 42.05 ± 0.00 | 47.90 ± 0.00 | +2.46 | 1/1 | n/a | [-1.02, +5.40] |
+| T-gauss_w0.0_N3000_s2.0 | 26.77 ± 0.00 | 84.24 ± 0.00 | 40.63 ± 0.00 | 45.89 ± 0.00 | +1.04 | 1/1 | n/a | [-3.02, +5.25] |
+| T-real-sim_w0.0_N3000_s2.0 | 28.96 ± 0.00 | 84.91 ± 0.00 | 43.19 ± 0.00 | 49.37 ± 0.00 | +3.60 | 1/1 | n/a | [+0.87, +6.30] |
+| alpha-mix_w0.0_N3000_a0.5 | 26.90 ± 0.00 | 86.83 ± 0.00 | 41.07 ± 0.00 | 51.42 ± 0.00 | +1.48 | 1/1 | n/a | [-2.86, +4.78] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
+Loaded selected_state_dict from awa2_test_seed1.pt (epoch 1200, rule final)
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=0: H=45.56 U=31.24 S=84.16 ZSL=50.11 NFE=50 [27s]
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=1: H=45.50 U=31.28 S=83.42 ZSL=50.20 NFE=50 [25s]
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=2: H=45.19 U=30.85 S=84.43 ZSL=49.10 NFE=50 [25s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=0: H=43.88 U=29.44 S=86.14 ZSL=50.70 NFE=98 [38s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=1: H=40.65 U=26.49 S=87.27 ZSL=50.74 NFE=98 [37s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.52 U=27.21 S=87.62 ZSL=49.91 NFE=98 [37s]
+  H4 T-noise           T: sib=nan anc=0.398 div=0.764
+  H4 T-real        t=500: sib=0.983 anc=0.996 div=0.954
+  H4 T-real        t=700: sib=0.949 anc=0.977 div=0.924
+  H4 T-real        t=800: sib=0.899 anc=0.950 div=0.877
+  H4 T-real        t=850: sib=0.837 anc=0.919 div=0.832
+  H4 T-real        t=900: sib=0.656 anc=0.818 div=0.769
+  H4 T-real        t=950: sib=0.369 anc=0.622 div=0.729
+  H4 T-real        t=980: sib=0.196 anc=0.465 div=0.760
+  H4 T-real        s=2.0: sib=0.158 anc=0.426 div=0.801
+  H4 T-real-sim    t=500: sib=0.988 anc=0.996 div=0.847
+  H4 T-real-sim    t=700: sib=0.963 anc=0.982 div=0.822
+  H4 T-real-sim    t=800: sib=0.919 anc=0.957 div=0.784
+  H4 T-real-sim    t=850: sib=0.878 anc=0.937 div=0.753
+  H4 T-real-sim    t=900: sib=0.750 anc=0.855 div=0.717
+  H4 T-real-sim    t=950: sib=0.474 anc=0.660 div=0.712
+  H4 T-real-sim    t=980: sib=0.259 anc=0.484 div=0.756
+  H4 T-real-sim    s=2.0: sib=0.217 anc=0.438 div=0.799
+  H4 T-gauss       t=500: sib=nan anc=0.979 div=0.679
+  H4 T-gauss       t=700: sib=nan anc=0.959 div=0.674
+  H4 T-gauss       t=800: sib=nan anc=0.925 div=0.682
+  H4 T-gauss       t=850: sib=nan anc=0.884 div=0.688
+  H4 T-gauss       t=900: sib=nan anc=0.793 div=0.697
+  H4 T-gauss       t=950: sib=nan anc=0.606 div=0.718
+  H4 T-gauss       t=980: sib=nan anc=0.479 div=0.761
+  H4 T-gauss       s=2.0: sib=nan anc=0.438 div=0.802
+Saved test4_awa2_seed1.json and phase4_h4_awa2_seed1.json
+# Phase 4 Table 2 rows: AWA2 (test split, 2 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.52 ± 0.92 | 84.47 ± 0.03 | 40.35 ± 1.07 | 45.99 ± 0.53 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 28.94 ± 1.35 | 84.25 ± 0.41 | 43.07 ± 1.44 | 48.20 ± 0.42 | +2.72 | 2/2 | 0.250 / 0.500 | [-0.08, +5.64] |
+| T-gauss_w0.0_N3000_s2.0 | 27.45 ± 0.95 | 83.98 ± 0.36 | 41.36 ± 1.04 | 46.04 ± 0.22 | +1.01 | 2/2 | 0.250 / 0.500 | [-1.88, +3.94] |
+| T-real-sim_w0.0_N3000_s2.0 | 30.04 ± 1.53 | 84.46 ± 0.65 | 44.31 ± 1.57 | 49.59 ± 0.31 | +3.96 | 2/2 | 0.250 / 0.500 | [+1.75, +6.63] |
+| alpha-mix_w0.0_N3000_a0.5 | 27.30 ± 0.57 | 86.92 ± 0.13 | 41.54 ± 0.67 | 50.93 ± 0.68 | +1.19 | 2/2 | 0.250 / 0.500 | [-4.90, +5.52] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
+Loaded selected_state_dict from awa2_test_seed2.pt (epoch 1200, rule final)
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=0: H=43.09 U=28.95 S=84.28 ZSL=48.41 NFE=50 [27s]
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=1: H=43.83 U=29.61 S=84.37 ZSL=50.34 NFE=50 [25s]
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=2: H=44.51 U=30.17 S=84.86 ZSL=51.44 NFE=50 [25s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=0: H=41.37 U=27.17 S=86.65 ZSL=50.84 NFE=98 [38s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=1: H=38.63 U=24.89 S=86.26 ZSL=50.81 NFE=98 [37s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=2: H=41.83 U=27.51 S=87.18 ZSL=53.03 NFE=98 [38s]
+  H4 T-noise           T: sib=nan anc=0.393 div=0.748
+  H4 T-real        t=500: sib=0.984 anc=0.990 div=0.939
+  H4 T-real        t=700: sib=0.950 anc=0.971 div=0.907
+  H4 T-real        t=800: sib=0.893 anc=0.942 div=0.860
+  H4 T-real        t=850: sib=0.815 anc=0.895 div=0.815
+  H4 T-real        t=900: sib=0.635 anc=0.801 div=0.753
+  H4 T-real        t=950: sib=0.348 anc=0.594 div=0.711
+  H4 T-real        t=980: sib=0.205 anc=0.476 div=0.739
+  H4 T-real        s=2.0: sib=0.175 anc=0.446 div=0.777
+  H4 T-real-sim    t=500: sib=0.986 anc=0.993 div=0.847
+  H4 T-real-sim    t=700: sib=0.962 anc=0.979 div=0.820
+  H4 T-real-sim    t=800: sib=0.927 anc=0.959 div=0.781
+  H4 T-real-sim    t=850: sib=0.872 anc=0.930 div=0.746
+  H4 T-real-sim    t=900: sib=0.729 anc=0.846 div=0.705
+  H4 T-real-sim    t=950: sib=0.454 anc=0.646 div=0.692
+  H4 T-real-sim    t=980: sib=0.274 anc=0.501 div=0.734
+  H4 T-real-sim    s=2.0: sib=0.230 anc=0.462 div=0.775
+  H4 T-gauss       t=500: sib=nan anc=0.975 div=0.680
+  H4 T-gauss       t=700: sib=nan anc=0.955 div=0.674
+  H4 T-gauss       t=800: sib=nan anc=0.916 div=0.679
+  H4 T-gauss       t=850: sib=nan anc=0.879 div=0.682
+  H4 T-gauss       t=900: sib=nan anc=0.793 div=0.688
+  H4 T-gauss       t=950: sib=nan anc=0.588 div=0.703
+  H4 T-gauss       t=980: sib=nan anc=0.465 div=0.741
+  H4 T-gauss       s=2.0: sib=nan anc=0.438 div=0.780
+Saved test4_awa2_seed2.json and phase4_h4_awa2_seed2.json
+# Phase 4 Table 2 rows: AWA2 (test split, 3 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.01 ± 1.10 | 84.38 ± 0.16 | 39.74 ± 1.30 | 45.81 ± 0.48 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 28.82 ± 0.98 | 84.33 ± 0.32 | 42.95 ± 1.04 | 48.47 ± 0.55 | +3.21 | 3/3 | 0.125 / 0.250 | [+1.22, +5.59] |
+| T-gauss_w0.0_N3000_s2.0 | 27.24 ± 0.76 | 84.17 ± 0.41 | 41.14 ± 0.83 | 46.25 ± 0.38 | +1.40 | 3/3 | 0.125 / 0.250 | [-0.78, +4.05] |
+| T-real-sim_w0.0_N3000_s2.0 | 29.89 ± 1.11 | 84.47 ± 0.46 | 44.14 ± 1.15 | 49.75 ± 0.35 | +4.40 | 3/3 | 0.125 / 0.250 | [+2.34, +6.94] |
+| alpha-mix_w0.0_N3000_a0.5 | 27.04 ± 0.61 | 86.84 ± 0.16 | 41.23 ± 0.72 | 51.14 ± 0.60 | +1.49 | 3/3 | 0.125 / 0.250 | [-5.71, +6.47] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
+Loaded selected_state_dict from awa2_test_seed3.pt (epoch 1200, rule final)
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=0: H=45.82 U=31.52 S=83.91 ZSL=50.68 NFE=50 [27s]
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=1: H=47.10 U=32.58 S=84.93 ZSL=52.23 NFE=50 [25s]
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=2: H=45.55 U=31.13 S=84.86 ZSL=50.43 NFE=50 [25s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=0: H=41.50 U=27.25 S=86.94 ZSL=51.08 NFE=98 [38s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=1: H=43.47 U=29.06 S=86.24 ZSL=52.16 NFE=98 [38s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=2: H=44.19 U=29.69 S=86.36 ZSL=53.89 NFE=98 [37s]
+  H4 T-noise           T: sib=nan anc=0.397 div=0.758
+  H4 T-real        t=500: sib=0.982 anc=0.996 div=0.954
+  H4 T-real        t=700: sib=0.951 anc=0.978 div=0.922
+  H4 T-real        t=800: sib=0.899 anc=0.951 div=0.875
+  H4 T-real        t=850: sib=0.827 anc=0.913 div=0.828
+  H4 T-real        t=900: sib=0.678 anc=0.833 div=0.761
+  H4 T-real        t=950: sib=0.380 anc=0.631 div=0.712
+  H4 T-real        t=980: sib=0.206 anc=0.474 div=0.742
+  H4 T-real        s=2.0: sib=0.171 anc=0.437 div=0.781
+  H4 T-real-sim    t=500: sib=0.988 anc=0.994 div=0.856
+  H4 T-real-sim    t=700: sib=0.957 anc=0.978 div=0.829
+  H4 T-real-sim    t=800: sib=0.918 anc=0.954 div=0.791
+  H4 T-real-sim    t=850: sib=0.871 anc=0.928 div=0.756
+  H4 T-real-sim    t=900: sib=0.770 anc=0.873 div=0.714
+  H4 T-real-sim    t=950: sib=0.499 anc=0.686 div=0.699
+  H4 T-real-sim    t=980: sib=0.277 anc=0.498 div=0.740
+  H4 T-real-sim    s=2.0: sib=0.229 anc=0.450 div=0.781
+  H4 T-gauss       t=500: sib=nan anc=0.971 div=0.676
+  H4 T-gauss       t=700: sib=nan anc=0.945 div=0.668
+  H4 T-gauss       t=800: sib=nan anc=0.908 div=0.674
+  H4 T-gauss       t=850: sib=nan anc=0.874 div=0.677
+  H4 T-gauss       t=900: sib=nan anc=0.780 div=0.681
+  H4 T-gauss       t=950: sib=nan anc=0.610 div=0.698
+  H4 T-gauss       t=980: sib=nan anc=0.472 div=0.738
+  H4 T-gauss       s=2.0: sib=nan anc=0.439 div=0.777
+Saved test4_awa2_seed3.json and phase4_h4_awa2_seed3.json
+# Phase 4 Table 2 rows: AWA2 (test split, 4 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.39 ± 1.18 | 84.55 ± 0.36 | 40.20 ± 1.41 | 46.17 ± 0.81 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 29.26 ± 1.19 | 84.33 ± 0.26 | 43.43 ± 1.28 | 48.92 ± 1.01 | +3.23 | 4/4 | 0.062 / 0.125 | [+1.43, +5.33] |
+| T-gauss_w0.0_N3000_s2.0 | 27.91 ± 1.48 | 84.31 ± 0.44 | 41.91 ± 1.69 | 47.04 ± 1.63 | +1.71 | 4/4 | 0.062 / 0.125 | [-0.23, +4.18] |
+| T-real-sim_w0.0_N3000_s2.0 | 30.35 ± 1.30 | 84.50 ± 0.38 | 44.64 ± 1.38 | 50.09 ± 0.74 | +4.44 | 4/4 | 0.062 / 0.125 | [+2.28, +6.91] |
+| alpha-mix_w0.0_N3000_a0.5 | 27.45 ± 0.95 | 86.76 ± 0.21 | 41.69 ± 1.08 | 51.45 ± 0.79 | +1.48 | 4/4 | 0.062 / 0.125 | [-6.11, +7.20] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
+Loaded selected_state_dict from awa2_test_seed4.pt (epoch 1200, rule final)
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=0: H=43.79 U=29.53 S=84.71 ZSL=50.36 NFE=50 [27s]
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=1: H=44.65 U=30.40 S=84.09 ZSL=49.81 NFE=50 [25s]
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=2: H=43.82 U=29.61 S=84.25 ZSL=49.51 NFE=50 [25s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=0: H=43.63 U=29.20 S=86.25 ZSL=52.07 NFE=98 [38s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=1: H=41.37 U=27.19 S=86.40 ZSL=53.01 NFE=98 [37s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=2: H=42.08 U=27.86 S=85.97 ZSL=51.10 NFE=98 [38s]
+  H4 T-noise           T: sib=nan anc=0.408 div=0.764
+  H4 T-real        t=500: sib=0.980 anc=0.988 div=0.962
+  H4 T-real        t=700: sib=0.942 anc=0.969 div=0.932
+  H4 T-real        t=800: sib=0.886 anc=0.938 div=0.883
+  H4 T-real        t=850: sib=0.822 anc=0.908 div=0.835
+  H4 T-real        t=900: sib=0.647 anc=0.813 div=0.767
+  H4 T-real        t=950: sib=0.338 anc=0.603 div=0.722
+  H4 T-real        t=980: sib=0.195 anc=0.491 div=0.754
+  H4 T-real        s=2.0: sib=0.159 anc=0.450 div=0.796
+  H4 T-real-sim    t=500: sib=0.972 anc=0.983 div=0.856
+  H4 T-real-sim    t=700: sib=0.938 anc=0.966 div=0.829
+  H4 T-real-sim    t=800: sib=0.890 anc=0.939 div=0.789
+  H4 T-real-sim    t=850: sib=0.841 anc=0.915 div=0.754
+  H4 T-real-sim    t=900: sib=0.717 anc=0.840 div=0.714
+  H4 T-real-sim    t=950: sib=0.442 anc=0.637 div=0.704
+  H4 T-real-sim    t=980: sib=0.273 anc=0.502 div=0.750
+  H4 T-real-sim    s=2.0: sib=0.229 anc=0.456 div=0.794
+  H4 T-gauss       t=500: sib=nan anc=0.978 div=0.676
+  H4 T-gauss       t=700: sib=nan anc=0.958 div=0.668
+  H4 T-gauss       t=800: sib=nan anc=0.921 div=0.676
+  H4 T-gauss       t=850: sib=nan anc=0.878 div=0.680
+  H4 T-gauss       t=900: sib=nan anc=0.786 div=0.689
+  H4 T-gauss       t=950: sib=nan anc=0.595 div=0.708
+  H4 T-gauss       t=980: sib=nan anc=0.468 div=0.752
+  H4 T-gauss       s=2.0: sib=nan anc=0.434 div=0.795
+Saved test4_awa2_seed4.json and phase4_h4_awa2_seed4.json
+# Phase 4 Table 2 rows: AWA2 (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.40 ± 1.02 | 84.54 ± 0.32 | 40.22 ± 1.22 | 46.32 ± 0.78 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 29.24 ± 1.03 | 84.29 ± 0.24 | 43.41 ± 1.11 | 49.00 ± 0.89 | +3.19 | 5/5 | 0.031 / 0.062 | [+1.25, +5.66] |
+| T-gauss_w0.0_N3000_s2.0 | 27.78 ± 1.32 | 84.30 ± 0.38 | 41.76 ± 1.50 | 47.25 ± 1.48 | +1.55 | 5/5 | 0.031 / 0.062 | [-0.76, +4.48] |
+| T-real-sim_w0.0_N3000_s2.0 | 30.25 ± 1.15 | 84.47 ± 0.33 | 44.53 ± 1.22 | 50.05 ± 0.65 | +4.32 | 5/5 | 0.031 / 0.062 | [+2.17, +6.85] |
+| alpha-mix_w0.0_N3000_a0.5 | 27.58 ± 0.87 | 86.65 ± 0.31 | 41.82 ± 0.99 | 51.57 ± 0.74 | +1.61 | 5/5 | 0.031 / 0.062 | [-5.68, +6.93] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2.png
