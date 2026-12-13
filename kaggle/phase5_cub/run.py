@@ -86,7 +86,7 @@ for f in ("res101.mat", "att_splits.mat"):
     if not (root / DATASET / f).exists():
         os.symlink(data / DATASET / f, root / DATASET / f)
 for f in ("ce_ce.mat", "con_paco.mat") + (("sent_splits.mat",) if DATASET == "CUB" else ()):
-    found = [p for p in Path("/kaggle/input").rglob(f) if p.parent.name == DATASET]
+    found = [p for p in Path("/kaggle/input").rglob(f) if f"zerodiff-{DATASET.lower()}" in str(p).lower()]
     assert found, f"{DATASET}/{f} not found under /kaggle/input"
     if not (root / DATASET / f).exists():
         os.symlink(found[0], root / DATASET / f)
