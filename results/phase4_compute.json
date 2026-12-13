@@ -1,0 +1,42 @@
+{
+ "cub": {
+  "T-noise_w1.0_N300_s1.0": {
+   "nfe": 98.0,
+   "rel_nfe": 1.0,
+   "time_s": 21.066666666666666,
+   "time_first_s": null
+  },
+  "T-real_w1.0_N300_s0.75": {
+   "nfe": 91.0,
+   "rel_nfe": 0.9285714285714286,
+   "time_s": 19.066666666666666,
+   "time_first_s": null
+  },
+  "T-gauss_w1.0_N300_s1.0": {
+   "nfe": 93.0,
+   "rel_nfe": 0.9489795918367347,
+   "time_s": 21.1,
+   "time_first_s": 181.0
+  }
+ },
+ "awa2": {
+  "T-noise_w0.0_N3000_s1.0": {
+   "nfe": 49.0,
+   "rel_nfe": 1.0,
+   "time_s": 25.333333333333332,
+   "time_first_s": null
+  },
+  "T-real_w0.0_N3000_s2.0": {
+   "nfe": 50.0,
+   "rel_nfe": 1.0204081632653061,
+   "time_s": 24.866666666666667,
+   "time_first_s": null
+  },
+  "T-gauss_w0.0_N3000_s2.0": {
+   "nfe": 50.0,
+   "rel_nfe": 1.0204081632653061,
+   "time_s": 26.2,
+   "time_first_s": 127.0
+  }
+ }
+}

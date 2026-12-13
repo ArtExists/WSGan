@@ -21,3 +21,8 @@ test:
     - {trunk: T-noise, w: 0.0, N: 3000, s: 1.0}
     - {trunk: T-real,  w: 0.0, N: 3000, s: 2.0}
     - {trunk: T-gauss, w: 0.0, N: 3000, s: 2.0}
+phase4:                  # added for Phase 4; the Phase 3 settings above are unchanged
+  val_config: configs/awa2_val_phase3.yaml  # alpha-mix weight tuned here, on validation classes only
+  alpha_grid: [0.0, 0.1, 0.2, 0.3, 0.5]     # 0.0 = T-noise reference; alpha is chosen among > 0
+  alpha_w: 0.0                              # frozen validation T-noise setting
+  alpha_N: 3000

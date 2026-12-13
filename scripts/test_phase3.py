@@ -109,16 +109,22 @@ def h_from(u: float, s: float) -> float:
 
 def summarize(cfg: dict) -> None:
     ds = cfg["dataset"].lower()
-    seeds, runs = [], []
+    runs = []
     for k in cfg["seeds"]:
         p = ROOT / "results" / f"test_{ds}_seed{k}.json"
         if p.exists():
-            seeds.append(k)
             runs.append(json.load(open(p, "r", encoding="utf-8")))
     assert runs, "no per-seed results found"
-    keys = [method_key(m) for m in cfg["test"]["methods"]]
-    base = keys[0]
     assert cfg["test"]["methods"][0]["trunk"] == "T-noise", "first method must be the T-noise control"
+    keys = [method_key(m) for m in cfg["test"]["methods"]]
+    h1_table(cfg, runs, keys, title=f"Phase 3 H1 table: {cfg['dataset']}", stem=f"phase3_h1_{ds}")
+
+
+def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str) -> None:
+    """Mean +- std over seeds, Wilcoxon vs T-noise, class bootstrap CI; writes results/<stem>.md/.json."""
+    ds = cfg["dataset"].lower()
+    seeds = [r["seed"] for r in runs]
+    base = next(k for k in keys if k.startswith("T-noise"))
 
     # per seed: mean over repeats of U, S, H, ZSL; per class: mean over seeds and repeats
     per_seed = {k: {mt: [] for mt in ("U", "S", "H", "ZSL")} for k in keys}
@@ -150,8 +156,8 @@ def summarize(cfg: dict) -> None:
     hb_base = boot_h(base)
     table = {"dataset": cfg["dataset"], "seeds": seeds, "n_seeds": len(seeds),
              "eval_repeats": cfg["test"]["eval_repeats"], "methods": {}}
-    for k, m in zip(keys, cfg["test"]["methods"]):
-        row = {"config": m}
+    for k in keys:
+        row = {"config": runs[0]["methods"][k]["config"]}
         for mt in ("U", "S", "H", "ZSL"):
             v = np.array(per_seed[k][mt]) * 100
             row[mt] = {"mean": float(v.mean()), "std": float(v.std(ddof=1)) if len(v) > 1 else 0.0,
@@ -168,9 +174,9 @@ def summarize(cfg: dict) -> None:
             row["dH_ci95_classes"] = [float(np.percentile(db, 2.5)), float(np.percentile(db, 97.5))]
             row["n_seeds_better"] = int(np.sum(d > 0))
         table["methods"][k] = row
-    save_json(table, ROOT / "results" / f"phase3_h1_{ds}.json")
+    save_json(table, ROOT / "results" / f"{stem}.json")
 
-    lines = [f"# Phase 3 H1 table: {cfg['dataset']} (test split, {len(seeds)} seeds, "
+    lines = [f"# {title} (test split, {len(seeds)} seeds, "
              f"{cfg['test']['eval_repeats']} sampling draws per seed)", "",
              "| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |",
              "|---|---|---|---|---|---|---|---|---|"]
@@ -190,9 +196,9 @@ def summarize(cfg: dict) -> None:
               "smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.",
               "Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws)."]
     md = "\n".join(lines) + "\n"
-    (ROOT / "results" / f"phase3_h1_{ds}.md").write_text(md, encoding="utf-8")
+    (ROOT / "results" / f"{stem}.md").write_text(md, encoding="utf-8")
     print(md, flush=True)
-    log_experiment_result(str(ROOT / "results" / "results.csv"), f"{cfg['experiment_id']}_h1_summary",
+    log_experiment_result(str(ROOT / "results" / "results.csv"), f"{stem}_summary",
                           cfg["test"], cfg["dataset"], -1,
                           {k: table["methods"][k]["H"]["mean"] for k in keys})
 

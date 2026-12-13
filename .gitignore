@@ -15,3 +15,4 @@ __pycache__/
 # generated Kaggle code snapshot (a copy of the repo)
 kaggle/wsgan-code/
 kaggle/wsgan-code-acct2/
+kaggle/ckpt_*/

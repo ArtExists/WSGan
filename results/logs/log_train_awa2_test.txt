@@ -1,0 +1,160 @@
+Training AWA2 (test) seed=0 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.9352, val_loss=1.2378, val_hi_t[800..1000]=1.4493
+  epoch   50/1200: train_loss=0.3654, val_loss=0.3980, val_hi_t[800..1000]=0.0430
+  epoch  100/1200: train_loss=0.3481, val_loss=0.3631, val_hi_t[800..1000]=0.0202
+  epoch  150/1200: train_loss=0.3373, val_loss=0.3550, val_hi_t[800..1000]=0.0194
+  epoch  200/1200: train_loss=0.3317, val_loss=0.3514, val_hi_t[800..1000]=0.0190
+  epoch  250/1200: train_loss=0.3230, val_loss=0.3498, val_hi_t[800..1000]=0.0188
+  epoch  300/1200: train_loss=0.3209, val_loss=0.3491, val_hi_t[800..1000]=0.0187
+  epoch  350/1200: train_loss=0.3175, val_loss=0.3491, val_hi_t[800..1000]=0.0186
+  epoch  400/1200: train_loss=0.3138, val_loss=0.3496, val_hi_t[800..1000]=0.0185
+  epoch  450/1200: train_loss=0.3120, val_loss=0.3503, val_hi_t[800..1000]=0.0185
+  epoch  500/1200: train_loss=0.3080, val_loss=0.3512, val_hi_t[800..1000]=0.0184
+  epoch  550/1200: train_loss=0.3054, val_loss=0.3522, val_hi_t[800..1000]=0.0184
+  epoch  600/1200: train_loss=0.3036, val_loss=0.3532, val_hi_t[800..1000]=0.0183
+  epoch  650/1200: train_loss=0.3046, val_loss=0.3544, val_hi_t[800..1000]=0.0183
+  epoch  700/1200: train_loss=0.3011, val_loss=0.3555, val_hi_t[800..1000]=0.0183
+  epoch  750/1200: train_loss=0.3012, val_loss=0.3567, val_hi_t[800..1000]=0.0183
+  epoch  800/1200: train_loss=0.3011, val_loss=0.3579, val_hi_t[800..1000]=0.0183
+  epoch  850/1200: train_loss=0.3008, val_loss=0.3591, val_hi_t[800..1000]=0.0182
+  epoch  900/1200: train_loss=0.2991, val_loss=0.3604, val_hi_t[800..1000]=0.0182
+  epoch  950/1200: train_loss=0.2934, val_loss=0.3615, val_hi_t[800..1000]=0.0182
+  epoch 1000/1200: train_loss=0.2963, val_loss=0.3627, val_hi_t[800..1000]=0.0182
+  epoch 1050/1200: train_loss=0.2983, val_loss=0.3639, val_hi_t[800..1000]=0.0182
+  epoch 1100/1200: train_loss=0.2957, val_loss=0.3650, val_hi_t[800..1000]=0.0182
+  epoch 1150/1200: train_loss=0.2977, val_loss=0.3661, val_hi_t[800..1000]=0.0182
+  epoch 1200/1200: train_loss=0.2921, val_loss=0.3672, val_hi_t[800..1000]=0.0182
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_test_seed0.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=0, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=26.52%, S=85.00%, H=40.43%, ZSL=45.25%
+Best T-noise test H: 40.43% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_awa2_test_train_loss_seed0.png
+Training AWA2 (test) seed=1 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.7604, val_loss=1.0107, val_hi_t[800..1000]=0.8546
+  epoch   50/1200: train_loss=0.3668, val_loss=0.3953, val_hi_t[800..1000]=0.0333
+  epoch  100/1200: train_loss=0.3494, val_loss=0.3642, val_hi_t[800..1000]=0.0204
+  epoch  150/1200: train_loss=0.3382, val_loss=0.3563, val_hi_t[800..1000]=0.0196
+  epoch  200/1200: train_loss=0.3286, val_loss=0.3527, val_hi_t[800..1000]=0.0193
+  epoch  250/1200: train_loss=0.3253, val_loss=0.3511, val_hi_t[800..1000]=0.0191
+  epoch  300/1200: train_loss=0.3203, val_loss=0.3505, val_hi_t[800..1000]=0.0189
+  epoch  350/1200: train_loss=0.3157, val_loss=0.3505, val_hi_t[800..1000]=0.0188
+  epoch  400/1200: train_loss=0.3177, val_loss=0.3510, val_hi_t[800..1000]=0.0188
+  epoch  450/1200: train_loss=0.3145, val_loss=0.3517, val_hi_t[800..1000]=0.0187
+  epoch  500/1200: train_loss=0.3110, val_loss=0.3525, val_hi_t[800..1000]=0.0187
+  epoch  550/1200: train_loss=0.3082, val_loss=0.3536, val_hi_t[800..1000]=0.0186
+  epoch  600/1200: train_loss=0.3068, val_loss=0.3546, val_hi_t[800..1000]=0.0186
+  epoch  650/1200: train_loss=0.3028, val_loss=0.3557, val_hi_t[800..1000]=0.0186
+  epoch  700/1200: train_loss=0.3034, val_loss=0.3569, val_hi_t[800..1000]=0.0185
+  epoch  750/1200: train_loss=0.3038, val_loss=0.3580, val_hi_t[800..1000]=0.0185
+  epoch  800/1200: train_loss=0.3038, val_loss=0.3592, val_hi_t[800..1000]=0.0185
+  epoch  850/1200: train_loss=0.2965, val_loss=0.3605, val_hi_t[800..1000]=0.0185
+  epoch  900/1200: train_loss=0.2989, val_loss=0.3616, val_hi_t[800..1000]=0.0185
+  epoch  950/1200: train_loss=0.2974, val_loss=0.3628, val_hi_t[800..1000]=0.0185
+  epoch 1000/1200: train_loss=0.2968, val_loss=0.3640, val_hi_t[800..1000]=0.0185
+  epoch 1050/1200: train_loss=0.2940, val_loss=0.3651, val_hi_t[800..1000]=0.0184
+  epoch 1100/1200: train_loss=0.2944, val_loss=0.3663, val_hi_t[800..1000]=0.0184
+  epoch 1150/1200: train_loss=0.2935, val_loss=0.3674, val_hi_t[800..1000]=0.0184
+  epoch 1200/1200: train_loss=0.2906, val_loss=0.3685, val_hi_t[800..1000]=0.0184
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_test_seed1.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=1, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=25.28%, S=84.51%, H=38.92%, ZSL=45.10%
+Best T-noise test H: 38.92% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_awa2_test_train_loss_seed1.png
+Training AWA2 (test) seed=2 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=1.0770, val_loss=1.4218, val_hi_t[800..1000]=1.5851
+  epoch   50/1200: train_loss=0.3733, val_loss=0.4019, val_hi_t[800..1000]=0.0459
+  epoch  100/1200: train_loss=0.3492, val_loss=0.3633, val_hi_t[800..1000]=0.0203
+  epoch  150/1200: train_loss=0.3389, val_loss=0.3549, val_hi_t[800..1000]=0.0194
+  epoch  200/1200: train_loss=0.3299, val_loss=0.3511, val_hi_t[800..1000]=0.0190
+  epoch  250/1200: train_loss=0.3255, val_loss=0.3493, val_hi_t[800..1000]=0.0188
+  epoch  300/1200: train_loss=0.3238, val_loss=0.3486, val_hi_t[800..1000]=0.0187
+  epoch  350/1200: train_loss=0.3197, val_loss=0.3485, val_hi_t[800..1000]=0.0186
+  epoch  400/1200: train_loss=0.3157, val_loss=0.3489, val_hi_t[800..1000]=0.0185
+  epoch  450/1200: train_loss=0.3122, val_loss=0.3495, val_hi_t[800..1000]=0.0185
+  epoch  500/1200: train_loss=0.3106, val_loss=0.3503, val_hi_t[800..1000]=0.0184
+  epoch  550/1200: train_loss=0.3069, val_loss=0.3513, val_hi_t[800..1000]=0.0184
+  epoch  600/1200: train_loss=0.3069, val_loss=0.3523, val_hi_t[800..1000]=0.0183
+  epoch  650/1200: train_loss=0.3040, val_loss=0.3534, val_hi_t[800..1000]=0.0183
+  epoch  700/1200: train_loss=0.3043, val_loss=0.3546, val_hi_t[800..1000]=0.0183
+  epoch  750/1200: train_loss=0.2971, val_loss=0.3557, val_hi_t[800..1000]=0.0183
+  epoch  800/1200: train_loss=0.3016, val_loss=0.3569, val_hi_t[800..1000]=0.0183
+  epoch  850/1200: train_loss=0.2994, val_loss=0.3581, val_hi_t[800..1000]=0.0183
+  epoch  900/1200: train_loss=0.2969, val_loss=0.3592, val_hi_t[800..1000]=0.0182
+  epoch  950/1200: train_loss=0.2973, val_loss=0.3604, val_hi_t[800..1000]=0.0182
+  epoch 1000/1200: train_loss=0.2975, val_loss=0.3616, val_hi_t[800..1000]=0.0182
+  epoch 1050/1200: train_loss=0.2953, val_loss=0.3627, val_hi_t[800..1000]=0.0182
+  epoch 1100/1200: train_loss=0.2971, val_loss=0.3638, val_hi_t[800..1000]=0.0182
+  epoch 1150/1200: train_loss=0.2922, val_loss=0.3649, val_hi_t[800..1000]=0.0182
+  epoch 1200/1200: train_loss=0.2950, val_loss=0.3660, val_hi_t[800..1000]=0.0182
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_test_seed2.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=2, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=22.77%, S=83.83%, H=35.82%, ZSL=43.90%
+Best T-noise test H: 35.82% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_awa2_test_train_loss_seed2.png
+Training AWA2 (test) seed=3 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.6995, val_loss=0.9315, val_hi_t[800..1000]=0.7247
+  epoch   50/1200: train_loss=0.3634, val_loss=0.3930, val_hi_t[800..1000]=0.0311
+  epoch  100/1200: train_loss=0.3504, val_loss=0.3640, val_hi_t[800..1000]=0.0203
+  epoch  150/1200: train_loss=0.3376, val_loss=0.3562, val_hi_t[800..1000]=0.0195
+  epoch  200/1200: train_loss=0.3302, val_loss=0.3527, val_hi_t[800..1000]=0.0192
+  epoch  250/1200: train_loss=0.3275, val_loss=0.3511, val_hi_t[800..1000]=0.0190
+  epoch  300/1200: train_loss=0.3206, val_loss=0.3505, val_hi_t[800..1000]=0.0189
+  epoch  350/1200: train_loss=0.3150, val_loss=0.3505, val_hi_t[800..1000]=0.0188
+  epoch  400/1200: train_loss=0.3114, val_loss=0.3509, val_hi_t[800..1000]=0.0187
+  epoch  450/1200: train_loss=0.3125, val_loss=0.3516, val_hi_t[800..1000]=0.0187
+  epoch  500/1200: train_loss=0.3109, val_loss=0.3525, val_hi_t[800..1000]=0.0186
+  epoch  550/1200: train_loss=0.3067, val_loss=0.3535, val_hi_t[800..1000]=0.0186
+  epoch  600/1200: train_loss=0.3075, val_loss=0.3545, val_hi_t[800..1000]=0.0186
+  epoch  650/1200: train_loss=0.3014, val_loss=0.3557, val_hi_t[800..1000]=0.0185
+  epoch  700/1200: train_loss=0.3048, val_loss=0.3568, val_hi_t[800..1000]=0.0185
+  epoch  750/1200: train_loss=0.3019, val_loss=0.3580, val_hi_t[800..1000]=0.0185
+  epoch  800/1200: train_loss=0.3011, val_loss=0.3592, val_hi_t[800..1000]=0.0185
+  epoch  850/1200: train_loss=0.2997, val_loss=0.3604, val_hi_t[800..1000]=0.0185
+  epoch  900/1200: train_loss=0.2998, val_loss=0.3616, val_hi_t[800..1000]=0.0184
+  epoch  950/1200: train_loss=0.2931, val_loss=0.3628, val_hi_t[800..1000]=0.0184
+  epoch 1000/1200: train_loss=0.2964, val_loss=0.3639, val_hi_t[800..1000]=0.0184
+  epoch 1050/1200: train_loss=0.2938, val_loss=0.3651, val_hi_t[800..1000]=0.0184
+  epoch 1100/1200: train_loss=0.2922, val_loss=0.3662, val_hi_t[800..1000]=0.0184
+  epoch 1150/1200: train_loss=0.2951, val_loss=0.3673, val_hi_t[800..1000]=0.0184
+  epoch 1200/1200: train_loss=0.2948, val_loss=0.3684, val_hi_t[800..1000]=0.0184
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_test_seed3.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=3, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=29.61%, S=84.45%, H=43.84%, ZSL=49.15%
+Best T-noise test H: 43.84% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_awa2_test_train_loss_seed3.png
+Training AWA2 (test) seed=4 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.6917, val_loss=0.9011, val_hi_t[800..1000]=0.7584
+  epoch   50/1200: train_loss=0.3648, val_loss=0.3918, val_hi_t[800..1000]=0.0317
+  epoch  100/1200: train_loss=0.3469, val_loss=0.3629, val_hi_t[800..1000]=0.0201
+  epoch  150/1200: train_loss=0.3381, val_loss=0.3550, val_hi_t[800..1000]=0.0194
+  epoch  200/1200: train_loss=0.3310, val_loss=0.3515, val_hi_t[800..1000]=0.0191
+  epoch  250/1200: train_loss=0.3287, val_loss=0.3498, val_hi_t[800..1000]=0.0189
+  epoch  300/1200: train_loss=0.3225, val_loss=0.3492, val_hi_t[800..1000]=0.0187
+  epoch  350/1200: train_loss=0.3166, val_loss=0.3493, val_hi_t[800..1000]=0.0186
+  epoch  400/1200: train_loss=0.3175, val_loss=0.3497, val_hi_t[800..1000]=0.0186
+  epoch  450/1200: train_loss=0.3134, val_loss=0.3505, val_hi_t[800..1000]=0.0185
+  epoch  500/1200: train_loss=0.3080, val_loss=0.3514, val_hi_t[800..1000]=0.0184
+  epoch  550/1200: train_loss=0.3066, val_loss=0.3524, val_hi_t[800..1000]=0.0184
+  epoch  600/1200: train_loss=0.3038, val_loss=0.3535, val_hi_t[800..1000]=0.0184
+  epoch  650/1200: train_loss=0.3022, val_loss=0.3546, val_hi_t[800..1000]=0.0183
+  epoch  700/1200: train_loss=0.3029, val_loss=0.3558, val_hi_t[800..1000]=0.0183
+  epoch  750/1200: train_loss=0.2994, val_loss=0.3570, val_hi_t[800..1000]=0.0183
+  epoch  800/1200: train_loss=0.3010, val_loss=0.3582, val_hi_t[800..1000]=0.0183
+  epoch  850/1200: train_loss=0.3010, val_loss=0.3595, val_hi_t[800..1000]=0.0183
+  epoch  900/1200: train_loss=0.2962, val_loss=0.3606, val_hi_t[800..1000]=0.0183
+  epoch  950/1200: train_loss=0.2977, val_loss=0.3618, val_hi_t[800..1000]=0.0182
+  epoch 1000/1200: train_loss=0.2986, val_loss=0.3630, val_hi_t[800..1000]=0.0182
+  epoch 1050/1200: train_loss=0.2937, val_loss=0.3642, val_hi_t[800..1000]=0.0182
+  epoch 1100/1200: train_loss=0.2946, val_loss=0.3653, val_hi_t[800..1000]=0.0182
+  epoch 1150/1200: train_loss=0.2915, val_loss=0.3664, val_hi_t[800..1000]=0.0182
+  epoch 1200/1200: train_loss=0.2944, val_loss=0.3676, val_hi_t[800..1000]=0.0182
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_test_seed4.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=4, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=29.85%, S=84.56%, H=44.12%, ZSL=49.90%
+Best T-noise test H: 44.12% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_awa2_test_train_loss_seed4.png

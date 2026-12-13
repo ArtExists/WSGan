@@ -1,0 +1,120 @@
+Training CUB (test) seed=0 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.9622, val_loss=1.0721, val_hi_t[800..1000]=1.0076
+  epoch   50/800: train_loss=0.4041, val_loss=0.6317, val_hi_t[800..1000]=0.3355
+  epoch  100/800: train_loss=0.3836, val_loss=0.4680, val_hi_t[800..1000]=0.1096
+  epoch  150/800: train_loss=0.3699, val_loss=0.4116, val_hi_t[800..1000]=0.0461
+  epoch  200/800: train_loss=0.3594, val_loss=0.3925, val_hi_t[800..1000]=0.0287
+  epoch  250/800: train_loss=0.3396, val_loss=0.3862, val_hi_t[800..1000]=0.0239
+  epoch  300/800: train_loss=0.3358, val_loss=0.3851, val_hi_t[800..1000]=0.0225
+  epoch  350/800: train_loss=0.3256, val_loss=0.3868, val_hi_t[800..1000]=0.0220
+  epoch  400/800: train_loss=0.3191, val_loss=0.3902, val_hi_t[800..1000]=0.0218
+  epoch  450/800: train_loss=0.3198, val_loss=0.3951, val_hi_t[800..1000]=0.0216
+  epoch  500/800: train_loss=0.3048, val_loss=0.4009, val_hi_t[800..1000]=0.0216
+  epoch  550/800: train_loss=0.3087, val_loss=0.4075, val_hi_t[800..1000]=0.0215
+  epoch  600/800: train_loss=0.3039, val_loss=0.4147, val_hi_t[800..1000]=0.0215
+  epoch  650/800: train_loss=0.2903, val_loss=0.4222, val_hi_t[800..1000]=0.0215
+  epoch  700/800: train_loss=0.2924, val_loss=0.4300, val_hi_t[800..1000]=0.0215
+  epoch  750/800: train_loss=0.2857, val_loss=0.4377, val_hi_t[800..1000]=0.0215
+  epoch  800/800: train_loss=0.2784, val_loss=0.4455, val_hi_t[800..1000]=0.0215
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_test_seed0.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=0, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=28.24%, S=62.10%, H=38.83%, ZSL=48.81%
+Best T-noise test H: 38.83% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_cub_test_train_loss_seed0.png
+Training CUB (test) seed=1 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.9412, val_loss=1.0623, val_hi_t[800..1000]=1.0703
+  epoch   50/800: train_loss=0.4117, val_loss=0.6223, val_hi_t[800..1000]=0.3373
+  epoch  100/800: train_loss=0.3810, val_loss=0.4687, val_hi_t[800..1000]=0.1071
+  epoch  150/800: train_loss=0.3675, val_loss=0.4165, val_hi_t[800..1000]=0.0450
+  epoch  200/800: train_loss=0.3469, val_loss=0.3987, val_hi_t[800..1000]=0.0284
+  epoch  250/800: train_loss=0.3388, val_loss=0.3928, val_hi_t[800..1000]=0.0238
+  epoch  300/800: train_loss=0.3327, val_loss=0.3918, val_hi_t[800..1000]=0.0224
+  epoch  350/800: train_loss=0.3211, val_loss=0.3935, val_hi_t[800..1000]=0.0219
+  epoch  400/800: train_loss=0.3229, val_loss=0.3970, val_hi_t[800..1000]=0.0217
+  epoch  450/800: train_loss=0.3146, val_loss=0.4019, val_hi_t[800..1000]=0.0216
+  epoch  500/800: train_loss=0.3069, val_loss=0.4078, val_hi_t[800..1000]=0.0215
+  epoch  550/800: train_loss=0.3023, val_loss=0.4144, val_hi_t[800..1000]=0.0215
+  epoch  600/800: train_loss=0.2968, val_loss=0.4217, val_hi_t[800..1000]=0.0215
+  epoch  650/800: train_loss=0.2915, val_loss=0.4293, val_hi_t[800..1000]=0.0214
+  epoch  700/800: train_loss=0.2884, val_loss=0.4371, val_hi_t[800..1000]=0.0214
+  epoch  750/800: train_loss=0.2894, val_loss=0.4450, val_hi_t[800..1000]=0.0214
+  epoch  800/800: train_loss=0.2739, val_loss=0.4530, val_hi_t[800..1000]=0.0214
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_test_seed1.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=1, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=30.81%, S=61.70%, H=41.10%, ZSL=49.14%
+Best T-noise test H: 41.10% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_cub_test_train_loss_seed1.png
+Training CUB (test) seed=2 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=1.0616, val_loss=1.1880, val_hi_t[800..1000]=1.2889
+  epoch   50/800: train_loss=0.4141, val_loss=0.6630, val_hi_t[800..1000]=0.4235
+  epoch  100/800: train_loss=0.3829, val_loss=0.4751, val_hi_t[800..1000]=0.1321
+  epoch  150/800: train_loss=0.3592, val_loss=0.4134, val_hi_t[800..1000]=0.0519
+  epoch  200/800: train_loss=0.3505, val_loss=0.3929, val_hi_t[800..1000]=0.0304
+  epoch  250/800: train_loss=0.3457, val_loss=0.3864, val_hi_t[800..1000]=0.0245
+  epoch  300/800: train_loss=0.3331, val_loss=0.3852, val_hi_t[800..1000]=0.0228
+  epoch  350/800: train_loss=0.3225, val_loss=0.3869, val_hi_t[800..1000]=0.0222
+  epoch  400/800: train_loss=0.3185, val_loss=0.3903, val_hi_t[800..1000]=0.0220
+  epoch  450/800: train_loss=0.3106, val_loss=0.3950, val_hi_t[800..1000]=0.0219
+  epoch  500/800: train_loss=0.3023, val_loss=0.4008, val_hi_t[800..1000]=0.0218
+  epoch  550/800: train_loss=0.3030, val_loss=0.4074, val_hi_t[800..1000]=0.0218
+  epoch  600/800: train_loss=0.2923, val_loss=0.4145, val_hi_t[800..1000]=0.0217
+  epoch  650/800: train_loss=0.2980, val_loss=0.4220, val_hi_t[800..1000]=0.0217
+  epoch  700/800: train_loss=0.2906, val_loss=0.4297, val_hi_t[800..1000]=0.0217
+  epoch  750/800: train_loss=0.2867, val_loss=0.4375, val_hi_t[800..1000]=0.0217
+  epoch  800/800: train_loss=0.2790, val_loss=0.4454, val_hi_t[800..1000]=0.0217
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_test_seed2.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=2, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=27.86%, S=61.68%, H=38.39%, ZSL=48.29%
+Best T-noise test H: 38.39% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_cub_test_train_loss_seed2.png
+Training CUB (test) seed=3 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.7755, val_loss=0.8737, val_hi_t[800..1000]=0.6862
+  epoch   50/800: train_loss=0.4101, val_loss=0.5524, val_hi_t[800..1000]=0.2094
+  epoch  100/800: train_loss=0.3798, val_loss=0.4418, val_hi_t[800..1000]=0.0722
+  epoch  150/800: train_loss=0.3603, val_loss=0.4020, val_hi_t[800..1000]=0.0359
+  epoch  200/800: train_loss=0.3524, val_loss=0.3876, val_hi_t[800..1000]=0.0260
+  epoch  250/800: train_loss=0.3356, val_loss=0.3827, val_hi_t[800..1000]=0.0231
+  epoch  300/800: train_loss=0.3296, val_loss=0.3820, val_hi_t[800..1000]=0.0222
+  epoch  350/800: train_loss=0.3262, val_loss=0.3838, val_hi_t[800..1000]=0.0219
+  epoch  400/800: train_loss=0.3180, val_loss=0.3874, val_hi_t[800..1000]=0.0217
+  epoch  450/800: train_loss=0.3136, val_loss=0.3923, val_hi_t[800..1000]=0.0216
+  epoch  500/800: train_loss=0.3097, val_loss=0.3981, val_hi_t[800..1000]=0.0215
+  epoch  550/800: train_loss=0.3030, val_loss=0.4047, val_hi_t[800..1000]=0.0215
+  epoch  600/800: train_loss=0.2998, val_loss=0.4117, val_hi_t[800..1000]=0.0214
+  epoch  650/800: train_loss=0.2947, val_loss=0.4192, val_hi_t[800..1000]=0.0214
+  epoch  700/800: train_loss=0.2912, val_loss=0.4268, val_hi_t[800..1000]=0.0214
+  epoch  750/800: train_loss=0.2871, val_loss=0.4345, val_hi_t[800..1000]=0.0214
+  epoch  800/800: train_loss=0.2829, val_loss=0.4422, val_hi_t[800..1000]=0.0214
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_test_seed3.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=3, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=29.90%, S=59.56%, H=39.81%, ZSL=49.25%
+Best T-noise test H: 39.81% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_cub_test_train_loss_seed3.png
+Training CUB (test) seed=4 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=1.2799, val_loss=1.4208, val_hi_t[800..1000]=1.4512
+  epoch   50/800: train_loss=0.4185, val_loss=0.7461, val_hi_t[800..1000]=0.4771
+  epoch  100/800: train_loss=0.3877, val_loss=0.5031, val_hi_t[800..1000]=0.1467
+  epoch  150/800: train_loss=0.3711, val_loss=0.4259, val_hi_t[800..1000]=0.0558
+  epoch  200/800: train_loss=0.3598, val_loss=0.4013, val_hi_t[800..1000]=0.0313
+  epoch  250/800: train_loss=0.3460, val_loss=0.3937, val_hi_t[800..1000]=0.0247
+  epoch  300/800: train_loss=0.3370, val_loss=0.3922, val_hi_t[800..1000]=0.0228
+  epoch  350/800: train_loss=0.3239, val_loss=0.3937, val_hi_t[800..1000]=0.0222
+  epoch  400/800: train_loss=0.3201, val_loss=0.3971, val_hi_t[800..1000]=0.0219
+  epoch  450/800: train_loss=0.3139, val_loss=0.4019, val_hi_t[800..1000]=0.0218
+  epoch  500/800: train_loss=0.3006, val_loss=0.4077, val_hi_t[800..1000]=0.0217
+  epoch  550/800: train_loss=0.3137, val_loss=0.4144, val_hi_t[800..1000]=0.0217
+  epoch  600/800: train_loss=0.3003, val_loss=0.4216, val_hi_t[800..1000]=0.0216
+  epoch  650/800: train_loss=0.2984, val_loss=0.4292, val_hi_t[800..1000]=0.0216
+  epoch  700/800: train_loss=0.2870, val_loss=0.4371, val_hi_t[800..1000]=0.0216
+  epoch  750/800: train_loss=0.2904, val_loss=0.4451, val_hi_t[800..1000]=0.0216
+  epoch  800/800: train_loss=0.2822, val_loss=0.4532, val_hi_t[800..1000]=0.0216
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_test_seed4.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=4, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=26.75%, S=60.95%, H=37.18%, ZSL=46.03%
+Best T-noise test H: 37.18% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase3_cub_test_train_loss_seed4.png

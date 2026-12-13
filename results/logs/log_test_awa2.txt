@@ -1,0 +1,110 @@
+Loaded selected_state_dict from awa2_test_seed0.pt (epoch 1200, rule final)
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=0: H=37.71 U=24.24 S=84.88 ZSL=43.91 NFE=49 [26s]
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=1: H=40.91 U=27.03 S=84.12 ZSL=46.62 NFE=49 [25s]
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=2: H=40.15 U=26.35 S=84.34 ZSL=46.32 NFE=49 [25s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=0: H=42.13 U=28.05 S=84.57 ZSL=47.04 NFE=50 [24s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=1: H=42.07 U=28.02 S=84.41 ZSL=49.11 NFE=50 [25s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=2: H=41.95 U=27.89 S=84.63 ZSL=47.56 NFE=50 [25s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=0: H=40.24 U=26.42 S=84.33 ZSL=45.22 NFE=50 [127s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=1: H=40.36 U=26.55 S=84.07 ZSL=46.28 NFE=50 [26s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=2: H=41.30 U=27.34 S=84.31 ZSL=46.16 NFE=50 [26s]
+Saved results/test_awa2_seed0.json
+# Phase 3 H1 table: AWA2 (test split, 1 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 25.87 ± 0.00 | 84.45 ± 0.00 | 39.59 ± 0.00 | 45.61 ± 0.00 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 27.99 ± 0.00 | 84.54 ± 0.00 | 42.05 ± 0.00 | 47.90 ± 0.00 | +2.46 | 1/1 | n/a | [-1.02, +5.40] |
+| T-gauss_w0.0_N3000_s2.0 | 26.77 ± 0.00 | 84.24 ± 0.00 | 40.63 ± 0.00 | 45.89 ± 0.00 | +1.04 | 1/1 | n/a | [-3.02, +5.25] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Loaded selected_state_dict from awa2_test_seed1.pt (epoch 1200, rule final)
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=0: H=40.65 U=26.73 S=84.75 ZSL=45.92 NFE=49 [26s]
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=1: H=40.19 U=26.38 S=84.37 ZSL=44.97 NFE=49 [25s]
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=2: H=42.49 U=28.40 S=84.36 ZSL=48.21 NFE=49 [25s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=0: H=45.15 U=30.90 S=83.84 ZSL=49.15 NFE=50 [25s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=1: H=43.87 U=29.73 S=83.65 ZSL=48.96 NFE=50 [25s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=2: H=43.25 U=29.08 S=84.40 ZSL=47.38 NFE=50 [25s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=0: H=43.09 U=29.00 S=83.81 ZSL=46.77 NFE=50 [127s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=1: H=41.65 U=27.69 S=83.92 ZSL=45.87 NFE=50 [27s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=2: H=41.55 U=27.66 S=83.44 ZSL=45.94 NFE=50 [26s]
+Saved results/test_awa2_seed1.json
+# Phase 3 H1 table: AWA2 (test split, 2 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.52 ± 0.92 | 84.47 ± 0.03 | 40.35 ± 1.07 | 45.99 ± 0.53 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 28.94 ± 1.35 | 84.25 ± 0.41 | 43.07 ± 1.44 | 48.20 ± 0.42 | +2.72 | 2/2 | 0.250 / 0.500 | [-0.08, +5.64] |
+| T-gauss_w0.0_N3000_s2.0 | 27.45 ± 0.95 | 83.98 ± 0.36 | 41.36 ± 1.04 | 46.04 ± 0.22 | +1.01 | 2/2 | 0.250 / 0.500 | [-1.88, +3.94] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Loaded selected_state_dict from awa2_test_seed2.pt (epoch 1200, rule final)
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=0: H=37.09 U=23.81 S=83.92 ZSL=43.75 NFE=49 [26s]
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=1: H=38.06 U=24.60 S=84.02 ZSL=45.06 NFE=49 [25s]
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=2: H=40.40 U=26.54 S=84.62 ZSL=47.57 NFE=49 [25s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=0: H=42.04 U=28.01 S=84.26 ZSL=47.47 NFE=50 [25s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=1: H=42.84 U=28.73 S=84.20 ZSL=49.44 NFE=50 [25s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=2: H=43.23 U=28.98 S=85.02 ZSL=50.08 NFE=50 [25s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=0: H=43.13 U=28.92 S=84.78 ZSL=47.94 NFE=50 [128s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=1: H=41.68 U=27.68 S=84.33 ZSL=48.45 NFE=50 [27s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=2: H=37.23 U=23.87 S=84.51 ZSL=43.57 NFE=50 [26s]
+Saved results/test_awa2_seed2.json
+# Phase 3 H1 table: AWA2 (test split, 3 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.01 ± 1.10 | 84.38 ± 0.16 | 39.74 ± 1.30 | 45.81 ± 0.48 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 28.82 ± 0.98 | 84.33 ± 0.32 | 42.95 ± 1.04 | 48.47 ± 0.55 | +3.21 | 3/3 | 0.125 / 0.250 | [+1.22, +5.59] |
+| T-gauss_w0.0_N3000_s2.0 | 27.24 ± 0.76 | 84.17 ± 0.41 | 41.14 ± 0.83 | 46.25 ± 0.38 | +1.40 | 3/3 | 0.125 / 0.250 | [-0.78, +4.05] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Loaded selected_state_dict from awa2_test_seed3.pt (epoch 1200, rule final)
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=0: H=39.21 U=25.50 S=84.80 ZSL=45.16 NFE=49 [26s]
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=1: H=43.40 U=29.09 S=85.43 ZSL=48.31 NFE=49 [25s]
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=2: H=42.15 U=28.03 S=84.94 ZSL=48.19 NFE=49 [25s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=0: H=44.57 U=30.29 S=84.31 ZSL=49.73 NFE=50 [25s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=1: H=45.85 U=31.47 S=84.43 ZSL=51.42 NFE=50 [25s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=2: H=44.19 U=29.94 S=84.27 ZSL=49.66 NFE=50 [25s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=0: H=43.91 U=29.69 S=84.24 ZSL=50.14 NFE=50 [127s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=1: H=45.66 U=31.24 S=84.79 ZSL=50.04 NFE=50 [26s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=2: H=43.13 U=28.88 S=85.16 ZSL=48.13 NFE=50 [26s]
+Saved results/test_awa2_seed3.json
+# Phase 3 H1 table: AWA2 (test split, 4 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.39 ± 1.18 | 84.55 ± 0.36 | 40.20 ± 1.41 | 46.17 ± 0.81 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 29.26 ± 1.19 | 84.33 ± 0.26 | 43.43 ± 1.28 | 48.92 ± 1.01 | +3.23 | 4/4 | 0.062 / 0.125 | [+1.43, +5.33] |
+| T-gauss_w0.0_N3000_s2.0 | 27.91 ± 1.48 | 84.31 ± 0.44 | 41.91 ± 1.69 | 47.04 ± 1.63 | +1.71 | 4/4 | 0.062 / 0.125 | [-0.23, +4.18] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Loaded selected_state_dict from awa2_test_seed4.pt (epoch 1200, rule final)
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=0: H=41.38 U=27.39 S=84.54 ZSL=47.59 NFE=49 [26s]
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=1: H=39.16 U=25.47 S=84.69 ZSL=46.98 NFE=49 [25s]
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=2: H=40.28 U=26.47 S=84.24 ZSL=46.27 NFE=49 [25s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=0: H=42.77 U=28.65 S=84.35 ZSL=49.88 NFE=50 [24s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=1: H=43.80 U=29.61 S=84.15 ZSL=49.24 NFE=50 [25s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=2: H=43.39 U=29.25 S=83.93 ZSL=48.85 NFE=50 [25s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=0: H=40.59 U=26.78 S=83.80 ZSL=46.86 NFE=50 [126s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=1: H=41.10 U=27.15 S=84.50 ZSL=47.24 NFE=50 [26s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=2: H=41.83 U=27.80 S=84.49 ZSL=50.13 NFE=50 [26s]
+Saved results/test_awa2_seed4.json
+# Phase 3 H1 table: AWA2 (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 26.40 ± 1.02 | 84.54 ± 0.32 | 40.22 ± 1.22 | 46.32 ± 0.78 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 29.24 ± 1.03 | 84.29 ± 0.24 | 43.41 ± 1.11 | 49.00 ± 0.89 | +3.19 | 5/5 | 0.031 / 0.062 | [+1.25, +5.66] |
+| T-gauss_w0.0_N3000_s2.0 | 27.78 ± 1.32 | 84.30 ± 0.38 | 41.76 ± 1.50 | 47.25 ± 1.48 | +1.55 | 5/5 | 0.031 / 0.062 | [-0.76, +4.48] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+

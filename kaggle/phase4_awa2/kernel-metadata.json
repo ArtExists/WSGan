@@ -1,0 +1,17 @@
+{
+  "id": "evildeity/wsgan-phase4-awa2",
+  "title": "wsgan-phase4-awa2",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "evildeity/wsgan-code",
+    "evildeity/wsgan-ckpt-awa2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

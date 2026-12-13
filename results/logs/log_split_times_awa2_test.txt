@@ -1,0 +1,11 @@
+AWA2 test: 10 unseen classes use 8 split nodes
+          root (depth 0, 9 kids, n=23527): E-cls t=981 (logSNR -7.04)  margin=0.050 [580s]
+  order_Perissodactyla (depth 1, 2 kids, n=1503): E-cls t=981 (logSNR -7.04)  margin=0.050 [52s]
+  order_Cetacea (depth 1, 2 kids, n=796): E-cls t=972 (logSNR -6.26)  margin=0.050 [87s]
+  order_Carnivora (depth 1, 6 kids, n=10059): E-cls t=972 (logSNR -6.26)  margin=0.050 [372s]
+  order_Artiodactyla (depth 1, 4 kids, n=5958): E-cls t=972 (logSNR -6.26)  margin=0.050 [365s]
+  order_Rodentia (depth 1, 4 kids, n=1898): E-cls t=981 (logSNR -7.04)  margin=0.050 [111s]
+  family_Bovidae (depth 2, 3 kids, n=3234): E-cls t=981 (logSNR -7.04)  margin=0.050 [136s]
+  family_Felidae (depth 2, 2 kids, n=3090): E-cls t=987 (logSNR -7.80)  margin=0.050 [67s]
+Saved /kaggle/working/WSGan/results/split_times_awa2_test_seed0.json
+Saved /kaggle/working/WSGan/results/figures/phase3_split_times_awa2_test_seed0.png
