@@ -10,6 +10,36 @@ from sklearn.model_selection import StratifiedKFold
 from src.diffusion import CosineSchedule, ddim_sample
 
 
+def _fit_predict_logreg_torch(
+    x_tr: torch.Tensor,
+    y_tr: torch.Tensor,
+    x_te: torch.Tensor,
+    n_classes: int,
+    C: float = 1.0,
+    max_iter: int = 300,
+) -> np.ndarray:
+    """Multinomial L2 logistic regression with sklearn's objective (C * sum CE + 0.5 ||W||^2),
+    fitted by full-batch L-BFGS on the features' device. Used for 2048-d real features where
+    sklearn is too slow; the intercept is unpenalized as in sklearn."""
+    n, d = x_tr.shape
+    W = torch.zeros(d, n_classes, device=x_tr.device, dtype=torch.float32, requires_grad=True)
+    b = torch.zeros(n_classes, device=x_tr.device, dtype=torch.float32, requires_grad=True)
+    opt = torch.optim.LBFGS([W, b], lr=1.0, max_iter=max_iter, tolerance_grad=1e-6,
+                            tolerance_change=1e-9, history_size=20, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        logits = x_tr @ W + b
+        loss = torch.nn.functional.cross_entropy(logits, y_tr, reduction="mean")
+        loss = loss + 0.5 / (C * n) * (W * W).sum()
+        loss.backward()
+        return loss
+
+    opt.step(closure)
+    with torch.no_grad():
+        return torch.argmax(x_te @ W + b, dim=1).cpu().numpy()
+
+
 def estimate_split_e_cls(
     x_seen: torch.Tensor,
     child_labels: np.ndarray,
@@ -19,8 +49,11 @@ def estimate_split_e_cls(
     n_splits: int = 5,
     seed: int = 0,
     max_iter: int = 300,
+    backend: str = "sklearn",
 ) -> Tuple[int, Dict[str, np.ndarray]]:
     """Estimate split time t_a via 5-fold logistic regression on noised child features.
+
+    backend='sklearn' (default, used for the toy) or 'torch' (same L2 objective, L-BFGS on GPU).
 
     Returns (t_a, curve_dict) where t_a is the smallest t on the log-SNR grid at
     which balanced accuracy stays <= chance + delta for all t' >= t.
@@ -53,9 +86,15 @@ def estimate_split_e_cls(
 
         fold_accs = []
         for train_idx, val_idx in skf.split(xt_np, y):
-            clf = LogisticRegression(max_iter=max_iter, random_state=seed)
-            clf.fit(xt_np[train_idx], y[train_idx])
-            preds = clf.predict(xt_np[val_idx])
+            if backend == "torch":
+                y_t = torch.from_numpy(y).to(xt.device)
+                preds = _fit_predict_logreg_torch(
+                    xt[train_idx], y_t[train_idx], xt[val_idx], n_children, max_iter=max_iter
+                )
+            else:
+                clf = LogisticRegression(max_iter=max_iter, random_state=seed)
+                clf.fit(xt_np[train_idx], y[train_idx])
+                preds = clf.predict(xt_np[val_idx])
             fold_accs.append(balanced_accuracy_score(y[val_idx], preds))
         bal_accs[idx] = float(np.mean(fold_accs))
 

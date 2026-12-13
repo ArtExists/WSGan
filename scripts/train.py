@@ -269,7 +269,7 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
     ax.legend(fontsize=8.5)
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    plot_path = fig_dir / f"phase2_{ds.lower()}_{mode}_loss_seed{seed}.png"
+    plot_path = fig_dir / f"{cfg['experiment_id']}_loss_seed{seed}.png"
     fig.savefig(plot_path, dpi=160)
     plt.close(fig)
     print(f"Saved loss curve to {plot_path}", flush=True)

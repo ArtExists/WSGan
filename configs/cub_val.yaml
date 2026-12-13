@@ -1,4 +1,4 @@
-experiment_id: phase2_cub_val_train
+experiment_id: phase3_cub_val_train
 dataset: CUB
 mode: val
 seeds: [0]

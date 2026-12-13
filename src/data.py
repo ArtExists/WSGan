@@ -59,12 +59,16 @@ def load_xlsa17_split(
     mode: str = "val",
     data_dir: str = "data/xlsa17",
     normalize: bool = True,
+    val_seen_holdout: float = 0.2,
+    val_holdout_seed: int = 12345,
 ) -> GZSLDatasetSplit:
     """Load an xlsa17 dataset split ('CUB', 'AWA2', or 'SUN').
 
     Modes:
-      - 'val': seen_train = train_loc & trainval_loc, seen_test = train_loc & test_seen_loc,
-               unseen_test = val_loc. Asserts zero overlap with test_unseen_loc.
+      - 'val': unseen_test = val_loc; seen_train / seen_test come from train_loc. With v1 split
+               files: train_loc & trainval_loc / train_loc & test_seen_loc. With v2.0 files
+               (no overlap): a fixed stratified `val_seen_holdout` fraction per train class is
+               held out as seen_test. Asserts zero overlap with test_unseen_loc.
       - 'test': seen_train = trainval_loc, seen_test = test_seen_loc,
                 unseen_test = test_unseen_loc.
     """
@@ -94,8 +98,25 @@ def load_xlsa17_split(
     if mode == "val":
         tv_set = set(trainval_loc.tolist())
         ts_set = set(test_seen_loc.tolist())
-        seen_train_idx = np.array([i for i in train_loc if i in tv_set], dtype=np.int64)
-        seen_test_idx = np.array([i for i in train_loc if i in ts_set], dtype=np.int64)
+        if any(i in ts_set for i in train_loc):
+            # v1 split files: train_loc overlaps test_seen_loc; use that overlap as held-out seen.
+            seen_train_idx = np.array([i for i in train_loc if i in tv_set], dtype=np.int64)
+            seen_test_idx = np.array([i for i in train_loc if i in ts_set], dtype=np.int64)
+        else:
+            # v2.0 split files: train_loc is a subset of trainval_loc with no test images.
+            # Hold out a fixed stratified fraction of each train class as the seen-val set,
+            # so no test_seen_loc / test_unseen_loc image is ever used for tuning.
+            rng = np.random.default_rng(val_holdout_seed)
+            tr_list, te_list = [], []
+            for c in np.unique(labels[train_loc]):
+                idx = np.sort(train_loc[labels[train_loc] == c])
+                idx = rng.permutation(idx)
+                n_te = max(1, int(round(val_seen_holdout * len(idx))))
+                te_list.append(idx[:n_te])
+                tr_list.append(idx[n_te:])
+            seen_train_idx = np.sort(np.concatenate(tr_list))
+            seen_test_idx = np.sort(np.concatenate(te_list))
+            assert not (set(seen_test_idx.tolist()) & ts_set)
         unseen_test_idx = val_loc
 
         seen_classes = sorted(np.unique(labels[seen_train_idx]).tolist())

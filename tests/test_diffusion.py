@@ -75,6 +75,24 @@ class TestDiffusion(unittest.TestCase):
         self.assertLess(w2, 0.35)
 
 
+class TestTorchProbe(unittest.TestCase):
+    def test_torch_probe_matches_sklearn_logreg(self):
+        """The GPU L-BFGS probe used for real features must agree with sklearn's LogisticRegression."""
+        import numpy as np
+        from sklearn.linear_model import LogisticRegression
+        from src.split_time import _fit_predict_logreg_torch
+
+        rng = np.random.default_rng(0)
+        means = rng.normal(size=(3, 20)) * 0.8
+        y = np.repeat(np.arange(3), 80)
+        x = (means[y] + rng.normal(size=(240, 20))).astype(np.float32)
+        tr, te = np.arange(0, 240, 2), np.arange(1, 240, 2)
+        sk = LogisticRegression(max_iter=1000).fit(x[tr], y[tr]).predict(x[te])
+        tp = _fit_predict_logreg_torch(
+            torch.from_numpy(x[tr]), torch.from_numpy(y[tr]), torch.from_numpy(x[te]), 3, max_iter=500
+        )
+        assert np.mean(sk == tp) >= 0.97
+
+
 if __name__ == "__main__":
     unittest.main()
-

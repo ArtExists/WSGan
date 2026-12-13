@@ -80,6 +80,10 @@ def diversity_ratio(x_synth: np.ndarray, x_real_unseen: np.ndarray) -> float:
 
 
 def get_git_commit() -> str:
+    import os
+
+    if os.environ.get("WSGAN_COMMIT"):  # set by the Kaggle runner, where the code has no .git
+        return os.environ["WSGAN_COMMIT"]
     try:
         out = subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"],
