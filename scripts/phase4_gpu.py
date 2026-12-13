@@ -199,7 +199,7 @@ def h4_diagnostics(ctx: Ctx, w: float, frozen: dict) -> dict:
     return {"N": H4_N, "w": w, "t_grid": H4_T_GRID, "records": recs}
 
 
-def run_seed(cfg: dict, seed: int) -> None:
+def run_seed(cfg: dict, seed: int, alpha_only: bool = False) -> None:
     assert cfg["mode"] == "test"
     ds = cfg["dataset"].lower()
     ctx = Ctx(cfg, seed)
@@ -210,6 +210,12 @@ def run_seed(cfg: dict, seed: int) -> None:
                {"trunk": "alpha-mix", "w": base_methods["T-noise"]["w"], "N": base_methods["T-noise"]["N"],
                 "s": 1.0, "alpha": alpha}]
     out = {"dataset": cfg["dataset"], "seed": seed, "methods": {}}
+    p_out = ROOT / "results" / f"test4_{ds}_seed{seed}.json"
+    if alpha_only:
+        # re-tuned alpha: keep the other Phase 4 rows, replace the alpha-mix row
+        out = json.load(open(p_out, encoding="utf-8"))
+        out["methods"] = {k: v for k, v in out["methods"].items() if not k.startswith("alpha-mix")}
+        methods = [m for m in methods if m["trunk"] == "alpha-mix"]
     for m in methods:
         key, reps = method_key(m), []
         for r in range(int(cfg["test"]["eval_repeats"])):
@@ -231,6 +237,9 @@ def run_seed(cfg: dict, seed: int) -> None:
                   f"[{time.time()-t0:.0f}s]", flush=True)
         out["methods"][key] = {"config": m, "repeats": reps}
         save_json(out, ROOT / "results" / f"test4_{ds}_seed{seed}.json")
+    if alpha_only:
+        print(f"Saved test4_{ds}_seed{seed}.json (alpha-mix row only)", flush=True)
+        return
     frozen = {"T-real": tr["s"], "T-real-sim": tr["s"], "T-gauss": base_methods["T-gauss"]["s"]}
     h4 = h4_diagnostics(ctx, float(tr["w"]), frozen)
     save_json({"dataset": cfg["dataset"], "seed": seed, **h4}, ROOT / "results" / f"phase4_h4_{ds}_seed{seed}.json")
@@ -293,6 +302,7 @@ def main() -> None:
     ap.add_argument("--alpha-val", action="store_true")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--alpha-only", action="store_true", help="with --seed: rerun only the alpha-mix row")
     args = ap.parse_args()
     cfg = load_cfg(args.config)
     if args.alpha_val:
@@ -300,7 +310,7 @@ def main() -> None:
     elif args.summary:
         summarize(cfg)
     else:
-        run_seed(cfg, 0 if args.seed is None else args.seed)
+        run_seed(cfg, 0 if args.seed is None else args.seed, alpha_only=args.alpha_only)
 
 
 if __name__ == "__main__":
