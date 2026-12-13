@@ -1,0 +1,23 @@
+# Phase 3 FINAL test run for H1 (CUB). Every setting below was chosen on validation classes
+# (runs v5/v6, results/results.csv) and is frozen here; nothing is tuned on test classes.
+experiment_id: phase3_cub_test
+dataset: CUB
+mode: test
+tree: trees/cub.json
+train_config: configs/cub_test.yaml
+seeds: [0, 1, 2, 3, 4]
+split_time:              # E-cls only (model-free: probe on forward-noised seen trainval features)
+  estimator: e_cls
+  n_grid: 30
+  delta: 0.05
+  delta_sensitivity: [0.02, 0.05, 0.10]
+  probe_max_iter: 300
+  e_cls_noise_draws: 3
+  e_cls_null_z: 1.645
+test:
+  eval_repeats: 3        # independent sampling draws per (seed, method), averaged
+  bootstrap: 2000
+  methods:               # val best (run v5, seed 0): T-noise 41.84, T-real 44.57, T-gauss 43.35
+    - {trunk: T-noise, w: 1.0, N: 300, s: 1.0}
+    - {trunk: T-real,  w: 1.0, N: 300, s: 0.75}
+    - {trunk: T-gauss, w: 1.0, N: 300, s: 1.0}

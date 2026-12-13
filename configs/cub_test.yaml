@@ -1,0 +1,32 @@
+# Phase 3 FINAL test run (trainval -> test_unseen). Settings frozen from validation on 2026-12-13.
+experiment_id: phase3_cub_test_train
+dataset: CUB
+mode: test
+seeds: [0, 1, 2, 3, 4]
+diffusion:
+  T: 1000
+  num_steps: 50
+model:
+  hidden_dim: 1024
+  n_blocks: 4
+  time_dim: 128
+  attr_emb_dim: 256
+  dropout: 0.0
+  p_uncond: 0.1
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 512
+  epochs: 800   # FROZEN: val-H selected epoch 800 (run v5: 400->34.8, 800->42.0, 1200->40.9, 1500->40.2)
+  save_epochs: []
+  select_checkpoint: final   # fixed epoch count; no selection on test classes
+  ema_decay: 0.999
+  eval_every: 50
+eval_t_noise:
+  guidance_scales: [1.0]   # FROZEN from validation (single setting, no grid on test)
+  n_per_class: [300]
+  clf_epochs: 60
+  clf_lr: 1.0e-3
+  clf_batch_size: 256
+  clf_weight_decay: 1.0e-4
+checkpoint_dir: data/checkpoints
+

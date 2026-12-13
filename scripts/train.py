@@ -303,12 +303,14 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=str, default="configs/cub_val.yaml")
+    parser.add_argument("--seed", type=int, default=None, help="train only this seed (default: all in config)")
     args = parser.parse_args()
     with open(ROOT / args.config, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    for s in cfg["seeds"]:
+    seeds = cfg["seeds"] if args.seed is None else [args.seed]
+    for s in seeds:
         train_one_seed(cfg, int(s), device)
 
 
