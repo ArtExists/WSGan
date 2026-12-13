@@ -24,9 +24,11 @@ SEED = 0
 URL = "http://datasets.d2.mpi-inf.mpg.de/xian/xlsa17.zip"
 
 WORK = Path("/kaggle/working/WSGan")
-inputs = [p for p in Path("/kaggle/input").glob("*") if (p / "src").exists() or (p / "WSGan" / "src").exists()]
-assert inputs, f"code dataset not found under /kaggle/input: {list(Path('/kaggle/input').glob('*'))}"
-SRC = inputs[0] / "WSGan" if (inputs[0] / "WSGan" / "src").exists() else inputs[0]
+hits = sorted(Path("/kaggle/input").rglob("split_time.py"), key=lambda p: len(p.parts))
+hits = [h for h in hits if h.parent.name == "src" and (h.parent.parent / "scripts").exists()]
+assert hits, f"code dataset not found under /kaggle/input: {[str(p) for p in Path('/kaggle/input').rglob('*')][:30]}"
+SRC = hits[0].parent.parent
+print("code from:", SRC, flush=True)
 if not WORK.exists():
     shutil.copytree(SRC, WORK)
 os.chdir(WORK)
