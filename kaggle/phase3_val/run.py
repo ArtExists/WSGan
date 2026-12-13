@@ -6,7 +6,7 @@ Data:    xlsa17 v2.0 is downloaded from the official MPI link and checked agains
 Outputs: /kaggle/working/WSGan/results (results.csv rows, JSON, figures, logs) and
          data/checkpoints. Download them with `kaggle kernels output`.
 
-WSGAN_DATASETS (default "CUB,AWA2") selects what runs.
+WSGAN_DATASETS (default "AWA2" for run v6; CUB,AWA2 for both) selects what runs.
 """
 
 import hashlib
@@ -19,7 +19,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DATASETS = os.environ.get("WSGAN_DATASETS", "CUB,AWA2").split(",")
+# run v6: AWA2-only rerun with N up to 3000
+DATASETS = os.environ.get("WSGAN_DATASETS", "AWA2").split(",")
 SEED = 0
 URL = "http://datasets.d2.mpi-inf.mpg.de/xian/xlsa17.zip"
 
