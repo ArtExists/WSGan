@@ -7,6 +7,7 @@ Fixes (each anchor must be found exactly once, otherwise the script stops):
 1. DFG: the epoch loop reads `ZERODIFF.interval_recorder_sum` (the class, not the instance) -> AttributeError.
 2. DFG: progressive sampling calls `.to(x_t.device)` before x_t exists -> UnboundLocalError.
 3. DFG loads netR with key 'state_dict_G_con', but the DRG script saves 'state_dict_R' -> KeyError.
+3b. DRG evaluation calls NumPy's `.copy()` on torch tensors -> AttributeError (now `.clone()`).
 Additions:
 4. Empty __init__.py in datasets/ and classifiers/: without them an installed package called `datasets`
    (HuggingFace, present on Kaggle) shadows ZeroDiff's folder and the import fails.
@@ -18,6 +19,10 @@ import sys
 from pathlib import Path
 
 EDITS = {
+    "zerodiff_DRG_train.py": [
+        ("syn_unseen_feat = syn_unseen_con.copy()", "syn_unseen_feat = syn_unseen_con.clone()"),
+        ("syn_seen_feat = syn_seen_con.copy()", "syn_seen_feat = syn_seen_con.clone()"),
+    ],
     "zerodiff_DFG_train.py": [
         ("ZERODIFF.interval_recorder_sum['criticD_train_real_x0']",
          "zerodiff.interval_recorder_sum['criticD_train_real_x0']"),
