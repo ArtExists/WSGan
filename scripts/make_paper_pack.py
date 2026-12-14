@@ -40,10 +40,11 @@ FIGURES = {
 }
 TABLES = ["phase3_h1_cub.md", "phase3_h1_awa2.md", "phase4_table2_cub.md", "phase4_table2_awa2.md",
           "phase4_h3.md", "phase4_h3h4.md", "phase4_val_ablation.md", "phase4_compute.md",
-          "phase4_table2_cub_ft.md", "phase4_table2_awa2_ft.md"]
+          "phase4_table2_cub_ft.md", "phase4_table2_awa2_ft.md",
+          "phase7_controls_cub.md", "phase7_controls_awa2.md"]
 CONTEXT = ["phase1_fixes.md", "phase3_gate.md", "phase4_gate.md", "DATA_VERSIONS.md",
            "phase5_pilot_prereg.md", "phase5_pilot.md", "phase5_zerodiff_notes.md",
-           "phase6_strong_features_plan.md", "phase6_strong_features.md"]
+           "phase6_strong_features_plan.md", "phase6_strong_features.md", "phase7_controls_prereg.md"]
 
 
 def write_csv(path: Path, header: list, rows: list) -> None:
@@ -79,14 +80,16 @@ def main() -> None:
     shutil.copy2(R / "results.csv", P / "data" / "results.csv")
     for pat in ("test_*_seed*.json", "test4_*_seed*.json", "phase4_h4_*_seed*.json", "sweep_*_val_*.json",
                 "split_times_*.json", "phase4_alpha_*_val.json", "phase3_h1_*.json", "phase4_table2_*.json",
-                "phase4_h3.json", "phase4_h3h4.json", "phase4_compute.json", "zerodiff_*_pilot_seed*.json"):
+                "phase4_h3.json", "phase4_h3h4.json", "phase4_compute.json", "zerodiff_*_pilot_seed*.json",
+                "test7_*_seed*.json", "phase7_h4_*_seed*.json", "phase7_controls_*.json", "phase7_fixed_t_*_val.json"):
         for f in R.glob(pat):
             shutil.copy2(f, P / "data" / "raw" / f.name)
     for f in (ROOT / "trees").glob("*"):
         shutil.copy2(f, P / "context" / "trees" / f.name)
     for c in ("cub_test.yaml", "awa2_test.yaml", "cub_test_phase3.yaml", "awa2_test_phase3.yaml",
               "cub_val.yaml", "awa2_val.yaml", "cub_val_phase3.yaml", "awa2_val_phase3.yaml",
-              "cub_test_ft.yaml", "awa2_test_ft.yaml", "cub_test_phase3_ft.yaml", "awa2_test_phase3_ft.yaml"):
+              "cub_test_ft.yaml", "awa2_test_ft.yaml", "cub_test_phase3_ft.yaml", "awa2_test_phase3_ft.yaml",
+              "cub_test_phase7.yaml", "awa2_test_phase7.yaml"):
         if (ROOT / "configs" / c).exists():
             shutil.copy2(ROOT / "configs" / c, P / "context" / "configs" / c)
 
@@ -239,6 +242,46 @@ def main() -> None:
                "dH_ci95_lo_classes", "dH_ci95_hi_classes", "seeds_better", "wilcoxon_p_one_sided",
                "wilcoxon_p_two_sided"], rows)
     write_csv(P / "data" / "per_seed_H_test_ft.csv", ["dataset", "method", "seed", "H"], rows_seed)
+
+    # 10. Phase 7: three sampling-only controls (context/phase7_controls_prereg.md), 5 seeds x 3 draws
+    rows, rows_seed, rows_val = [], [], []
+    for ds, d in DS.items():
+        t = json.load(open(R / f"phase7_controls_{d}.json", encoding="utf-8"))
+        prim = {p["reference"]: p for p in t["primary"]}
+        for key, m in t["methods"].items():
+            c = m["config"]
+            dh = m.get("dH_vs_T-noise", {}).get("mean")
+            ci = m.get("dH_ci95_classes") or [None, None]
+            p = prim.get(key)
+            rows.append([ds, c["trunk"], c.get("w"), c.get("N"), c.get("s"), c.get("t"),
+                         *(round(m[k]["mean"], 2) for k in ("U", "S", "H", "ZSL")), round(m["H"]["std"], 2),
+                         round(t["mean_nfe"][key], 1),
+                         None if dh is None else round(dh, 2),
+                         None if ci[0] is None else round(ci[0], 2), None if ci[1] is None else round(ci[1], 2),
+                         m.get("n_seeds_better"), m.get("wilcoxon_greater_p"), m.get("wilcoxon_two_sided_p"),
+                         *((p["control"], round(p["dH_mean"], 2), p["n_seeds_better"], p["n_seeds_worse"],
+                            p["wilcoxon_greater_p"], p["wilcoxon_two_sided_p"], round(p["dH_ci95_classes"][0], 2),
+                            round(p["dH_ci95_classes"][1], 2), p["outcome"]) if p else (None,) * 9),
+                         len(t["seeds"]), t["eval_repeats"]])
+            for k, h in zip(t["seeds"], m["H"]["per_seed"]):
+                rows_seed.append([ds, c["trunk"], k, round(h, 3)])
+        v = json.load(open(R / f"phase7_fixed_t_{d}_val.json", encoding="utf-8"))
+        for tt, e in [(str(x), v["fixed"][str(x)]) for x in v["grid"]] + [("per-node", v["per_node"])]:
+            for dr in e["draws"]:
+                rows_val.append([ds, tt, dr["repeat"], round(dr["H"] * 100, 2), round(dr["U"] * 100, 2),
+                                 round(dr["S"] * 100, 2), round(e["mean_H"] * 100, 2),
+                                 int(tt == str(v["t_star"])), int(tt in map(str, v["tie_candidates"]))])
+    write_csv(P / "data" / "controls_test.csv",
+              ["dataset", "method", "w", "N", "s", "t_fixed", "U", "S", "H", "ZSL", "H_std_over_seeds", "mean_NFE",
+               "dH_vs_T-noise", "dH_ci95_lo_classes", "dH_ci95_hi_classes", "seeds_better_vs_T-noise",
+               "wilcoxon_p_one_sided_vs_T-noise", "wilcoxon_p_two_sided_vs_T-noise",
+               "primary_control", "primary_dH_T-real_minus_this", "primary_seeds_better", "primary_seeds_worse",
+               "primary_wilcoxon_p_one_sided", "primary_wilcoxon_p_two_sided", "primary_dH_ci95_lo_classes",
+               "primary_dH_ci95_hi_classes", "primary_outcome", "n_seeds", "draws_per_seed"], rows)
+    write_csv(P / "data" / "per_seed_H_controls.csv", ["dataset", "method", "seed", "H"], rows_seed)
+    write_csv(P / "data" / "fixed_t_validation.csv",
+              ["dataset", "handover_t", "draw", "H", "U", "S", "mean_H_over_draws", "selected_t_star",
+               "within_0.10_H_of_best"], rows_val)
 
     print(f"paper_pack built at {P}")
     for sub in ("figures", "tables", "data", "data/raw", "context"):

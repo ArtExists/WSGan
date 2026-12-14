@@ -1,4 +1,4 @@
-# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4 + Phase 5 ZeroDiff pilot + Phase 6 strong features, 2026-12-14)
+# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4 + Phase 5 ZeroDiff pilot + Phase 6 strong features + Phase 7 controls, 2026-12-15)
 
 This folder is everything needed to write the paper from the results we have so far. Read this file
 first; it points to every table, figure and data file. Phase 5 (ZeroDiff) is a pre-registered pilot with a
@@ -278,6 +278,69 @@ CI excludes 0.
 - Our attributes are not ZeroDiff's: CUB uses 312-d attributes, not 1024-d text embeddings. These H values are
   not comparable with ZeroDiff's published numbers.
 
+## 4d. Phase 7 controls (pre-registered, test)
+
+Source: `context/phase7_controls_prereg.md` (pre-registration ff3f549, amendment ffa8b87, t\* frozen in a238c3d,
+all before any test run), `tables/phase7_controls_{cub,awa2}.md`, `data/controls_test.csv`,
+`data/per_seed_H_controls.csv`, `data/fixed_t_validation.csv`.
+
+- **Design:** three sampling-only controls on the res101 models, each changing exactly one thing about T-real at the
+  frozen setting. Same trained denoiser per seed, same w, N, step count, sampling seeds and classifier seed.
+  5 seeds × 3 draws, same statistics as Table 2.
+  - **C1, T-rand-out:** x0 from seen classes outside the ancestor's subtree, same t_h as T-real.
+  - **C2, T-noise-th:** x_{t_h} ~ N(0, I), same t_h and same step grid (same NFE) as T-real.
+  - **C3, T-real-fixed:** one handover t\* for every unseen class, chosen on validation (CUB t\* = 940,
+    AWA2 t\* = 960).
+- **Checks:** the T-noise and T-real reruns reproduce Phase 3 exactly (largest |ΔH| 0.0000 on both datasets), so
+  the Table 2 numbers stand. T-real, T-rand-out and T-noise-th had identical per-class t_h and NFE in every draw.
+
+| Dataset | T-noise H | T-real H | T-rand-out H | T-noise-th H | T-real-fixed H |
+|---|---|---|---|---|---|
+| CUB | 40.39 | 42.09 | 38.25 | 38.79 | 41.55 (t\* = 940) |
+| AWA2 | 40.22 | 43.41 | 41.01 | 40.90 | 44.92 (t\* = 960) |
+
+**Primary comparisons** (ΔH = H(T-real) − H(control); the outcome label is computed by code from the
+pre-registered rule):
+
+| Control | Dataset | ΔH | Seeds better / worse | Wilcoxon p (one-sided / two-sided) | ΔH 95% CI (classes) | Outcome |
+|---|---|---|---|---|---|---|
+| C1 | CUB | +3.84 | 5/0 | 0.031 / 0.062 | [+1.60, +6.06] | supported |
+| C1 | AWA2 | +2.39 | 5/0 | 0.031 / 0.062 | [+0.65, +5.14] | supported |
+| C2 | CUB | +3.30 | 5/0 | 0.031 / 0.062 | [+0.73, +5.87] | supported |
+| C2 | AWA2 | +2.51 | 5/0 | 0.031 / 0.062 | [+0.86, +4.81] | supported |
+| C3 | CUB | +0.54 | 4/1 | 0.094 / 0.188 | [-0.35, +1.51] | partial |
+| C3 | AWA2 | -1.51 | 1/4 | 0.969 / 0.125 | [-4.68, +1.67] | not supported |
+
+C3 is two-sided; C1 and C2 are one-sided (ΔH > 0).
+
+**Pre-registered sentences (use these, not new wording):**
+- C1, both datasets: "An unrelated seen feature at the same handover does worse: the relative matters."
+- C2, both datasets: "Pure noise started at the same step does worse: the relative's faint signal matters."
+- C3, CUB (partial): "Per-node split times add value over one tuned handover. Consistent in direction, not
+  significant at class level."
+- C3, AWA2 (not supported): "A single validation-tuned handover does as well; split times guide the handover range
+  but per-class timing is not shown to matter."
+
+**Secondary results (descriptive only, no decision):**
+- Schedule effect H(T-noise-th) − H(T-noise): CUB -1.59 (0/5 seeds better, CI [-2.57, -0.57]); AWA2 +0.68
+  (5/5 seeds, CI [-0.01, +1.56]).
+- T-rand-out diagnostics (Phase 4 H4 definitions, N = 200, mean over seeds):
+
+  | Dataset | Start | Source-class capture | Ancestor capture | Diversity ratio |
+  |---|---|---|---|---|
+  | CUB | T-real | 0.391 | 0.593 | 0.719 |
+  | CUB | T-rand-out | 0.109 | 0.257 | 0.784 |
+  | AWA2 | T-real | 0.166 | 0.437 | 0.789 |
+  | AWA2 | T-rand-out | 0.040 | 0.390 | 0.798 |
+
+**Caveats stated in advance (prereg):**
+- AWA2 C3 is a weak test of per-class timing. T-real's AWA2 test handovers are only 986, 990 and 993, so per-node
+  and single-handover sampling differ little. A "not supported" C3 on AWA2 says little about per-class timing.
+- On CUB, 4 classes have per-node handovers (773, 840) below the grid's bottom (900), so for those classes C3 also
+  tests an earlier handover than any grid point.
+- On AWA2 the root class (bat) has no outside seen classes and uses the T-real pool in T-rand-out (1 fallback per
+  draw, 0 on CUB), so C1 effectively compares 9 of AWA2's 10 unseen classes.
+
 ## 5. Limitations and negatives (must appear in the paper)
 
 1. **Weak base generator.** Our T-noise H (~40) is far below recent published GZSL methods (Section 8).
@@ -323,6 +386,7 @@ CI excludes 0.
 - `phase4_compute.md` — NFE and wall-clock (appendix).
 - `phase5_zerodiff_pilot.md` — Phase 5 pilot (appendix): ZeroDiff with and without the warm start.
 - `phase4_table2_{cub,awa2}_ft.md` — Phase 6: all methods on fine-tuned features (Section 4c).
+- `phase7_controls_{cub,awa2}.md` — Phase 7: the three controls, primary comparisons and outcomes (Section 4d).
 - Missing for Table 2: split-time estimator (E-cls vs E-com) on test.
 
 ## 8. Related work and positioning (VERIFY EVERY ITEM before citing)
@@ -358,7 +422,7 @@ Warm-Start Diffusion (arXiv 2507.09212).
 ## 10. File index
 
 - `figures/` — 16 PNGs + the Fig 1 PDF (Section 6).
-- `tables/` — 11 markdown tables (Section 7).
+- `tables/` — 13 markdown tables (Section 7).
 - `data/main_results_test.csv` — all test rows with statistics.
 - `data/per_seed_H_test.csv` — H per seed and method.
 - `data/per_class_gain_depth_leakage_test.csv` — per unseen class: name, ancestor level, gains, captures.
@@ -369,9 +433,14 @@ Warm-Start Diffusion (arXiv 2507.09212).
 - `data/zerodiff_pilot_test.csv` — Phase 5 pilot, every draw and method (final and best classifier epoch).
 - `data/strong_features_test.csv` — Phase 6: res101 vs ce_ce rows, all methods, with statistics.
 - `data/per_seed_H_test_ft.csv` — Phase 6 H per seed and method.
+- `data/controls_test.csv` — Phase 7: one row per method and dataset, statistics vs T-noise and the primary
+  comparison (C1–C3) with its outcome.
+- `data/per_seed_H_controls.csv` — Phase 7 H per seed and method.
+- `data/fixed_t_validation.csv` — Phase 7 C3 selection on validation: every handover t and draw, the per-node
+  reference, and which t was selected.
 - `data/results.csv` — the full experiment log (every run, git commit, config hash).
 - `data/raw/` — the original JSON outputs (per seed, per class, per draw).
-- `context/` — PLAN.md, phase gate reports, Phase 5 and Phase 6 pre-registrations and outcomes, ZeroDiff notes,
+- `context/` — PLAN.md, phase gate reports, Phase 5, 6 and 7 pre-registrations and outcomes, ZeroDiff notes,
   data-version note, frozen configs, class trees + provenance.
 
 Code: github.com/ArtExists/WSGan, branch `phase3`. Rebuild this pack: `python scripts/make_paper_pack.py`.

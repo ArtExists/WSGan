@@ -121,11 +121,14 @@ def summarize(cfg: dict) -> None:
     h1_table(cfg, runs, keys, title=f"Phase 3 H1 table: {cfg['dataset']}", stem=f"phase3_h1_{ds}")
 
 
-def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str) -> None:
-    """Mean +- std over seeds, Wilcoxon vs T-noise, class bootstrap CI; writes results/<stem>.md/.json."""
-    ds = ds_name(cfg)
+def paired_table(cfg: dict, runs: list, keys: list, ref: str = None) -> dict:
+    """Mean +- std over seeds; for every other key, dH = H(key) - H(ref) per seed, Wilcoxon over seeds
+    (one-sided greater and two-sided), 95% class-bootstrap CI of dH. ref defaults to the T-noise key.
+    The bootstrap indices depend only on the class counts (rng seed 0), so every ref uses the same resamples."""
     seeds = [r["seed"] for r in runs]
-    base = next(k for k in keys if k.startswith("T-noise"))
+    base = ref if ref is not None else next(k for k in keys if k.startswith("T-noise"))
+    assert base in keys, base
+    dkey = "dH_vs_" + base.split("_")[0]
 
     # per seed: mean over repeats of U, S, H, ZSL; per class: mean over seeds and repeats
     per_seed = {k: {mt: [] for mt in ("U", "S", "H", "ZSL")} for k in keys}
@@ -167,19 +170,30 @@ def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str) -> None:
         row["H_ci95_classes"] = [float(np.percentile(hb, 2.5)), float(np.percentile(hb, 97.5))]
         if k != base:
             d = (np.array(per_seed[k]["H"]) - np.array(per_seed[base]["H"])) * 100
-            row["dH_vs_T-noise"] = {"mean": float(d.mean()), "per_seed": d.tolist()}
+            row[dkey] = {"mean": float(d.mean()), "per_seed": d.tolist()}
             if len(d) >= 2 and np.any(d != 0):
                 row["wilcoxon_greater_p"] = float(wilcoxon(d, alternative="greater").pvalue)
                 row["wilcoxon_two_sided_p"] = float(wilcoxon(d).pvalue)
             db = (boot_h(k) - hb_base) * 100
             row["dH_ci95_classes"] = [float(np.percentile(db, 2.5)), float(np.percentile(db, 97.5))]
             row["n_seeds_better"] = int(np.sum(d > 0))
+            row["n_seeds_worse"] = int(np.sum(d < 0))
         table["methods"][k] = row
+    table["ref"] = base
+    return table
+
+
+def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str, ref: str = None) -> None:
+    """paired_table vs ref (default T-noise); writes results/<stem>.md/.json and a results.csv summary row."""
+    seeds = [r["seed"] for r in runs]
+    table = paired_table(cfg, runs, keys, ref)
+    base = table["ref"]
+    dkey = "dH_vs_" + base.split("_")[0]
     save_json(table, ROOT / "results" / f"{stem}.json")
 
     lines = [f"# {title} (test split, {len(seeds)} seeds, "
              f"{cfg['test']['eval_repeats']} sampling draws per seed)", "",
-             "| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |",
+             f"| method | U | S | H | ZSL | dH vs {base.split('_')[0]} | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |",
              "|---|---|---|---|---|---|---|---|---|"]
     for k in keys:
         r = table["methods"][k]
@@ -190,7 +204,7 @@ def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str) -> None:
             p1 = r.get("wilcoxon_greater_p")
             p2 = r.get("wilcoxon_two_sided_p")
             ps = "n/a" if p1 is None else f"{p1:.3f} / {p2:.3f}"
-            extra = (f"{r['dH_vs_T-noise']['mean']:+.2f} | {r['n_seeds_better']}/{len(seeds)} | {ps} | "
+            extra = (f"{r[dkey]['mean']:+.2f} | {r['n_seeds_better']}/{len(seeds)} | {ps} | "
                      f"[{r['dH_ci95_classes'][0]:+.2f}, {r['dH_ci95_classes'][1]:+.2f}]")
         lines.append(f"| {k} | {f('U')} | {f('S')} | {f('H')} | {f('ZSL')} | {extra} |")
     lines += ["", "Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the "
