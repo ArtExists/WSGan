@@ -1,0 +1,67 @@
+
+$ /usr/bin/python3 zerodiff_DRG_train.py --gzsl --encoded_noise --preprocessing --cuda --image_embedding res101 --class_embedding att --class_embedding_norm --nepoch 300 --ngh 4096 --ndh 4096 --lambda1 10 --critic_iter 5 --nclass_all 50 --dataset AWA2 --noiseSize 85 --attSize 85 --resSize 2048 --lr 0.0005 --classifier_lr 0.001 --gamma_recons 1.0 --freeze_dec --gamma_ADV 10 --gamma_VAE 1.0 --embed_type VA --n_T 4 --dim_t 85 --gamma_x0 1.0 --gamma_xt 1.0 --gamma_dist 0.0 --batch_size 64 --syn_num 1800 --split_percent 100 --dataroot /kaggle/working/zdata --manualSeed 0 --eval_interval 1 --nepoch 3
+      8s | Random Seed:  0
+     19s | # of training samples:  23527
+     89s | [0/3] D_cost:15.5499, Wasserstein_D:-15.2029
+     89s | [0/3] G_cost:-6.0164, loss_att_mse:0.0024
+     89s | /kaggle/working/zd/zerodiff_DRG_train.py:107: UserWarning: volatile was removed and now has no effect. Use `with torch.no_grad():` instead.
+     89s |   att = Variable(syn_att, volatile=True)
+    100s | GZSL (C): U: 0.2054, S: 0.7836, H: 0.3255
+    104s | ZSL (C): 0.6170
+    117s | Seen (C): 0.6780
+    117s | best GZSL (C): U: 0.2054, S: 0.7836, H: 0.3255
+    117s | best ZSL (C): 0.6170
+    117s | best seen (C): 0.6780
+    182s | [1/3] D_cost:23.0863, Wasserstein_D:-22.8087
+    182s | [1/3] G_cost:-9.5989, loss_att_mse:0.0013
+    194s | GZSL (C): U: 0.2439, S: 0.9146, H: 0.3852
+    198s | ZSL (C): 0.7527
+    211s | Seen (C): 0.8167
+    211s | best GZSL (C): U: 0.2439, S: 0.9146, H: 0.3852
+    211s | best ZSL (C): 0.7527
+    211s | best seen (C): 0.8167
+    277s | [2/3] D_cost:24.1874, Wasserstein_D:-23.8546
+    277s | [2/3] G_cost:-11.3877, loss_att_mse:0.0010
+    289s | GZSL (C): U: 0.2397, S: 0.8403, H: 0.3730
+    292s | ZSL (C): 0.7294
+    306s | Seen (C): 0.8440
+    306s | best GZSL (C): U: 0.2439, S: 0.9146, H: 0.3852
+    306s | best ZSL (C): 0.7527
+    306s | best seen (C): 0.8440
+    306s | saved final DRG checkpoint
+[elapsed 309s]
+
+$ /usr/bin/python3 zerodiff_DFG_train.py --gzsl --encoded_noise --preprocessing --cuda --image_embedding res101 --class_embedding att --class_embedding_norm --nepoch 300 --ngh 4096 --ndh 4096 --lambda1 10 --critic_iter 5 --nclass_all 50 --dataset AWA2 --batch_size 64 --noiseSize 85 --attSize 85 --resSize 2048 --lr 0.0005 --classifier_lr 0.001 --gamma_recons 1.0 --freeze_dec --dec_lr 0.0001 --gamma_ADV 10 --gamma_VAE 1.0 --embed_type VA --n_T 4 --dim_t 85 --gamma_x0 1.0 --gamma_xt 1.0 --split_percent 100 --syn_num 5400 --gamma_dist 5.0 --factor_dist 1.5 --dataroot /kaggle/working/zdata --manualSeed 0 --eval_interval 1 --netR_model_path '/kaggle/working/zd/out/AWA2/zerodiff_DRG_100percent_att:att_b:64_lr:0.0005_n_T:4_betas:0.1,20_gamma:ADV:10.0_VAE:1.0_x0:1.0_xt:1.0_dist:0.0_num:1800_final.tar' --nepoch 3
+      2s | Random Seed:  0
+     12s | # of training samples:  23527
+     14s | /usr/local/lib/python3.13/dist-packages/torch/nn/modules/loss.py:44: UserWarning: size_average and reduce args will be deprecated, please use reduction='none' instead.
+     14s |   self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+     15s | /usr/local/lib/python3.13/dist-packages/torch/nn/_reduction.py:60: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+     15s |   return get_enum(legacy_get_string(size_average, reduce, emit_warning))
+    136s | [0/3] Loss_D: 248.6293, Wasserstein_dist:-246.8163, distill_loss:34.5298
+    136s | [0/3] Loss_G: -9.8824, vae_loss_seen:722.2559
+    136s | [0/3] D_train_real_x0: 13.119428, D_train_real_xt: 30.969931, D_train_real_xc: 10.636935
+    136s | [0/3] D_test_real_x0: 13.115095, D_test_real_xt: 30.971674, D_test_real_xc: 10.627338
+    136s | [0/3] D_train_fake_x0: 5.414469, D_train_fake_xt: 30.569112, D_train_fake_xc: 3.115256
+    136s | /kaggle/working/zd/zerodiff_DFG_train.py:135: UserWarning: volatile was removed and now has no effect. Use `with torch.no_grad():` instead.
+    136s |   att = Variable(syn_att, volatile=True)
+    200s | Seen (V): 0.7604
+    216s | GZSL (V): U: 0.5318, S: 0.6041, H: 0.5656
+    232s | GZSL pro (V): U: 0.5909, S: 0.6006, H: 0.5957
+    276s | GZSL (VS): U: 0.4683, S: 0.5605, H: 0.5103
+    321s | GZSL pro (VS): U: 0.5085, S: 0.7442, H: 0.6042
+    337s | GZSL (C): U: 0.4194, S: 0.7576, H: 0.5399
+    352s | GZSL pro (C): U: 0.5144, S: 0.7263, H: 0.6023
+    382s | GZSL (VC): U: 0.4277, S: 0.8980, H: 0.5794
+    412s | GZSL pro (VC): U: 0.4813, S: 0.8324, H: 0.6099
+    472s | GZSL (VCS): U: 0.4968, S: 0.6886, H: 0.5772
+    532s | GZSL pro (VCS): U: 0.4231, S: 0.7059, H: 0.5291
+    542s | ZSL (V): 0.6789
+    552s | ZSL pro (V): 0.6845
+    580s | ZSL (VS): 0.6677
+    609s | ZSL pro (VS): 0.6108
+    619s | ZSL (C): 0.7619
+    629s | ZSL pro (C): 0.7374
+    648s | ZSL (VC): 0.7700
+    667s | ZSL pro (VC): 0.6655
+    675s | Killed
