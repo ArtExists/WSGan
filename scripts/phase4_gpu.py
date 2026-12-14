@@ -73,14 +73,14 @@ class Ctx:
             ids = [sp.class_name_to_id[n] for n in self.tree.seen_descendants(a, self.seen)]
             self.attrs_parent[u] = self.attrs[ids].mean(dim=0)
 
-    def synth(self, trunk: str, w: float, n: int, s: float, sample_seed: int, attrs=None):
+    def synth(self, trunk: str, w: float, n: int, s: float, sample_seed: int, attrs=None, t_abs=None):
         sp = self.split
         return synthesize_unseen_features(
             sp.unseen_classes, sp.class_id_to_name, sp.class_name_to_id, self.seen, self.tree,
             self.split_times if self.split_times is not None else {}, self.x, self.y,
             self.attrs if attrs is None else attrs, self.eps_fn, self.schedule, trunk_type=trunk,
-            n_per_class=n, t_scale=s, num_steps=self.num_steps, guidance_scale=w, seed=sample_seed,
-            gauss_cache=self.gauss_cache,
+            n_per_class=n, t_override=t_abs, t_scale=s, num_steps=self.num_steps, guidance_scale=w,
+            seed=sample_seed, gauss_cache=self.gauss_cache,
         )
 
     def alpha_mix(self, alpha: float, w: float, n: int, sample_seed: int):
