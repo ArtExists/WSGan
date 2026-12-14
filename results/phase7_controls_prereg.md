@@ -57,7 +57,7 @@ These are computed from the trees, splits and existing split-time files. No mode
   - validation checkpoint, seed 0, config `configs/{ds}_val_phase3.yaml`;
   - the frozen **test** w and N of each dataset;
   - T-real with one absolute handover for all validation unseen classes.
-- **Grid:** t ∈ {900, 920, 940, 950, 960, 970, 980, 990}.
+- **Grid:** t ∈ {900, 920, 940, 950, 960, 970, 980, 990, 995} (995 added by amendment 1, before any run). That is 9 points × 3 draws = 27 evaluations per dataset, plus the per-node reference.
 - **Draws:** 3 sampling draws per t, with sampling seeds 100, 101, 102 and classifier seed 0. Score each t by mean
   validation H.
 - **t\* = argmax.** If several grid points lie within 0.10 H of the best, take the one closest to the median
@@ -110,8 +110,8 @@ level".
 
 ## Caveats stated in advance
 - **AWA2 C3 is a weak test of per-class timing.** T-real's test handovers per class (count) are 986 (5), 990 (4)
-  and 993 (1). Per-node and single-handover sampling therefore differ little, and one class lies above the top of
-  the t\* grid (990). A "not supported" C3 on AWA2 says little about per-class timing.
+  and 993 (1). Per-node and single-handover sampling therefore differ little. With 995 in the grid, every AWA2 test
+  handover lies inside the grid's range. A "not supported" C3 on AWA2 still says little about per-class timing.
 - **CUB per-node handovers fall partly outside the grid.** The values per class (count) are 773 (1), 840 (3),
   888 (13), 923 (22), 947 (8) and 963 (3). The four classes at 773 and 840 lie below the grid's bottom (900), so
   for those classes C3 also tests an earlier handover than any grid point.
@@ -128,6 +128,11 @@ level".
   stores counts per source class, which is equivalent for every check and smaller.
 - **Fixed handover:** `t_abs` is exposed through `Ctx.synth` in `scripts/phase4_gpu.py`. The default is None,
   which keeps the old behaviour.
+
+## Amendment 1 (before any Phase 7 evaluation, at the user's request)
+- 995 is added to the t\* grid, so the grid now covers AWA2's highest per-node test handover (993).
+- Nothing else changes: the selection rule, the tie-break, the draws, the comparisons, the decision rules and the
+  wording are as in ff3f549.
 
 ## Commits
 - Pre-registration commit: ff3f549 ("phase7: pre-registration"). Code commit: 090fc46.
