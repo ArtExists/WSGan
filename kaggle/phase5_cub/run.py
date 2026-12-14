@@ -51,15 +51,39 @@ def sh(cmd: str, log: str, cwd=None) -> None:
     t0 = time.time()
     with open(RES / log, "a", encoding="utf-8") as f:
         f.write(f"\n$ {cmd}\n")
-        p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd)
+        env = dict(os.environ, PYTHONUNBUFFERED="1")
+        p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd,
+                             env=env)
         for line in p.stdout:
+            line = f"{time.time() - t0:7.0f}s | {line}"
             sys.stdout.write(line)
             f.write(line)
+            f.flush()
         if p.wait() != 0:
             raise SystemExit(f"FAILED: {cmd}")
         f.write(f"[elapsed {time.time() - t0:.0f}s]\n")
     print(f"[elapsed {time.time() - t0:.0f}s]", flush=True)
 
+
+def mem_monitor(path: Path, every: int = 20) -> None:
+    # host RAM and GPU memory every `every` seconds, to locate out-of-memory kills
+    t0 = time.time()
+    while True:
+        try:
+            ram = subprocess.run("free -m | awk 'NR==2{print $3\"/\"$2\" MB\"}'", shell=True,
+                                 capture_output=True, text=True).stdout.strip()
+            gpu = subprocess.run("nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader",
+                                 shell=True, capture_output=True, text=True).stdout.strip()
+            with open(path, "a") as fm:
+                fm.write(f"{time.time() - t0:7.0f}s ram {ram} | gpu {gpu}\n")
+        except Exception as e:  # never let monitoring kill the run
+            with open(path, "a") as fm:
+                fm.write(f"monitor error {e}\n")
+        time.sleep(every)
+
+
+import threading  # noqa: E402
+threading.Thread(target=mem_monitor, args=(RES / f"mem_phase5_{DATASET.lower()}_{MODE}.txt",), daemon=True).start()
 
 # xlsa17 v2.0 (res101.mat for labels, att_splits.mat)
 ref = json.load(open(WORK / "trees" / "xlsa17_v2_checksums.json"))["files"]
