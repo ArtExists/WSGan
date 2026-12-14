@@ -302,7 +302,7 @@ CI excludes 0.
 
 | File | Paper slot | What it shows |
 |---|---|---|
-| (not drawn) | Fig 1 | Schematic: class tree, shared noised trunk up to t_a, branching to seen/unseen leaves. TODO. |
+| `Fig1_schematic.{png,pdf}` | Fig 1 | Schematic (illustration, no data): (a) class tree with unseen u, its seen siblings c₁ and c₂, and their deepest ancestor a; (b) class branches along diffusion time, with the children of a sharing a trunk until the split time t_a (E-cls probe). T-real forward-noises a real seen feature of c₁ to the handover t_h (λ_h = λ_a − 2 log s), then runs reverse diffusion with u's attributes; T-noise runs the full path from x_T ~ N(0, I). (c) The softmax classifier is trained on real seen features and N synthetic features per unseen class. Code: `scripts/make_fig1.py`. |
 | `Fig2_toy_W2_vs_handover.png` | Fig 2 | Toy: W2 to the true unseen Gaussian vs handover log-SNR for three trunks, oracle and learned, split estimators marked; sibling capture panel. 10 seeds. |
 | `Fig2b_toy_training_budget.png` | App. | Toy: warm-start gain shrinks as the denoiser is trained longer. 3 seeds. |
 | `Fig2c_toy_nongaussian.png` | App. | Toy: anisotropic and Student-t variants. 5 seeds. |
@@ -353,11 +353,11 @@ Warm-Start Diffusion (arXiv 2507.09212).
 - ZeroDiff: closed by the pilot (Section 4b). Not planned unless the authors' trained models become
   available (their README mentions released models but gives no link).
 - SUN (only if a verified scene hierarchy is found).
-- Optional: 10 seeds for H1 (two-sided p < 0.05 becomes possible); E-cls vs E-com on test; Fig 1 schematic.
+- Optional: 10 seeds for H1 (two-sided p < 0.05 becomes possible); E-cls vs E-com on test.
 
 ## 10. File index
 
-- `figures/` — 15 PNGs (Section 6).
+- `figures/` — 16 PNGs + the Fig 1 PDF (Section 6).
 - `tables/` — 11 markdown tables (Section 7).
 - `data/main_results_test.csv` — all test rows with statistics.
 - `data/per_seed_H_test.csv` — H per seed and method.

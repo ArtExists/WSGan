@@ -20,6 +20,8 @@ LEVEL = {0: "root", 1: "order", 2: "family", 3: "genus", 4: "species"}
 
 FIGURES = {
     # paper slot -> (source file, pack name)
+    "Fig1_schematic.png": "fig1_schematic.png",
+    "Fig1_schematic.pdf": "fig1_schematic.pdf",
     "Fig2_toy_W2_vs_handover.png": "phase1_toy_gate_v2.png",
     "Fig2b_toy_training_budget.png": "phase1_task_b_budget.png",
     "Fig2c_toy_nongaussian.png": "phase1_task_f_nongaussian.png",
