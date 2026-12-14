@@ -1,0 +1,110 @@
+     73s | .....
+     73s | ----------------------------------------------------------------------
+     73s | Ran 5 tests in 0.318s
+     73s | 
+     73s | OK
+     85s | Loaded selected_state_dict from awa2_test_seed0.pt (epoch 1200, rule final)
+    114s |   seed=0 T-noise_w0.0_N3000_s1.0          rep=0: H=37.71 U=24.24 S=84.88 ZSL=43.91 NFE=49.0 fallback=0 [29s]
+    136s |   seed=0 T-noise_w0.0_N3000_s1.0          rep=1: H=40.91 U=27.03 S=84.12 ZSL=46.62 NFE=49.0 fallback=0 [23s]
+    160s |   seed=0 T-noise_w0.0_N3000_s1.0          rep=2: H=40.15 U=26.35 S=84.34 ZSL=46.32 NFE=49.0 fallback=0 [23s]
+    160s |   reproducibility T-noise_w0.0_N3000_s1.0: max |dH| vs Phase 3 = 0.0000 H points
+    183s |   seed=0 T-real_w0.0_N3000_s2.0           rep=0: H=42.13 U=28.05 S=84.57 ZSL=47.04 NFE=49.5 fallback=0 [23s]
+    206s |   seed=0 T-real_w0.0_N3000_s2.0           rep=1: H=42.07 U=28.02 S=84.41 ZSL=49.11 NFE=49.5 fallback=0 [23s]
+    230s |   seed=0 T-real_w0.0_N3000_s2.0           rep=2: H=41.95 U=27.89 S=84.63 ZSL=47.56 NFE=49.5 fallback=0 [24s]
+    230s |   reproducibility T-real_w0.0_N3000_s2.0: max |dH| vs Phase 3 = 0.0000 H points
+    253s |   seed=0 T-rand-out_w0.0_N3000_s2.0       rep=0: H=40.08 U=26.31 S=84.05 ZSL=44.69 NFE=49.5 fallback=1 [24s]
+    277s |   seed=0 T-rand-out_w0.0_N3000_s2.0       rep=1: H=40.55 U=26.73 S=84.01 ZSL=46.37 NFE=49.5 fallback=1 [24s]
+    301s |   seed=0 T-rand-out_w0.0_N3000_s2.0       rep=2: H=40.01 U=26.21 S=84.47 ZSL=45.03 NFE=49.5 fallback=1 [24s]
+    325s |   seed=0 T-noise-th_w0.0_N3000_s2.0       rep=0: H=38.01 U=24.50 S=84.65 ZSL=43.83 NFE=49.5 fallback=0 [24s]
+    350s |   seed=0 T-noise-th_w0.0_N3000_s2.0       rep=1: H=41.42 U=27.49 S=83.98 ZSL=46.44 NFE=49.5 fallback=0 [24s]
+    374s |   seed=0 T-noise-th_w0.0_N3000_s2.0       rep=2: H=40.56 U=26.74 S=83.93 ZSL=46.22 NFE=49.5 fallback=0 [24s]
+    398s |   seed=0 T-real-fixed_w0.0_N3000_t960     rep=0: H=42.84 U=28.60 S=85.33 ZSL=51.15 NFE=48.0 fallback=0 [24s]
+    422s |   seed=0 T-real-fixed_w0.0_N3000_t960     rep=1: H=40.76 U=26.84 S=84.65 ZSL=50.98 NFE=48.0 fallback=0 [24s]
+    446s |   seed=0 T-real-fixed_w0.0_N3000_t960     rep=2: H=42.04 U=27.88 S=85.38 ZSL=51.11 NFE=48.0 fallback=0 [24s]
+    453s |   diag T-real    : src=0.168 anc=0.423 div=0.789
+    454s |   diag T-rand-out: src=0.041 anc=0.377 div=0.798
+    454s | Saved test7_awa2_seed0.json and phase7_h4_awa2_seed0.json
+    464s | Loaded selected_state_dict from awa2_test_seed1.pt (epoch 1200, rule final)
+    489s |   seed=1 T-noise_w0.0_N3000_s1.0          rep=0: H=40.65 U=26.73 S=84.75 ZSL=45.92 NFE=49.0 fallback=0 [26s]
+    514s |   seed=1 T-noise_w0.0_N3000_s1.0          rep=1: H=40.19 U=26.38 S=84.37 ZSL=44.97 NFE=49.0 fallback=0 [24s]
+    538s |   seed=1 T-noise_w0.0_N3000_s1.0          rep=2: H=42.49 U=28.40 S=84.36 ZSL=48.21 NFE=49.0 fallback=0 [24s]
+    538s |   reproducibility T-noise_w0.0_N3000_s1.0: max |dH| vs Phase 3 = 0.0000 H points
+    562s |   seed=1 T-real_w0.0_N3000_s2.0           rep=0: H=45.15 U=30.90 S=83.84 ZSL=49.15 NFE=49.5 fallback=0 [24s]
+    587s |   seed=1 T-real_w0.0_N3000_s2.0           rep=1: H=43.87 U=29.73 S=83.65 ZSL=48.96 NFE=49.5 fallback=0 [25s]
+    611s |   seed=1 T-real_w0.0_N3000_s2.0           rep=2: H=43.25 U=29.08 S=84.40 ZSL=47.38 NFE=49.5 fallback=0 [25s]
+    611s |   reproducibility T-real_w0.0_N3000_s2.0: max |dH| vs Phase 3 = 0.0000 H points
+    636s |   seed=1 T-rand-out_w0.0_N3000_s2.0       rep=0: H=41.06 U=27.19 S=83.84 ZSL=44.94 NFE=49.5 fallback=1 [25s]
+    660s |   seed=1 T-rand-out_w0.0_N3000_s2.0       rep=1: H=42.11 U=28.13 S=83.76 ZSL=45.59 NFE=49.5 fallback=1 [24s]
+    685s |   seed=1 T-rand-out_w0.0_N3000_s2.0       rep=2: H=40.89 U=27.00 S=84.15 ZSL=44.60 NFE=49.5 fallback=1 [24s]
+    709s |   seed=1 T-noise-th_w0.0_N3000_s2.0       rep=0: H=41.11 U=27.21 S=84.05 ZSL=45.27 NFE=49.5 fallback=0 [24s]
+    733s |   seed=1 T-noise-th_w0.0_N3000_s2.0       rep=1: H=41.14 U=27.19 S=84.50 ZSL=45.15 NFE=49.5 fallback=0 [24s]
+    758s |   seed=1 T-noise-th_w0.0_N3000_s2.0       rep=2: H=43.00 U=28.89 S=84.04 ZSL=47.41 NFE=49.5 fallback=0 [24s]
+    782s |   seed=1 T-real-fixed_w0.0_N3000_t960     rep=0: H=46.34 U=31.93 S=84.41 ZSL=51.86 NFE=48.0 fallback=0 [24s]
+    806s |   seed=1 T-real-fixed_w0.0_N3000_t960     rep=1: H=45.26 U=30.95 S=84.16 ZSL=52.34 NFE=48.0 fallback=0 [24s]
+    831s |   seed=1 T-real-fixed_w0.0_N3000_t960     rep=2: H=45.27 U=30.81 S=85.30 ZSL=50.85 NFE=48.0 fallback=0 [24s]
+    837s |   diag T-real    : src=0.158 anc=0.426 div=0.801
+    838s |   diag T-rand-out: src=0.037 anc=0.377 div=0.810
+    838s | Saved test7_awa2_seed1.json and phase7_h4_awa2_seed1.json
+    848s | Loaded selected_state_dict from awa2_test_seed2.pt (epoch 1200, rule final)
+    874s |   seed=2 T-noise_w0.0_N3000_s1.0          rep=0: H=37.09 U=23.81 S=83.92 ZSL=43.75 NFE=49.0 fallback=0 [26s]
+    899s |   seed=2 T-noise_w0.0_N3000_s1.0          rep=1: H=38.06 U=24.60 S=84.02 ZSL=45.06 NFE=49.0 fallback=0 [25s]
+    923s |   seed=2 T-noise_w0.0_N3000_s1.0          rep=2: H=40.40 U=26.54 S=84.62 ZSL=47.57 NFE=49.0 fallback=0 [24s]
+    923s |   reproducibility T-noise_w0.0_N3000_s1.0: max |dH| vs Phase 3 = 0.0000 H points
+    948s |   seed=2 T-real_w0.0_N3000_s2.0           rep=0: H=42.04 U=28.01 S=84.26 ZSL=47.47 NFE=49.5 fallback=0 [25s]
+    973s |   seed=2 T-real_w0.0_N3000_s2.0           rep=1: H=42.84 U=28.73 S=84.20 ZSL=49.44 NFE=49.5 fallback=0 [25s]
+    997s |   seed=2 T-real_w0.0_N3000_s2.0           rep=2: H=43.23 U=28.98 S=85.02 ZSL=50.08 NFE=49.5 fallback=0 [24s]
+    997s |   reproducibility T-real_w0.0_N3000_s2.0: max |dH| vs Phase 3 = 0.0000 H points
+   1021s |   seed=2 T-rand-out_w0.0_N3000_s2.0       rep=0: H=38.68 U=25.17 S=83.50 ZSL=44.24 NFE=49.5 fallback=1 [24s]
+   1046s |   seed=2 T-rand-out_w0.0_N3000_s2.0       rep=1: H=40.93 U=27.08 S=83.74 ZSL=46.89 NFE=49.5 fallback=1 [25s]
+   1071s |   seed=2 T-rand-out_w0.0_N3000_s2.0       rep=2: H=40.64 U=26.75 S=84.59 ZSL=46.20 NFE=49.5 fallback=1 [25s]
+   1095s |   seed=2 T-noise-th_w0.0_N3000_s2.0       rep=0: H=37.93 U=24.52 S=83.65 ZSL=43.98 NFE=49.5 fallback=0 [24s]
+   1119s |   seed=2 T-noise-th_w0.0_N3000_s2.0       rep=1: H=38.63 U=25.12 S=83.64 ZSL=45.16 NFE=49.5 fallback=0 [24s]
+   1144s |   seed=2 T-noise-th_w0.0_N3000_s2.0       rep=2: H=41.66 U=27.69 S=84.11 ZSL=47.47 NFE=49.5 fallback=0 [25s]
+   1168s |   seed=2 T-real-fixed_w0.0_N3000_t960     rep=0: H=43.33 U=29.13 S=84.52 ZSL=52.58 NFE=48.0 fallback=0 [24s]
+   1193s |   seed=2 T-real-fixed_w0.0_N3000_t960     rep=1: H=42.86 U=28.70 S=84.60 ZSL=53.14 NFE=48.0 fallback=0 [24s]
+   1217s |   seed=2 T-real-fixed_w0.0_N3000_t960     rep=2: H=47.43 U=32.79 S=85.71 ZSL=55.90 NFE=48.0 fallback=0 [24s]
+   1223s |   diag T-real    : src=0.175 anc=0.446 div=0.777
+   1224s |   diag T-rand-out: src=0.040 anc=0.405 div=0.787
+   1224s | Saved test7_awa2_seed2.json and phase7_h4_awa2_seed2.json
+   1234s | Loaded selected_state_dict from awa2_test_seed3.pt (epoch 1200, rule final)
+   1259s |   seed=3 T-noise_w0.0_N3000_s1.0          rep=0: H=39.21 U=25.50 S=84.80 ZSL=45.16 NFE=49.0 fallback=0 [26s]
+   1284s |   seed=3 T-noise_w0.0_N3000_s1.0          rep=1: H=43.40 U=29.09 S=85.43 ZSL=48.31 NFE=49.0 fallback=0 [25s]
+   1308s |   seed=3 T-noise_w0.0_N3000_s1.0          rep=2: H=42.15 U=28.03 S=84.94 ZSL=48.19 NFE=49.0 fallback=0 [24s]
+   1308s |   reproducibility T-noise_w0.0_N3000_s1.0: max |dH| vs Phase 3 = 0.0000 H points
+   1333s |   seed=3 T-real_w0.0_N3000_s2.0           rep=0: H=44.57 U=30.29 S=84.31 ZSL=49.73 NFE=49.5 fallback=0 [24s]
+   1357s |   seed=3 T-real_w0.0_N3000_s2.0           rep=1: H=45.85 U=31.47 S=84.43 ZSL=51.42 NFE=49.5 fallback=0 [25s]
+   1382s |   seed=3 T-real_w0.0_N3000_s2.0           rep=2: H=44.19 U=29.94 S=84.27 ZSL=49.66 NFE=49.5 fallback=0 [25s]
+   1382s |   reproducibility T-real_w0.0_N3000_s2.0: max |dH| vs Phase 3 = 0.0000 H points
+   1406s |   seed=3 T-rand-out_w0.0_N3000_s2.0       rep=0: H=42.82 U=28.71 S=84.14 ZSL=47.42 NFE=49.5 fallback=1 [24s]
+   1431s |   seed=3 T-rand-out_w0.0_N3000_s2.0       rep=1: H=43.70 U=29.43 S=84.80 ZSL=47.80 NFE=49.5 fallback=1 [24s]
+   1455s |   seed=3 T-rand-out_w0.0_N3000_s2.0       rep=2: H=41.78 U=27.75 S=84.50 ZSL=46.08 NFE=49.5 fallback=1 [25s]
+   1480s |   seed=3 T-noise-th_w0.0_N3000_s2.0       rep=0: H=40.21 U=26.43 S=83.96 ZSL=44.91 NFE=49.5 fallback=0 [25s]
+   1505s |   seed=3 T-noise-th_w0.0_N3000_s2.0       rep=1: H=43.63 U=29.35 S=84.95 ZSL=47.84 NFE=49.5 fallback=0 [24s]
+   1529s |   seed=3 T-noise-th_w0.0_N3000_s2.0       rep=2: H=42.91 U=28.69 S=85.09 ZSL=47.63 NFE=49.5 fallback=0 [25s]
+   1553s |   seed=3 T-real-fixed_w0.0_N3000_t960     rep=0: H=46.04 U=31.54 S=85.25 ZSL=53.15 NFE=48.0 fallback=0 [24s]
+   1577s |   seed=3 T-real-fixed_w0.0_N3000_t960     rep=1: H=49.10 U=34.41 S=85.66 ZSL=55.79 NFE=48.0 fallback=0 [24s]
+   1601s |   seed=3 T-real-fixed_w0.0_N3000_t960     rep=2: H=47.39 U=32.89 S=84.73 ZSL=55.50 NFE=48.0 fallback=0 [24s]
+   1608s |   diag T-real    : src=0.171 anc=0.437 div=0.781
+   1609s |   diag T-rand-out: src=0.043 anc=0.388 div=0.793
+   1609s | Saved test7_awa2_seed3.json and phase7_h4_awa2_seed3.json
+   1618s | Loaded selected_state_dict from awa2_test_seed4.pt (epoch 1200, rule final)
+   1644s |   seed=4 T-noise_w0.0_N3000_s1.0          rep=0: H=41.38 U=27.39 S=84.54 ZSL=47.59 NFE=49.0 fallback=0 [26s]
+   1669s |   seed=4 T-noise_w0.0_N3000_s1.0          rep=1: H=39.16 U=25.47 S=84.69 ZSL=46.98 NFE=49.0 fallback=0 [25s]
+   1693s |   seed=4 T-noise_w0.0_N3000_s1.0          rep=2: H=40.28 U=26.47 S=84.24 ZSL=46.27 NFE=49.0 fallback=0 [24s]
+   1693s |   reproducibility T-noise_w0.0_N3000_s1.0: max |dH| vs Phase 3 = 0.0000 H points
+   1717s |   seed=4 T-real_w0.0_N3000_s2.0           rep=0: H=42.77 U=28.65 S=84.35 ZSL=49.88 NFE=49.5 fallback=0 [24s]
+   1742s |   seed=4 T-real_w0.0_N3000_s2.0           rep=1: H=43.80 U=29.61 S=84.15 ZSL=49.24 NFE=49.5 fallback=0 [25s]
+   1767s |   seed=4 T-real_w0.0_N3000_s2.0           rep=2: H=43.39 U=29.25 S=83.93 ZSL=48.85 NFE=49.5 fallback=0 [25s]
+   1767s |   reproducibility T-real_w0.0_N3000_s2.0: max |dH| vs Phase 3 = 0.0000 H points
+   1791s |   seed=4 T-rand-out_w0.0_N3000_s2.0       rep=0: H=40.16 U=26.38 S=84.11 ZSL=46.49 NFE=49.5 fallback=1 [24s]
+   1815s |   seed=4 T-rand-out_w0.0_N3000_s2.0       rep=1: H=41.95 U=28.00 S=83.55 ZSL=46.82 NFE=49.5 fallback=1 [24s]
+   1840s |   seed=4 T-rand-out_w0.0_N3000_s2.0       rep=2: H=39.86 U=26.12 S=84.08 ZSL=46.16 NFE=49.5 fallback=1 [24s]
+   1864s |   seed=4 T-noise-th_w0.0_N3000_s2.0       rep=0: H=41.97 U=27.92 S=84.46 ZSL=48.01 NFE=49.5 fallback=0 [24s]
+   1888s |   seed=4 T-noise-th_w0.0_N3000_s2.0       rep=1: H=40.49 U=26.64 S=84.35 ZSL=47.07 NFE=49.5 fallback=0 [24s]
+   1913s |   seed=4 T-noise-th_w0.0_N3000_s2.0       rep=2: H=40.81 U=26.94 S=84.07 ZSL=45.93 NFE=49.5 fallback=0 [24s]
+   1937s |   seed=4 T-real-fixed_w0.0_N3000_t960     rep=0: H=46.10 U=31.64 S=84.91 ZSL=53.26 NFE=48.0 fallback=0 [24s]
+   1961s |   seed=4 T-real-fixed_w0.0_N3000_t960     rep=1: H=45.15 U=30.86 S=84.11 ZSL=52.03 NFE=48.0 fallback=0 [24s]
+   1985s |   seed=4 T-real-fixed_w0.0_N3000_t960     rep=2: H=43.90 U=29.62 S=84.70 ZSL=50.07 NFE=48.0 fallback=0 [24s]
+   1991s |   diag T-real    : src=0.159 anc=0.450 div=0.796
+   1993s |   diag T-rand-out: src=0.037 anc=0.400 div=0.804
+   1993s | Saved test7_awa2_seed4.json and phase7_h4_awa2_seed4.json

@@ -1,0 +1,185 @@
+{
+ "dataset": "AWA2",
+ "seed": 3,
+ "N": 200,
+ "w": 0.0,
+ "s": 2.0,
+ "records": [
+  {
+   "trunk": "T-real",
+   "source_capture": 0.17149999551475048,
+   "ancestor_capture": 0.43749999180436133,
+   "diversity": 0.7812254295521386,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.14000000059604645,
+     "ancestor_capture": 0.14000000059604645,
+     "diversity": 0.8209838437561241
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.9099999666213989,
+     "ancestor_capture": 0.9099999666213989,
+     "diversity": 0.8462026907032896
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.14000000059604645,
+     "ancestor_capture": 0.375,
+     "diversity": 0.9856263257627484
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.019999999552965164,
+     "ancestor_capture": 0.4449999928474426,
+     "diversity": 0.9161404335039073
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 1.0,
+     "diversity": 0.5164850154151575
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.07999999821186066,
+     "ancestor_capture": 0.4449999928474426,
+     "diversity": 0.7925734528713153
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.125,
+     "ancestor_capture": 0.125,
+     "diversity": 0.6445307308218542
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 993,
+     "fallback_root": false,
+     "source_capture": 0.11999999731779099,
+     "ancestor_capture": 0.44999998807907104,
+     "diversity": 0.9664976957057958
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.39499998092651367,
+     "diversity": 0.6045026486659609
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.08999999612569809,
+     "ancestor_capture": 0.08999999612569809,
+     "diversity": 0.718711458315232
+    }
+   }
+  },
+  {
+   "trunk": "T-rand-out",
+   "source_capture": 0.04349999893456698,
+   "ancestor_capture": 0.3879999939352274,
+   "diversity": 0.7926971191637031,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.07499999552965164,
+     "diversity": 0.8407055100413263
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.009999999776482582,
+     "ancestor_capture": 0.824999988079071,
+     "diversity": 0.890911162831907
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.03500000014901161,
+     "ancestor_capture": 0.3100000023841858,
+     "diversity": 1.0055245533537003
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.08500000089406967,
+     "ancestor_capture": 0.39499998092651367,
+     "diversity": 0.919545053206074
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 990,
+     "fallback_root": true,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 1.0,
+     "diversity": 0.5164850154151575
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.375,
+     "diversity": 0.8085945511706206
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 990,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 0.6395697776400897
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 993,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.38999998569488525,
+     "diversity": 0.9735747338275819
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.044999998062849045,
+     "ancestor_capture": 0.35499998927116394,
+     "diversity": 0.6077666498221067
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 986,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.044999998062849045,
+     "diversity": 0.7242941843284671
+    }
+   }
+  }
+ ]
+}
