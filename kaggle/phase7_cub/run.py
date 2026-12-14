@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 DATASET = "CUB"
-MODE = "val"  # "val" (Step 3) or "test" (Step 4)
+MODE = "test"  # "val" (Step 3) or "test" (Step 4)
 SEEDS = [0, 1, 2, 3, 4]
 URL = "http://datasets.d2.mpi-inf.mpg.de/xian/xlsa17.zip"
 
