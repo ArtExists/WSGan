@@ -28,8 +28,24 @@ def load_cfg(path: str) -> dict:
     return cfg
 
 
+def train_cfg(cfg: dict) -> dict:
+    """The training config: cfg['train'] for a test/val config, or cfg itself for a training config."""
+    return cfg.get("train", cfg)
+
+
+def ds_name(cfg: dict) -> str:
+    """Dataset name used in result and checkpoint file names (Phase 6 adds a suffix such as '_ft')."""
+    return cfg["dataset"].lower() + train_cfg(cfg).get("name_suffix", "")
+
+
+def feature_file(cfg: dict):
+    f = train_cfg(cfg).get("feature_file")
+    return None if f is None else str(ROOT / f)
+
+
 def load_split_and_tree(cfg: dict) -> Tuple[GZSLDatasetSplit, ClassTree]:
-    split = load_xlsa17_split(cfg["dataset"], mode=cfg["mode"], data_dir=str(ROOT / "data" / "xlsa17"))
+    split = load_xlsa17_split(cfg["dataset"], mode=cfg["mode"], data_dir=str(ROOT / "data" / "xlsa17"),
+                              feature_file=feature_file(cfg))
     tree = ClassTree.from_json(str(ROOT / cfg["tree"]))
     names = set(split.class_id_to_name.values())
     leaves = set(tree.leaves(tree.root))
@@ -40,7 +56,7 @@ def load_split_and_tree(cfg: dict) -> Tuple[GZSLDatasetSplit, ClassTree]:
 
 def checkpoint_path(cfg: dict, seed: int) -> Path:
     t = cfg["train"]
-    return ROOT / t.get("checkpoint_dir", "data/checkpoints") / f"{t['dataset'].lower()}_{t['mode']}_seed{seed}.pt"
+    return ROOT / t.get("checkpoint_dir", "data/checkpoints") / f"{ds_name(t)}_{t['mode']}_seed{seed}.pt"
 
 
 def load_denoiser(cfg: dict, seed: int, feat_dim: int, attr_dim: int, device: torch.device) -> FeatureDenoiserMLP:

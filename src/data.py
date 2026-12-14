@@ -61,6 +61,7 @@ def load_xlsa17_split(
     normalize: bool = True,
     val_seen_holdout: float = 0.2,
     val_holdout_seed: int = 12345,
+    feature_file: Optional[str] = None,
 ) -> GZSLDatasetSplit:
     """Load an xlsa17 dataset split ('CUB', 'AWA2', or 'SUN').
 
@@ -71,6 +72,8 @@ def load_xlsa17_split(
                held out as seen_test. Asserts zero overlap with test_unseen_loc.
       - 'test': seen_train = trainval_loc, seen_test = test_seen_loc,
                 unseen_test = test_unseen_loc.
+    feature_file: optional .mat with a row-aligned `features` array (N x D) that replaces res101 features
+                  (Phase 6: ZeroDiff's fine-tuned ce_ce.mat). Labels and splits still come from xlsa17.
     """
     if mode not in ("val", "test"):
         raise ValueError(f"Unknown mode: {mode}")
@@ -81,6 +84,9 @@ def load_xlsa17_split(
 
     features = res["features"].T.astype(np.float32)  # (N, 2048)
     labels = res["labels"].ravel().astype(np.int64) - 1  # 0-based class IDs
+    if feature_file is not None:
+        features = sio.loadmat(str(feature_file))["features"].astype(np.float32)  # (N, D), rows as res101
+        assert features.shape[0] == labels.shape[0], f"{feature_file}: {features.shape[0]} rows, {labels.shape[0]} labels"
     attrs = att["att"].T.astype(np.float32)  # (C, A)
     names = [str(x[0][0]) for x in att["allclasses_names"]]
 

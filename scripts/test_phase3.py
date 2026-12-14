@@ -22,6 +22,7 @@ import torch
 from scipy.stats import wilcoxon
 
 from phase3_common import (
+    ds_name,
     ROOT, load_cfg, load_denoiser, load_split_and_tree, required_split_nodes, save_json,
     schedule_for, seen_names,
 )
@@ -52,7 +53,7 @@ def run_seed(cfg: dict, seed: int) -> None:
     seen = set(seen_names(split))
 
     # E-cls split times are model-free (seen trainval features only): estimated once, shared by all seeds.
-    ds = cfg["dataset"].lower()
+    ds = ds_name(cfg)
     st = json.load(open(ROOT / "results" / f"split_times_{ds}_test_seed0.json", "r", encoding="utf-8"))
     est = cfg["split_time"].get("estimator", "e_cls")
     split_times = {n: int(r[f"t_{est}"]) for n, r in st["nodes"].items()}
@@ -108,7 +109,7 @@ def h_from(u: float, s: float) -> float:
 
 
 def summarize(cfg: dict) -> None:
-    ds = cfg["dataset"].lower()
+    ds = ds_name(cfg)
     runs = []
     for k in cfg["seeds"]:
         p = ROOT / "results" / f"test_{ds}_seed{k}.json"
@@ -122,7 +123,7 @@ def summarize(cfg: dict) -> None:
 
 def h1_table(cfg: dict, runs: list, keys: list, title: str, stem: str) -> None:
     """Mean +- std over seeds, Wilcoxon vs T-noise, class bootstrap CI; writes results/<stem>.md/.json."""
-    ds = cfg["dataset"].lower()
+    ds = ds_name(cfg)
     seeds = [r["seed"] for r in runs]
     base = next(k for k in keys if k.startswith("T-noise"))
 

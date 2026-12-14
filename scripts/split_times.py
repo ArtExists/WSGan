@@ -14,6 +14,7 @@ import numpy as np
 import torch
 
 from phase3_common import (
+    ds_name,
     ROOT, child_labels_for_node, load_cfg, load_denoiser, load_split_and_tree,
     required_split_nodes, save_json, schedule_for, seen_names, train_seen_classifier,
 )
@@ -101,7 +102,7 @@ def main() -> None:
               + (f", E-com t={rec['t_e_com']} (logSNR {rec['log_snr_e_com']:+.2f})" if "t_e_com" in rec else "")
               + f"  margin={curve_cls['margin']:.3f} [{time.time() - t0:.0f}s]", flush=True)
 
-    tag = f"{cfg['dataset'].lower()}_{cfg['mode']}_seed{seed}"
+    tag = f"{ds_name(cfg)}_{cfg['mode']}_seed{seed}"
     path = ROOT / "results" / f"split_times_{tag}.json"
     save_json(out, path)
     print(f"Saved {path}")

@@ -93,7 +93,8 @@ def synthesize_t_noise(
 def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
     ds = cfg["dataset"]
     mode = cfg["mode"]
-    split = load_xlsa17_split(ds, mode=mode)
+    ff = cfg.get("feature_file")
+    split = load_xlsa17_split(ds, mode=mode, feature_file=None if ff is None else str(ROOT / ff))
     dcfg = cfg["diffusion"]
     mcfg = cfg["model"]
 
@@ -252,7 +253,7 @@ def train_one_seed(cfg: dict, seed: int, device: torch.device) -> None:
 
     ckpt_dir = ROOT / cfg.get("checkpoint_dir", "data/checkpoints")
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = ckpt_dir / f"{ds.lower()}_{mode}_seed{seed}.pt"
+    ckpt_path = ckpt_dir / f"{ds.lower()}{cfg.get('name_suffix', '')}_{mode}_seed{seed}.pt"
     torch.save(
         {
             "ema_state_dict": snapshots.get(epochs, ema_model.state_dict()),

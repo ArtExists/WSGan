@@ -28,6 +28,7 @@ import numpy as np
 import torch
 
 from phase3_common import (
+    ds_name,
     ROOT, load_cfg, load_denoiser, load_split_and_tree, required_split_nodes, save_json,
     schedule_for, seen_names, train_seen_classifier,
 )
@@ -62,7 +63,7 @@ class Ctx:
         self.gauss_cache = {}
         self.split_times = None
         if need_split_times:
-            ds = cfg["dataset"].lower()
+            ds = ds_name(cfg)
             st = json.load(open(ROOT / "results" / f"split_times_{ds}_{cfg['mode']}_seed0.json", encoding="utf-8"))
             self.split_times = {n: int(r["t_e_cls"]) for n, r in st["nodes"].items()}
             assert set(required_split_nodes(sp, self.tree)) <= set(self.split_times)
@@ -201,9 +202,10 @@ def h4_diagnostics(ctx: Ctx, w: float, frozen: dict) -> dict:
 
 def run_seed(cfg: dict, seed: int, alpha_only: bool = False) -> None:
     assert cfg["mode"] == "test"
-    ds = cfg["dataset"].lower()
+    ds = ds_name(cfg)
     ctx = Ctx(cfg, seed)
-    alpha = json.load(open(ROOT / "results" / f"phase4_alpha_{ds}_val.json", encoding="utf-8"))["alpha"]
+    # alpha stays frozen from the Phase 4 res101 validation tuning (Phase 6 does not re-tune)
+    alpha = json.load(open(ROOT / "results" / f"phase4_alpha_{cfg['dataset'].lower()}_val.json", encoding="utf-8"))["alpha"]
     base_methods = {m["trunk"]: m for m in cfg["test"]["methods"]}
     tr = base_methods["T-real"]
     methods = [{"trunk": "T-real-sim", "w": tr["w"], "N": tr["N"], "s": tr["s"]},
@@ -249,7 +251,7 @@ def run_seed(cfg: dict, seed: int, alpha_only: bool = False) -> None:
 # --------------------------------------------------------------------------------------------- summary
 def summarize(cfg: dict) -> None:
     from test_phase3 import h1_table  # same statistics as the Phase 3 H1 table
-    ds = cfg["dataset"].lower()
+    ds = ds_name(cfg)
     runs = []
     for k in cfg["seeds"]:
         p3, p4 = ROOT / "results" / f"test_{ds}_seed{k}.json", ROOT / "results" / f"test4_{ds}_seed{k}.json"
