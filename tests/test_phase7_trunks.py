@@ -1,5 +1,6 @@
 """Phase 7 control trunks: T-rand-out, T-noise-th and the fixed handover (CPU, tiny synthetic tree)."""
 
+import importlib.util
 import unittest
 from pathlib import Path
 
@@ -8,7 +9,14 @@ import torch
 from phase7_fixture import REG_KW, REG_TRUNKS, build
 from src.generate import synthesize_unseen_features
 
-REF = Path(__file__).resolve().parent / "fixtures" / "phase7_regression_ref.pt"
+OLD = Path(__file__).resolve().parent / "fixtures" / "generate_pre_phase7.py"  # src/generate.py at bc949e3
+
+
+def load_old_generator():
+    spec = importlib.util.spec_from_file_location("generate_pre_phase7", OLD)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.synthesize_unseen_features
 KW = dict(n_per_class=40, t_scale=0.75, num_steps=10, guidance_scale=1.0, seed=3)
 
 
@@ -63,12 +71,14 @@ class TestPhase7Trunks(unittest.TestCase):
         self.assertGreater(len({p["t_a"] for p in info["per_class"]}), 1)  # classes differ in t_a
 
     def test_existing_trunks_bit_identical_to_pre_phase7_code(self) -> None:
-        ref = torch.load(REF)
+        # Old and new code run on the same machine, so platform rounding cancels out.
+        old_fn = load_old_generator()
         for tr in REG_TRUNKS:
+            x0, y0, info0 = old_fn(**build(), trunk_type=tr, **REG_KW)
             x, y, info = synthesize_unseen_features(**build(), trunk_type=tr, **REG_KW)
-            self.assertTrue(torch.equal(x, ref[tr]["x"]), tr)
-            self.assertTrue(torch.equal(y, ref[tr]["y"]), tr)
-            self.assertEqual(info["mean_nfe"], ref[tr]["mean_nfe"], tr)
+            self.assertTrue(torch.equal(x, x0), tr)
+            self.assertTrue(torch.equal(y, y0), tr)
+            self.assertEqual(info["mean_nfe"], info0["mean_nfe"], tr)
 
 
 if __name__ == "__main__":
