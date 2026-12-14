@@ -1,0 +1,37 @@
+     54s | .....
+     54s | ----------------------------------------------------------------------
+     54s | Ran 5 tests in 0.597s
+     54s | 
+     54s | OK
+     66s | Loaded selected_state_dict from cub_val_seed0.pt (epoch 800, rule val_h)
+     90s |   val fixed_t900       rep=0: H=43.60 U=35.63 S=56.18 NFE=90 [25s]
+    108s |   val fixed_t900       rep=1: H=42.85 U=34.82 S=55.72 NFE=90 [17s]
+    126s |   val fixed_t900       rep=2: H=42.36 U=34.32 S=55.32 NFE=90 [18s]
+    146s |   val fixed_t920       rep=0: H=44.52 U=36.69 S=56.58 NFE=92 [20s]
+    165s |   val fixed_t920       rep=1: H=44.14 U=36.15 S=56.68 NFE=92 [19s]
+    184s |   val fixed_t920       rep=2: H=44.08 U=35.92 S=57.03 NFE=92 [19s]
+    203s |   val fixed_t940       rep=0: H=45.44 U=37.13 S=58.56 NFE=94 [19s]
+    222s |   val fixed_t940       rep=1: H=44.18 U=36.10 S=56.90 NFE=94 [19s]
+    241s |   val fixed_t940       rep=2: H=44.20 U=35.57 S=58.39 NFE=94 [19s]
+    261s |   val fixed_t950       rep=0: H=45.02 U=36.68 S=58.28 NFE=96 [20s]
+    280s |   val fixed_t950       rep=1: H=43.77 U=35.29 S=57.62 NFE=96 [19s]
+    299s |   val fixed_t950       rep=2: H=44.01 U=35.05 S=59.14 NFE=96 [19s]
+    319s |   val fixed_t960       rep=0: H=45.01 U=36.30 S=59.22 NFE=96 [20s]
+    339s |   val fixed_t960       rep=1: H=43.68 U=34.93 S=58.26 NFE=96 [20s]
+    358s |   val fixed_t960       rep=2: H=43.49 U=34.53 S=58.73 NFE=96 [20s]
+    378s |   val fixed_t970       rep=0: H=44.36 U=35.70 S=58.57 NFE=96 [20s]
+    398s |   val fixed_t970       rep=1: H=43.30 U=34.43 S=58.32 NFE=96 [19s]
+    417s |   val fixed_t970       rep=2: H=43.56 U=34.49 S=59.09 NFE=96 [20s]
+    437s |   val fixed_t980       rep=0: H=44.31 U=35.52 S=58.88 NFE=98 [20s]
+    457s |   val fixed_t980       rep=1: H=42.29 U=33.03 S=58.76 NFE=98 [20s]
+    477s |   val fixed_t980       rep=2: H=43.12 U=33.91 S=59.20 NFE=98 [20s]
+    497s |   val fixed_t990       rep=0: H=43.34 U=34.29 S=58.87 NFE=100 [20s]
+    518s |   val fixed_t990       rep=1: H=41.78 U=32.34 S=59.01 NFE=100 [20s]
+    538s |   val fixed_t990       rep=2: H=42.19 U=32.63 S=59.68 NFE=100 [20s]
+    558s |   val fixed_t995       rep=0: H=41.77 U=32.25 S=59.27 NFE=100 [20s]
+    578s |   val fixed_t995       rep=1: H=40.14 U=30.20 S=59.82 NFE=100 [20s]
+    598s |   val fixed_t995       rep=2: H=40.88 U=30.94 S=60.21 NFE=100 [20s]
+    617s |   val pernode_s0.75    rep=0: H=44.57 U=36.42 S=57.42 NFE=91 [19s]
+    636s |   val pernode_s0.75    rep=1: H=43.28 U=35.20 S=56.19 NFE=91 [19s]
+    654s |   val pernode_s0.75    rep=2: H=43.72 U=35.32 S=57.36 NFE=91 [19s]
+    654s | t* = 940 (candidates within 0.10 H: [940]; median val t_a 942.0); val mean H by t: 900: 42.94, 920: 44.24, 940: 44.61, 950: 44.27, 960: 44.06, 970: 43.74, 980: 43.24, 990: 42.44, 995: 40.93; per-node T-real s=0.75: 43.86
