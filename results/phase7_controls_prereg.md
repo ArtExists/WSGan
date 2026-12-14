@@ -1,7 +1,7 @@
 # Phase 7 pre-registration: three controls for "Seen Trunk, Unseen Branch" (sampling only, ResNet-101)
 
 Status: written and committed before any Phase 7 evaluation, validation included. Branch `phase7`.
-Pre-registration commit: recorded at the bottom of this file, in a follow-up commit.
+Pre-registration commit: ff3f549 (see Commits at the bottom).
 Code (control trunks and tests) is in the commit before this one.
 
 ## What the controls test
@@ -130,4 +130,4 @@ level".
   which keeps the old behaviour.
 
 ## Commits
-- Pre-registration commit: (recorded in the next commit)
+- Pre-registration commit: ff3f549 ("phase7: pre-registration"). Code commit: 090fc46.
