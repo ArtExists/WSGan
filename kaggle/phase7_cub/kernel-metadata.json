@@ -1,0 +1,17 @@
+{
+  "id": "shreyaschangder/wsgan-phase7-cub",
+  "title": "wsgan-phase7-cub",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "shreyaschangder/wsgan-code",
+    "shreyaschangder/wsgan-ckpt-cub"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
