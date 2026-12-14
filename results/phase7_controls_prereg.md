@@ -137,3 +137,6 @@ level".
 ## Commits
 - Pre-registration commit: ff3f549 ("phase7: pre-registration"). Code commit: 090fc46.
 - Amendment 1 commit: ffa8b87 (t = 995 added to the grid).
+- Step 3 t\* freeze commit: a238c3d ("phase7: freeze t* from validation"): CUB t\* = 940, AWA2 t\* = 960.
+  Validation runs used code 491d0d3. The first launch (fa7a562) stopped at its unit test before any evaluation:
+  the old regression test compared tensors saved on Windows and failed on Linux.
