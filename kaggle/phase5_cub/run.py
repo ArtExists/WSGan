@@ -24,10 +24,11 @@ import zipfile
 from pathlib import Path
 
 DATASET = "CUB"
-MODE = "timing"
+MODE = "pilot"
 SEEDS = [0]
-DRAWS = 1
+DRAWS = 3
 TIMING_EPOCHS = 3
+PILOT_EPOCHS = 30  # pre-registered in results/phase5_pilot_prereg.md
 URL = "http://datasets.d2.mpi-inf.mpg.de/xian/xlsa17.zip"
 ZD_REPO, ZD_COMMIT = "https://github.com/FouriYe/ZeroDiff_ICLR25.git", "f34750d"
 
@@ -132,7 +133,7 @@ for seed in seeds:
     for f in glob.glob(str(zd / "out" / DATASET / "*")):
         os.remove(f)
     log = f"log_phase5_{d}_{MODE}.txt"
-    extra = f" --nepoch {TIMING_EPOCHS}" if MODE == "timing" else ""
+    extra = {"timing": f" --nepoch {TIMING_EPOCHS}", "pilot": f" --nepoch {PILOT_EPOCHS}"}.get(MODE, "")
     ev_drg = EVAL_INTERVAL["DRG"] if MODE in ("official", "timing") else 100000
     ev_dfg = EVAL_INTERVAL["DFG"] if MODE in ("official",) else (1 if MODE == "timing" else 100000)
     sh(f"{py} zerodiff_DRG_train.py {DRG[DATASET]} --dataroot {root} --manualSeed {seed} "

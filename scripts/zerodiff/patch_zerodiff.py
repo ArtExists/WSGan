@@ -13,15 +13,21 @@ Additions:
    (HuggingFace, present on Kaggle) shadows ZeroDiff's folder and the import fails.
 5. DRG and DFG save a '_final' checkpoint after the last epoch (the protocol fixes the epoch in advance;
    the original scripts only keep the epoch with the best test H).
+6. DRG and DFG skip their own test evaluation entirely when --eval_interval exceeds --nepoch (our fixed-epoch
+   modes). The original condition also fires at epoch 0 and at the last epoch, and the DFG evaluation (about 20
+   classifiers) grows host RAM past Kaggle's 32 GB. Official mode (interval 1 / 5) is unchanged.
 """
 
 import sys
 from pathlib import Path
 
+EVAL_OLD = "if epoch % opt.eval_interval == 0 or epoch == (opt.nepoch - 1):"
+EVAL_NEW = "if opt.eval_interval <= opt.nepoch and (epoch % opt.eval_interval == 0 or epoch == (opt.nepoch - 1)):"
 EDITS = {
     "zerodiff_DRG_train.py": [
         ("syn_unseen_feat = syn_unseen_con.copy()", "syn_unseen_feat = syn_unseen_con.clone()"),
         ("syn_seen_feat = syn_seen_con.copy()", "syn_seen_feat = syn_seen_con.clone()"),
+        (EVAL_OLD, EVAL_NEW),
     ],
     "zerodiff_DFG_train.py": [
         ("ZERODIFF.interval_recorder_sum['criticD_train_real_x0']",
@@ -31,6 +37,7 @@ EDITS = {
         ("self.netR.load_state_dict(netR_state_dict['state_dict_G_con'])",
          "self.netR.load_state_dict(netR_state_dict['state_dict_G_con'] if 'state_dict_G_con' in netR_state_dict "
          "else netR_state_dict['state_dict_R'])"),
+        (EVAL_OLD, EVAL_NEW),
     ],
 }
 APPEND = {

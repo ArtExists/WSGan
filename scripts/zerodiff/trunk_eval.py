@@ -172,10 +172,25 @@ def main() -> None:
             s = draw["methods"][m]
             print(f"seed={a.seed} draw={r} {m:14s} final U={s['final']['U']:.2f} S={s['final']['S']:.2f} "
                   f"H={s['final']['H']:.2f} | best-epoch H={s['best']['H']:.2f} [{time.time() - t0:.0f}s]", flush=True)
+            del res, syn_x, syn_y, train_X, train_Y, feats, labs
+            free_memory()
         out["draws"].append(draw)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         json.dump(out, open(a.out, "w"), indent=1)
     print(f"Saved {a.out}", flush=True)
+
+
+def free_memory() -> None:
+    """Release memory between classifiers: ZeroDiff's own evaluation grows host RAM until the run is killed."""
+    import gc
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    try:  # glibc keeps freed large blocks; hand them back to the OS
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
 
 
 class FinalAndBest:
