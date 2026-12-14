@@ -1,0 +1,150 @@
+[0/30] Loss_D: 104.7413, Wasserstein_dist:-101.9090, distill_loss:56.8438
+[0/30] Loss_G: -0.9110, vae_loss_seen:860.3654
+[0/30] D_train_real_x0: 23.595881, D_train_real_xt: 4.259809, D_train_real_xc: 17.819113
+[0/30] D_test_real_x0: 23.619351, D_test_real_xt: 4.161983, D_test_real_xc: 17.836061
+[0/30] D_train_fake_x0: 9.675926, D_train_fake_xt: 2.767290, D_train_fake_xc: 4.966918
+[1/30] Loss_D: 57.4203, Wasserstein_dist:-52.8811, distill_loss:59.2546
+[1/30] Loss_G: 0.7954, vae_loss_seen:816.0549
+[1/30] D_train_real_x0: 31.025965, D_train_real_xt: -11.114304, D_train_real_xc: 19.391226
+[1/30] D_test_real_x0: 30.833467, D_test_real_xt: -11.250624, D_test_real_xc: 19.203003
+[1/30] D_train_fake_x0: 13.818408, D_train_fake_xt: -10.849256, D_train_fake_xc: 1.789480
+[2/30] Loss_D: 47.7772, Wasserstein_dist:-43.8519, distill_loss:66.3488
+[2/30] Loss_G: 2.2495, vae_loss_seen:808.3438
+[2/30] D_train_real_x0: 21.205398, D_train_real_xt: -10.270301, D_train_real_xc: 18.921500
+[2/30] D_test_real_x0: 20.820823, D_test_real_xt: -10.427514, D_test_real_xc: 18.577429
+[2/30] D_train_fake_x0: 4.024396, D_train_fake_xt: -10.009843, D_train_fake_xc: 1.038986
+[3/30] Loss_D: 8.6176, Wasserstein_dist:-3.9540, distill_loss:50.1444
+[3/30] Loss_G: 3.8246, vae_loss_seen:801.9398
+[3/30] D_train_real_x0: 13.350752, D_train_real_xt: -9.546938, D_train_real_xc: 17.754749
+[3/30] D_test_real_x0: 13.015427, D_test_real_xt: -9.615613, D_test_real_xc: 17.377486
+[3/30] D_train_fake_x0: -2.645683, D_train_fake_xt: -9.279616, D_train_fake_xc: 0.836653
+[4/30] Loss_D: -3.0899, Wasserstein_dist:8.1969, distill_loss:43.0239
+[4/30] Loss_G: 3.2230, vae_loss_seen:786.6227
+[4/30] D_train_real_x0: 8.115146, D_train_real_xt: -13.798284, D_train_real_xc: 16.621260
+[4/30] D_test_real_x0: 7.763288, D_test_real_xt: -13.886892, D_test_real_xc: 16.309630
+[4/30] D_train_fake_x0: -6.305298, D_train_fake_xt: -13.565847, D_train_fake_xc: 1.059180
+[5/30] Loss_D: -27.2111, Wasserstein_dist:31.8893, distill_loss:35.7903
+[5/30] Loss_G: 4.3508, vae_loss_seen:771.0466
+[5/30] D_train_real_x0: 5.568621, D_train_real_xt: -12.500438, D_train_real_xc: 15.130789
+[5/30] D_test_real_x0: 5.269674, D_test_real_xt: -12.596543, D_test_real_xc: 14.903711
+[5/30] D_train_fake_x0: -7.600603, D_train_fake_xt: -12.248526, D_train_fake_xc: 0.711553
+[6/30] Loss_D: -51.6919, Wasserstein_dist:57.9482, distill_loss:30.2540
+[6/30] Loss_G: 6.2331, vae_loss_seen:763.6989
+[6/30] D_train_real_x0: 4.599744, D_train_real_xt: -16.734819, D_train_real_xc: 14.179678
+[6/30] D_test_real_x0: 4.306744, D_test_real_xt: -16.854296, D_test_real_xc: 13.971302
+[6/30] D_train_fake_x0: -7.722312, D_train_fake_xt: -16.493795, D_train_fake_xc: 0.494963
+[7/30] Loss_D: -108.1929, Wasserstein_dist:112.7766, distill_loss:29.8140
+[7/30] Loss_G: 9.0317, vae_loss_seen:760.6570
+[7/30] D_train_real_x0: 4.129383, D_train_real_xt: -25.459854, D_train_real_xc: 13.033862
+[7/30] D_test_real_x0: 3.716570, D_test_real_xt: -25.664122, D_test_real_xc: 12.736597
+[7/30] D_train_fake_x0: -7.195169, D_train_fake_xt: -25.244904, D_train_fake_xc: 0.208964
+[8/30] Loss_D: -25.1341, Wasserstein_dist:29.1697, distill_loss:26.4001
+[8/30] Loss_G: 3.7120, vae_loss_seen:757.1288
+[8/30] D_train_real_x0: 3.699426, D_train_real_xt: -26.806199, D_train_real_xc: 12.527424
+[8/30] D_test_real_x0: 3.263756, D_test_real_xt: -26.884486, D_test_real_xc: 12.191990
+[8/30] D_train_fake_x0: -6.811431, D_train_fake_xt: -26.598282, D_train_fake_xc: 0.428422
+[9/30] Loss_D: -8.6191, Wasserstein_dist:13.9594, distill_loss:21.3488
+[9/30] Loss_G: 2.7758, vae_loss_seen:757.1139
+[9/30] D_train_real_x0: 3.137838, D_train_real_xt: -17.461335, D_train_real_xc: 11.627774
+[9/30] D_test_real_x0: 2.702132, D_test_real_xt: -17.512520, D_test_real_xc: 11.400422
+[9/30] D_train_fake_x0: -6.665692, D_train_fake_xt: -17.237436, D_train_fake_xc: 0.114023
+[10/30] Loss_D: -42.0456, Wasserstein_dist:46.2831, distill_loss:21.6025
+[10/30] Loss_G: 5.2576, vae_loss_seen:760.9843
+[10/30] D_train_real_x0: 3.011901, D_train_real_xt: -13.626111, D_train_real_xc: 11.415583
+[10/30] D_test_real_x0: 2.527121, D_test_real_xt: -13.682465, D_test_real_xc: 11.123967
+[10/30] D_train_fake_x0: -6.176199, D_train_fake_xt: -13.376195, D_train_fake_xc: 0.469042
+[11/30] Loss_D: -45.8042, Wasserstein_dist:50.5628, distill_loss:19.2728
+[11/30] Loss_G: 3.8946, vae_loss_seen:751.2229
+[11/30] D_train_real_x0: 2.547334, D_train_real_xt: -11.777747, D_train_real_xc: 11.849521
+[11/30] D_test_real_x0: 2.354207, D_test_real_xt: -11.869842, D_test_real_xc: 11.631929
+[11/30] D_train_fake_x0: -6.056863, D_train_fake_xt: -11.576271, D_train_fake_xc: 1.379051
+[12/30] Loss_D: -12.1851, Wasserstein_dist:17.1457, distill_loss:19.7621
+[12/30] Loss_G: 2.4214, vae_loss_seen:756.3259
+[12/30] D_train_real_x0: 2.588641, D_train_real_xt: -14.199595, D_train_real_xc: 11.545189
+[12/30] D_test_real_x0: 2.216811, D_test_real_xt: -14.297361, D_test_real_xc: 11.323699
+[12/30] D_train_fake_x0: -5.692297, D_train_fake_xt: -14.006418, D_train_fake_xc: 1.409323
+[13/30] Loss_D: -50.1166, Wasserstein_dist:54.8101, distill_loss:14.2985
+[13/30] Loss_G: 4.8179, vae_loss_seen:759.7798
+[13/30] D_train_real_x0: 2.906122, D_train_real_xt: -16.601146, D_train_real_xc: 12.322208
+[13/30] D_test_real_x0: 2.773442, D_test_real_xt: -16.763285, D_test_real_xc: 12.146578
+[13/30] D_train_fake_x0: -5.038252, D_train_fake_xt: -16.437456, D_train_fake_xc: 2.535412
+[14/30] Loss_D: 7.8998, Wasserstein_dist:-3.8733, distill_loss:20.1550
+[14/30] Loss_G: 1.4544, vae_loss_seen:763.4722
+[14/30] D_train_real_x0: 2.024021, D_train_real_xt: -10.116626, D_train_real_xc: 12.261776
+[14/30] D_test_real_x0: 1.703692, D_test_real_xt: -10.169244, D_test_real_xc: 12.015531
+[14/30] D_train_fake_x0: -5.593291, D_train_fake_xt: -9.952571, D_train_fake_xc: 2.683247
+[15/30] Loss_D: 20.1099, Wasserstein_dist:-15.2539, distill_loss:19.8568
+[15/30] Loss_G: 0.7195, vae_loss_seen:769.5975
+[15/30] D_train_real_x0: 1.241645, D_train_real_xt: -6.870003, D_train_real_xc: 12.405630
+[15/30] D_test_real_x0: 1.096915, D_test_real_xt: -6.892983, D_test_real_xc: 12.171240
+[15/30] D_train_fake_x0: -6.096465, D_train_fake_xt: -6.688969, D_train_fake_xc: 3.111563
+[16/30] Loss_D: -16.9770, Wasserstein_dist:21.4337, distill_loss:19.6782
+[16/30] Loss_G: 2.3304, vae_loss_seen:753.8066
+[16/30] D_train_real_x0: 2.016096, D_train_real_xt: -12.887774, D_train_real_xc: 13.447686
+[16/30] D_test_real_x0: 1.737349, D_test_real_xt: -13.022470, D_test_real_xc: 13.177214
+[16/30] D_train_fake_x0: -5.155743, D_train_fake_xt: -12.707221, D_train_fake_xc: 4.323876
+[17/30] Loss_D: -13.4189, Wasserstein_dist:17.5783, distill_loss:11.5684
+[17/30] Loss_G: 2.2598, vae_loss_seen:745.8350
+[17/30] D_train_real_x0: 2.320399, D_train_real_xt: -17.678911, D_train_real_xc: 13.901011
+[17/30] D_test_real_x0: 2.016162, D_test_real_xt: -17.752430, D_test_real_xc: 13.544936
+[17/30] D_train_fake_x0: -4.690448, D_train_fake_xt: -17.501547, D_train_fake_xc: 4.941485
+[18/30] Loss_D: -48.8967, Wasserstein_dist:53.2377, distill_loss:13.6184
+[18/30] Loss_G: 5.0821, vae_loss_seen:751.0996
+[18/30] D_train_real_x0: 2.347071, D_train_real_xt: -10.564127, D_train_real_xc: 14.513437
+[18/30] D_test_real_x0: 1.982190, D_test_real_xt: -10.622205, D_test_real_xc: 14.173055
+[18/30] D_train_fake_x0: -4.421094, D_train_fake_xt: -10.460380, D_train_fake_xc: 5.744430
+[19/30] Loss_D: 80.4943, Wasserstein_dist:-76.2442, distill_loss:12.9894
+[19/30] Loss_G: -1.8584, vae_loss_seen:745.2587
+[19/30] D_train_real_x0: 2.423932, D_train_real_xt: -3.793530, D_train_real_xc: 15.023583
+[19/30] D_test_real_x0: 2.131760, D_test_real_xt: -3.775530, D_test_real_xc: 14.673047
+[19/30] D_train_fake_x0: -4.216166, D_train_fake_xt: -3.730466, D_train_fake_xc: 6.391558
+[20/30] Loss_D: -12.7578, Wasserstein_dist:17.9899, distill_loss:13.0753
+[20/30] Loss_G: 2.9499, vae_loss_seen:748.9525
+[20/30] D_train_real_x0: 2.135243, D_train_real_xt: 2.249507, D_train_real_xc: 15.545634
+[20/30] D_test_real_x0: 1.607670, D_test_real_xt: 2.301723, D_test_real_xc: 15.063080
+[20/30] D_train_fake_x0: -4.389246, D_train_fake_xt: 2.365295, D_train_fake_xc: 7.085316
+[21/30] Loss_D: -11.8248, Wasserstein_dist:14.7447, distill_loss:9.8939
+[21/30] Loss_G: 2.2860, vae_loss_seen:746.3342
+[21/30] D_train_real_x0: 2.363660, D_train_real_xt: -5.511108, D_train_real_xc: 15.963495
+[21/30] D_test_real_x0: 2.161115, D_test_real_xt: -5.653731, D_test_real_xc: 15.527465
+[21/30] D_train_fake_x0: -4.064496, D_train_fake_xt: -5.397762, D_train_fake_xc: 7.588423
+[22/30] Loss_D: 84.6440, Wasserstein_dist:-80.4764, distill_loss:10.8816
+[22/30] Loss_G: -2.0218, vae_loss_seen:754.5560
+[22/30] D_train_real_x0: 3.103654, D_train_real_xt: -13.706446, D_train_real_xc: 15.992975
+[22/30] D_test_real_x0: 2.924854, D_test_real_xt: -13.782949, D_test_real_xc: 15.580197
+[22/30] D_train_fake_x0: -3.161984, D_train_fake_xt: -13.556365, D_train_fake_xc: 7.774024
+[23/30] Loss_D: 86.3144, Wasserstein_dist:-81.6259, distill_loss:15.3379
+[23/30] Loss_G: -1.6831, vae_loss_seen:758.5524
+[23/30] D_train_real_x0: 3.085384, D_train_real_xt: -2.613857, D_train_real_xc: 16.497087
+[23/30] D_test_real_x0: 2.695036, D_test_real_xt: -2.601816, D_test_real_xc: 16.013770
+[23/30] D_train_fake_x0: -2.918325, D_train_fake_xt: -2.564280, D_train_fake_xc: 8.442332
+[24/30] Loss_D: 22.4691, Wasserstein_dist:-18.8389, distill_loss:10.0212
+[24/30] Loss_G: 0.6677, vae_loss_seen:743.8540
+[24/30] D_train_real_x0: 2.851541, D_train_real_xt: 4.388194, D_train_real_xc: 16.787317
+[24/30] D_test_real_x0: 2.480156, D_test_real_xt: 4.433726, D_test_real_xc: 16.192206
+[24/30] D_train_fake_x0: -3.088112, D_train_fake_xt: 4.507123, D_train_fake_xc: 8.811222
+[25/30] Loss_D: 104.0382, Wasserstein_dist:-100.3797, distill_loss:11.9888
+[25/30] Loss_G: -2.6778, vae_loss_seen:744.7713
+[25/30] D_train_real_x0: 3.613856, D_train_real_xt: -0.001638, D_train_real_xc: 17.011102
+[25/30] D_test_real_x0: 3.154717, D_test_real_xt: 0.020197, D_test_real_xc: 16.538812
+[25/30] D_train_fake_x0: -2.189360, D_train_fake_xt: 0.176520, D_train_fake_xc: 9.182886
+[26/30] Loss_D: 42.3361, Wasserstein_dist:-38.3584, distill_loss:11.9996
+[26/30] Loss_G: -0.3515, vae_loss_seen:750.3620
+[26/30] D_train_real_x0: 4.315476, D_train_real_xt: -7.258106, D_train_real_xc: 17.138293
+[26/30] D_test_real_x0: 4.006636, D_test_real_xt: -7.271900, D_test_real_xc: 16.637561
+[26/30] D_train_fake_x0: -1.274835, D_train_fake_xt: -7.137053, D_train_fake_xc: 9.487483
+[27/30] Loss_D: 24.6154, Wasserstein_dist:-21.0026, distill_loss:11.5043
+[27/30] Loss_G: 0.5089, vae_loss_seen:743.4962
+[27/30] D_train_real_x0: 4.641804, D_train_real_xt: -4.315841, D_train_real_xc: 17.189906
+[27/30] D_test_real_x0: 4.265798, D_test_real_xt: -4.332757, D_test_real_xc: 16.574404
+[27/30] D_train_fake_x0: -0.890188, D_train_fake_xt: -4.192553, D_train_fake_xc: 9.534541
+[28/30] Loss_D: 41.6127, Wasserstein_dist:-38.4319, distill_loss:10.0286
+[28/30] Loss_G: -0.3206, vae_loss_seen:739.6100
+[28/30] D_train_real_x0: 5.291207, D_train_real_xt: -9.287627, D_train_real_xc: 17.228085
+[28/30] D_test_real_x0: 4.947375, D_test_real_xt: -9.329593, D_test_real_xc: 16.529544
+[28/30] D_train_fake_x0: -0.156095, D_train_fake_xt: -9.135503, D_train_fake_xc: 9.675390
+[29/30] Loss_D: 35.4341, Wasserstein_dist:-31.1884, distill_loss:9.6303
+[29/30] Loss_G: -0.7611, vae_loss_seen:740.7497
+[29/30] D_train_real_x0: 4.866604, D_train_real_xt: -8.220804, D_train_real_xc: 17.306940
+[29/30] D_test_real_x0: 4.456285, D_test_real_xt: -8.256752, D_test_real_xc: 16.552969
+[29/30] D_train_fake_x0: -0.458597, D_train_fake_xt: -8.087861, D_train_fake_xc: 9.806499

@@ -1,0 +1,243 @@
+
+$ /usr/bin/python3 zerodiff_DRG_train.py --dataset CUB --gzsl --image_embedding res101 --class_embedding sent --encoded_noise --preprocessing --cuda --nepoch 300 --ngh 4096 --ndh 4096 --lr 0.0001 --classifier_lr 0.001 --lambda1 10 --critic_iter 5 --nclass_all 200 --noiseSize 1024 --attSize 1024 --resSize 2048 --gamma_ADV 1 --gamma_VAE 0.0 --embed_type VA --gamma_recons 1.0 --n_T 4 --dim_t 1024 --gamma_x0 1.0 --gamma_xt 1.0 --gamma_dist 1.0 --batch_size 64 --syn_num 300 --split_percent 100 --dataroot /kaggle/working/zdata --manualSeed 0 --eval_interval 100000 --nepoch 30
+      9s | Random Seed:  0
+     13s | # of training samples:  7057
+     46s | [0/30] D_cost:5.5850, Wasserstein_D:-4.9039
+     46s | [0/30] G_cost:-0.0140, loss_att_mse:0.0684
+     72s | [1/30] D_cost:11.5602, Wasserstein_D:-11.2868
+     72s | [1/30] G_cost:-3.5560, loss_att_mse:0.0477
+     98s | [2/30] D_cost:5.2559, Wasserstein_D:-5.0090
+     98s | [2/30] G_cost:-0.6617, loss_att_mse:0.0348
+    124s | [3/30] D_cost:1.0874, Wasserstein_D:-0.8091
+    124s | [3/30] G_cost:0.5653, loss_att_mse:0.0301
+    151s | [4/30] D_cost:0.3601, Wasserstein_D:-0.0917
+    151s | [4/30] G_cost:1.7003, loss_att_mse:0.0269
+    178s | [5/30] D_cost:1.3658, Wasserstein_D:-1.1419
+    178s | [5/30] G_cost:1.7297, loss_att_mse:0.0245
+    204s | [6/30] D_cost:1.7208, Wasserstein_D:-1.5454
+    204s | [6/30] G_cost:1.2081, loss_att_mse:0.0205
+    230s | [7/30] D_cost:0.9337, Wasserstein_D:-0.6980
+    230s | [7/30] G_cost:1.5979, loss_att_mse:0.0225
+    257s | [8/30] D_cost:-2.9193, Wasserstein_D:3.1074
+    257s | [8/30] G_cost:2.1681, loss_att_mse:0.0169
+    283s | [9/30] D_cost:-2.5225, Wasserstein_D:2.7123
+    283s | [9/30] G_cost:2.7543, loss_att_mse:0.0167
+    310s | [10/30] D_cost:-3.9789, Wasserstein_D:4.1152
+    310s | [10/30] G_cost:2.9775, loss_att_mse:0.0177
+    336s | [11/30] D_cost:0.4187, Wasserstein_D:-0.2436
+    336s | [11/30] G_cost:1.0294, loss_att_mse:0.0174
+    363s | [12/30] D_cost:-2.2164, Wasserstein_D:2.3527
+    363s | [12/30] G_cost:2.2489, loss_att_mse:0.0141
+    389s | [13/30] D_cost:-3.2282, Wasserstein_D:3.3924
+    389s | [13/30] G_cost:2.1799, loss_att_mse:0.0145
+    415s | [14/30] D_cost:-4.6716, Wasserstein_D:4.7945
+    415s | [14/30] G_cost:3.2232, loss_att_mse:0.0141
+    442s | [15/30] D_cost:-5.5844, Wasserstein_D:5.7186
+    442s | [15/30] G_cost:3.5962, loss_att_mse:0.0131
+    468s | [16/30] D_cost:-1.3419, Wasserstein_D:1.4296
+    468s | [16/30] G_cost:1.5237, loss_att_mse:0.0146
+    494s | [17/30] D_cost:-3.3813, Wasserstein_D:3.4986
+    494s | [17/30] G_cost:2.4116, loss_att_mse:0.0123
+    521s | [18/30] D_cost:-2.0628, Wasserstein_D:2.1562
+    521s | [18/30] G_cost:2.2873, loss_att_mse:0.0115
+    547s | [19/30] D_cost:0.6302, Wasserstein_D:-0.5567
+    547s | [19/30] G_cost:0.8759, loss_att_mse:0.0122
+    574s | [20/30] D_cost:-0.0845, Wasserstein_D:0.1535
+    574s | [20/30] G_cost:0.7020, loss_att_mse:0.0120
+    600s | [21/30] D_cost:-0.7925, Wasserstein_D:0.9089
+    600s | [21/30] G_cost:1.2394, loss_att_mse:0.0103
+    626s | [22/30] D_cost:-0.7656, Wasserstein_D:0.8528
+    626s | [22/30] G_cost:1.3976, loss_att_mse:0.0115
+    653s | [23/30] D_cost:0.3230, Wasserstein_D:-0.2543
+    653s | [23/30] G_cost:0.2742, loss_att_mse:0.0098
+    679s | [24/30] D_cost:-2.8033, Wasserstein_D:2.8917
+    679s | [24/30] G_cost:2.2353, loss_att_mse:0.0122
+    705s | [25/30] D_cost:1.0247, Wasserstein_D:-0.9388
+    705s | [25/30] G_cost:0.8271, loss_att_mse:0.0112
+    732s | [26/30] D_cost:-5.4863, Wasserstein_D:5.5864
+    732s | [26/30] G_cost:3.6082, loss_att_mse:0.0110
+    758s | [27/30] D_cost:-5.5509, Wasserstein_D:5.6253
+    758s | [27/30] G_cost:3.7637, loss_att_mse:0.0102
+    784s | [28/30] D_cost:-1.8533, Wasserstein_D:1.9372
+    784s | [28/30] G_cost:2.0166, loss_att_mse:0.0102
+    811s | [29/30] D_cost:-3.8573, Wasserstein_D:3.9570
+    811s | [29/30] G_cost:2.8078, loss_att_mse:0.0119
+    811s | saved final DRG checkpoint
+[elapsed 814s]
+
+$ /usr/bin/python3 zerodiff_DFG_train.py --gzsl --encoded_noise --preprocessing --cuda --image_embedding res101 --class_embedding sent --nepoch 300 --ngh 4096 --ndh 4096 --lambda1 10 --critic_iter 5 --nclass_all 200 --dataset CUB --batch_size 64 --noiseSize 1024 --attSize 1024 --resSize 2048 --lr 0.0001 --classifier_lr 0.001 --gamma_recons 0.01 --dec_lr 0.0001 --gamma_ADV 10 --gamma_VAE 1.0 --embed_type VA --n_T 4 --dim_t 1024 --gamma_x0 1.0 --gamma_xt 1.0 --gamma_dist 2.0 --factor_dist 1.5 --split_percent 100 --syn_num 1440 --dataroot /kaggle/working/zdata --manualSeed 0 --eval_interval 100000 --netR_model_path '/kaggle/working/zd/out/CUB/zerodiff_DRG_100percent_att:sent_b:64_lr:0.0001_n_T:4_betas:0.1,20_gamma:ADV:1.0_VAE:0.0_x0:1.0_xt:1.0_dist:1.0_num:300_final.tar' --nepoch 30
+      2s | Random Seed:  0
+      5s | # of training samples:  7057
+      8s | /usr/local/lib/python3.13/dist-packages/torch/nn/modules/loss.py:44: UserWarning: size_average and reduce args will be deprecated, please use reduction='none' instead.
+      8s |   self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+     10s | /usr/local/lib/python3.13/dist-packages/torch/nn/_reduction.py:60: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+     10s |   return get_enum(legacy_get_string(size_average, reduce, emit_warning))
+     66s | [0/30] Loss_D: 104.7413, Wasserstein_dist:-101.9090, distill_loss:56.8438
+     66s | [0/30] Loss_G: -0.9110, vae_loss_seen:860.3654
+     66s | [0/30] D_train_real_x0: 23.595881, D_train_real_xt: 4.259809, D_train_real_xc: 17.819113
+     66s | [0/30] D_test_real_x0: 23.619351, D_test_real_xt: 4.161983, D_test_real_xc: 17.836061
+     66s | [0/30] D_train_fake_x0: 9.675926, D_train_fake_xt: 2.767290, D_train_fake_xc: 4.966918
+    122s | [1/30] Loss_D: 57.4203, Wasserstein_dist:-52.8811, distill_loss:59.2546
+    122s | [1/30] Loss_G: 0.7954, vae_loss_seen:816.0549
+    122s | [1/30] D_train_real_x0: 31.025965, D_train_real_xt: -11.114304, D_train_real_xc: 19.391226
+    122s | [1/30] D_test_real_x0: 30.833467, D_test_real_xt: -11.250624, D_test_real_xc: 19.203003
+    122s | [1/30] D_train_fake_x0: 13.818408, D_train_fake_xt: -10.849256, D_train_fake_xc: 1.789480
+    178s | [2/30] Loss_D: 47.7772, Wasserstein_dist:-43.8519, distill_loss:66.3488
+    178s | [2/30] Loss_G: 2.2495, vae_loss_seen:808.3438
+    178s | [2/30] D_train_real_x0: 21.205398, D_train_real_xt: -10.270301, D_train_real_xc: 18.921500
+    178s | [2/30] D_test_real_x0: 20.820823, D_test_real_xt: -10.427514, D_test_real_xc: 18.577429
+    178s | [2/30] D_train_fake_x0: 4.024396, D_train_fake_xt: -10.009843, D_train_fake_xc: 1.038986
+    234s | [3/30] Loss_D: 8.6176, Wasserstein_dist:-3.9540, distill_loss:50.1444
+    234s | [3/30] Loss_G: 3.8246, vae_loss_seen:801.9398
+    234s | [3/30] D_train_real_x0: 13.350752, D_train_real_xt: -9.546938, D_train_real_xc: 17.754749
+    234s | [3/30] D_test_real_x0: 13.015427, D_test_real_xt: -9.615613, D_test_real_xc: 17.377486
+    234s | [3/30] D_train_fake_x0: -2.645683, D_train_fake_xt: -9.279616, D_train_fake_xc: 0.836653
+    290s | [4/30] Loss_D: -3.0899, Wasserstein_dist:8.1969, distill_loss:43.0239
+    290s | [4/30] Loss_G: 3.2230, vae_loss_seen:786.6227
+    290s | [4/30] D_train_real_x0: 8.115146, D_train_real_xt: -13.798284, D_train_real_xc: 16.621260
+    290s | [4/30] D_test_real_x0: 7.763288, D_test_real_xt: -13.886892, D_test_real_xc: 16.309630
+    290s | [4/30] D_train_fake_x0: -6.305298, D_train_fake_xt: -13.565847, D_train_fake_xc: 1.059180
+    346s | [5/30] Loss_D: -27.2111, Wasserstein_dist:31.8893, distill_loss:35.7903
+    346s | [5/30] Loss_G: 4.3508, vae_loss_seen:771.0466
+    346s | [5/30] D_train_real_x0: 5.568621, D_train_real_xt: -12.500438, D_train_real_xc: 15.130789
+    346s | [5/30] D_test_real_x0: 5.269674, D_test_real_xt: -12.596543, D_test_real_xc: 14.903711
+    346s | [5/30] D_train_fake_x0: -7.600603, D_train_fake_xt: -12.248526, D_train_fake_xc: 0.711553
+    401s | [6/30] Loss_D: -51.6919, Wasserstein_dist:57.9482, distill_loss:30.2540
+    401s | [6/30] Loss_G: 6.2331, vae_loss_seen:763.6989
+    401s | [6/30] D_train_real_x0: 4.599744, D_train_real_xt: -16.734819, D_train_real_xc: 14.179678
+    401s | [6/30] D_test_real_x0: 4.306744, D_test_real_xt: -16.854296, D_test_real_xc: 13.971302
+    401s | [6/30] D_train_fake_x0: -7.722312, D_train_fake_xt: -16.493795, D_train_fake_xc: 0.494963
+    457s | [7/30] Loss_D: -108.1929, Wasserstein_dist:112.7766, distill_loss:29.8140
+    457s | [7/30] Loss_G: 9.0317, vae_loss_seen:760.6570
+    457s | [7/30] D_train_real_x0: 4.129383, D_train_real_xt: -25.459854, D_train_real_xc: 13.033862
+    457s | [7/30] D_test_real_x0: 3.716570, D_test_real_xt: -25.664122, D_test_real_xc: 12.736597
+    457s | [7/30] D_train_fake_x0: -7.195169, D_train_fake_xt: -25.244904, D_train_fake_xc: 0.208964
+    513s | [8/30] Loss_D: -25.1341, Wasserstein_dist:29.1697, distill_loss:26.4001
+    513s | [8/30] Loss_G: 3.7120, vae_loss_seen:757.1288
+    513s | [8/30] D_train_real_x0: 3.699426, D_train_real_xt: -26.806199, D_train_real_xc: 12.527424
+    513s | [8/30] D_test_real_x0: 3.263756, D_test_real_xt: -26.884486, D_test_real_xc: 12.191990
+    513s | [8/30] D_train_fake_x0: -6.811431, D_train_fake_xt: -26.598282, D_train_fake_xc: 0.428422
+    568s | [9/30] Loss_D: -8.6191, Wasserstein_dist:13.9594, distill_loss:21.3488
+    568s | [9/30] Loss_G: 2.7758, vae_loss_seen:757.1139
+    568s | [9/30] D_train_real_x0: 3.137838, D_train_real_xt: -17.461335, D_train_real_xc: 11.627774
+    568s | [9/30] D_test_real_x0: 2.702132, D_test_real_xt: -17.512520, D_test_real_xc: 11.400422
+    568s | [9/30] D_train_fake_x0: -6.665692, D_train_fake_xt: -17.237436, D_train_fake_xc: 0.114023
+    624s | [10/30] Loss_D: -42.0456, Wasserstein_dist:46.2831, distill_loss:21.6025
+    624s | [10/30] Loss_G: 5.2576, vae_loss_seen:760.9843
+    624s | [10/30] D_train_real_x0: 3.011901, D_train_real_xt: -13.626111, D_train_real_xc: 11.415583
+    624s | [10/30] D_test_real_x0: 2.527121, D_test_real_xt: -13.682465, D_test_real_xc: 11.123967
+    624s | [10/30] D_train_fake_x0: -6.176199, D_train_fake_xt: -13.376195, D_train_fake_xc: 0.469042
+    679s | [11/30] Loss_D: -45.8042, Wasserstein_dist:50.5628, distill_loss:19.2728
+    679s | [11/30] Loss_G: 3.8946, vae_loss_seen:751.2229
+    679s | [11/30] D_train_real_x0: 2.547334, D_train_real_xt: -11.777747, D_train_real_xc: 11.849521
+    680s | [11/30] D_test_real_x0: 2.354207, D_test_real_xt: -11.869842, D_test_real_xc: 11.631929
+    680s | [11/30] D_train_fake_x0: -6.056863, D_train_fake_xt: -11.576271, D_train_fake_xc: 1.379051
+    735s | [12/30] Loss_D: -12.1851, Wasserstein_dist:17.1457, distill_loss:19.7621
+    735s | [12/30] Loss_G: 2.4214, vae_loss_seen:756.3259
+    735s | [12/30] D_train_real_x0: 2.588641, D_train_real_xt: -14.199595, D_train_real_xc: 11.545189
+    735s | [12/30] D_test_real_x0: 2.216811, D_test_real_xt: -14.297361, D_test_real_xc: 11.323699
+    735s | [12/30] D_train_fake_x0: -5.692297, D_train_fake_xt: -14.006418, D_train_fake_xc: 1.409323
+    791s | [13/30] Loss_D: -50.1166, Wasserstein_dist:54.8101, distill_loss:14.2985
+    791s | [13/30] Loss_G: 4.8179, vae_loss_seen:759.7798
+    791s | [13/30] D_train_real_x0: 2.906122, D_train_real_xt: -16.601146, D_train_real_xc: 12.322208
+    791s | [13/30] D_test_real_x0: 2.773442, D_test_real_xt: -16.763285, D_test_real_xc: 12.146578
+    791s | [13/30] D_train_fake_x0: -5.038252, D_train_fake_xt: -16.437456, D_train_fake_xc: 2.535412
+    847s | [14/30] Loss_D: 7.8998, Wasserstein_dist:-3.8733, distill_loss:20.1550
+    847s | [14/30] Loss_G: 1.4544, vae_loss_seen:763.4722
+    847s | [14/30] D_train_real_x0: 2.024021, D_train_real_xt: -10.116626, D_train_real_xc: 12.261776
+    847s | [14/30] D_test_real_x0: 1.703692, D_test_real_xt: -10.169244, D_test_real_xc: 12.015531
+    847s | [14/30] D_train_fake_x0: -5.593291, D_train_fake_xt: -9.952571, D_train_fake_xc: 2.683247
+    902s | [15/30] Loss_D: 20.1099, Wasserstein_dist:-15.2539, distill_loss:19.8568
+    902s | [15/30] Loss_G: 0.7195, vae_loss_seen:769.5975
+    902s | [15/30] D_train_real_x0: 1.241645, D_train_real_xt: -6.870003, D_train_real_xc: 12.405630
+    902s | [15/30] D_test_real_x0: 1.096915, D_test_real_xt: -6.892983, D_test_real_xc: 12.171240
+    902s | [15/30] D_train_fake_x0: -6.096465, D_train_fake_xt: -6.688969, D_train_fake_xc: 3.111563
+    958s | [16/30] Loss_D: -16.9770, Wasserstein_dist:21.4337, distill_loss:19.6782
+    958s | [16/30] Loss_G: 2.3304, vae_loss_seen:753.8066
+    958s | [16/30] D_train_real_x0: 2.016096, D_train_real_xt: -12.887774, D_train_real_xc: 13.447686
+    958s | [16/30] D_test_real_x0: 1.737349, D_test_real_xt: -13.022470, D_test_real_xc: 13.177214
+    958s | [16/30] D_train_fake_x0: -5.155743, D_train_fake_xt: -12.707221, D_train_fake_xc: 4.323876
+   1014s | [17/30] Loss_D: -13.4189, Wasserstein_dist:17.5783, distill_loss:11.5684
+   1014s | [17/30] Loss_G: 2.2598, vae_loss_seen:745.8350
+   1014s | [17/30] D_train_real_x0: 2.320399, D_train_real_xt: -17.678911, D_train_real_xc: 13.901011
+   1014s | [17/30] D_test_real_x0: 2.016162, D_test_real_xt: -17.752430, D_test_real_xc: 13.544936
+   1014s | [17/30] D_train_fake_x0: -4.690448, D_train_fake_xt: -17.501547, D_train_fake_xc: 4.941485
+   1070s | [18/30] Loss_D: -48.8967, Wasserstein_dist:53.2377, distill_loss:13.6184
+   1070s | [18/30] Loss_G: 5.0821, vae_loss_seen:751.0996
+   1070s | [18/30] D_train_real_x0: 2.347071, D_train_real_xt: -10.564127, D_train_real_xc: 14.513437
+   1070s | [18/30] D_test_real_x0: 1.982190, D_test_real_xt: -10.622205, D_test_real_xc: 14.173055
+   1070s | [18/30] D_train_fake_x0: -4.421094, D_train_fake_xt: -10.460380, D_train_fake_xc: 5.744430
+   1125s | [19/30] Loss_D: 80.4943, Wasserstein_dist:-76.2442, distill_loss:12.9894
+   1125s | [19/30] Loss_G: -1.8584, vae_loss_seen:745.2587
+   1125s | [19/30] D_train_real_x0: 2.423932, D_train_real_xt: -3.793530, D_train_real_xc: 15.023583
+   1125s | [19/30] D_test_real_x0: 2.131760, D_test_real_xt: -3.775530, D_test_real_xc: 14.673047
+   1125s | [19/30] D_train_fake_x0: -4.216166, D_train_fake_xt: -3.730466, D_train_fake_xc: 6.391558
+   1181s | [20/30] Loss_D: -12.7578, Wasserstein_dist:17.9899, distill_loss:13.0753
+   1181s | [20/30] Loss_G: 2.9499, vae_loss_seen:748.9525
+   1181s | [20/30] D_train_real_x0: 2.135243, D_train_real_xt: 2.249507, D_train_real_xc: 15.545634
+   1181s | [20/30] D_test_real_x0: 1.607670, D_test_real_xt: 2.301723, D_test_real_xc: 15.063080
+   1181s | [20/30] D_train_fake_x0: -4.389246, D_train_fake_xt: 2.365295, D_train_fake_xc: 7.085316
+   1237s | [21/30] Loss_D: -11.8248, Wasserstein_dist:14.7447, distill_loss:9.8939
+   1237s | [21/30] Loss_G: 2.2860, vae_loss_seen:746.3342
+   1237s | [21/30] D_train_real_x0: 2.363660, D_train_real_xt: -5.511108, D_train_real_xc: 15.963495
+   1237s | [21/30] D_test_real_x0: 2.161115, D_test_real_xt: -5.653731, D_test_real_xc: 15.527465
+   1237s | [21/30] D_train_fake_x0: -4.064496, D_train_fake_xt: -5.397762, D_train_fake_xc: 7.588423
+   1293s | [22/30] Loss_D: 84.6440, Wasserstein_dist:-80.4764, distill_loss:10.8816
+   1293s | [22/30] Loss_G: -2.0218, vae_loss_seen:754.5560
+   1293s | [22/30] D_train_real_x0: 3.103654, D_train_real_xt: -13.706446, D_train_real_xc: 15.992975
+   1293s | [22/30] D_test_real_x0: 2.924854, D_test_real_xt: -13.782949, D_test_real_xc: 15.580197
+   1293s | [22/30] D_train_fake_x0: -3.161984, D_train_fake_xt: -13.556365, D_train_fake_xc: 7.774024
+   1348s | [23/30] Loss_D: 86.3144, Wasserstein_dist:-81.6259, distill_loss:15.3379
+   1348s | [23/30] Loss_G: -1.6831, vae_loss_seen:758.5524
+   1348s | [23/30] D_train_real_x0: 3.085384, D_train_real_xt: -2.613857, D_train_real_xc: 16.497087
+   1348s | [23/30] D_test_real_x0: 2.695036, D_test_real_xt: -2.601816, D_test_real_xc: 16.013770
+   1348s | [23/30] D_train_fake_x0: -2.918325, D_train_fake_xt: -2.564280, D_train_fake_xc: 8.442332
+   1404s | [24/30] Loss_D: 22.4691, Wasserstein_dist:-18.8389, distill_loss:10.0212
+   1404s | [24/30] Loss_G: 0.6677, vae_loss_seen:743.8540
+   1404s | [24/30] D_train_real_x0: 2.851541, D_train_real_xt: 4.388194, D_train_real_xc: 16.787317
+   1404s | [24/30] D_test_real_x0: 2.480156, D_test_real_xt: 4.433726, D_test_real_xc: 16.192206
+   1404s | [24/30] D_train_fake_x0: -3.088112, D_train_fake_xt: 4.507123, D_train_fake_xc: 8.811222
+   1460s | [25/30] Loss_D: 104.0382, Wasserstein_dist:-100.3797, distill_loss:11.9888
+   1460s | [25/30] Loss_G: -2.6778, vae_loss_seen:744.7713
+   1460s | [25/30] D_train_real_x0: 3.613856, D_train_real_xt: -0.001638, D_train_real_xc: 17.011102
+   1460s | [25/30] D_test_real_x0: 3.154717, D_test_real_xt: 0.020197, D_test_real_xc: 16.538812
+   1460s | [25/30] D_train_fake_x0: -2.189360, D_train_fake_xt: 0.176520, D_train_fake_xc: 9.182886
+   1515s | [26/30] Loss_D: 42.3361, Wasserstein_dist:-38.3584, distill_loss:11.9996
+   1515s | [26/30] Loss_G: -0.3515, vae_loss_seen:750.3620
+   1516s | [26/30] D_train_real_x0: 4.315476, D_train_real_xt: -7.258106, D_train_real_xc: 17.138293
+   1516s | [26/30] D_test_real_x0: 4.006636, D_test_real_xt: -7.271900, D_test_real_xc: 16.637561
+   1516s | [26/30] D_train_fake_x0: -1.274835, D_train_fake_xt: -7.137053, D_train_fake_xc: 9.487483
+   1571s | [27/30] Loss_D: 24.6154, Wasserstein_dist:-21.0026, distill_loss:11.5043
+   1571s | [27/30] Loss_G: 0.5089, vae_loss_seen:743.4962
+   1571s | [27/30] D_train_real_x0: 4.641804, D_train_real_xt: -4.315841, D_train_real_xc: 17.189906
+   1571s | [27/30] D_test_real_x0: 4.265798, D_test_real_xt: -4.332757, D_test_real_xc: 16.574404
+   1571s | [27/30] D_train_fake_x0: -0.890188, D_train_fake_xt: -4.192553, D_train_fake_xc: 9.534541
+   1627s | [28/30] Loss_D: 41.6127, Wasserstein_dist:-38.4319, distill_loss:10.0286
+   1627s | [28/30] Loss_G: -0.3206, vae_loss_seen:739.6100
+   1627s | [28/30] D_train_real_x0: 5.291207, D_train_real_xt: -9.287627, D_train_real_xc: 17.228085
+   1627s | [28/30] D_test_real_x0: 4.947375, D_test_real_xt: -9.329593, D_test_real_xc: 16.529544
+   1627s | [28/30] D_train_fake_x0: -0.156095, D_train_fake_xt: -9.135503, D_train_fake_xc: 9.675390
+   1683s | [29/30] Loss_D: 35.4341, Wasserstein_dist:-31.1884, distill_loss:9.6303
+   1683s | [29/30] Loss_G: -0.7611, vae_loss_seen:740.7497
+   1683s | [29/30] D_train_real_x0: 4.866604, D_train_real_xt: -8.220804, D_train_real_xc: 17.306940
+   1683s | [29/30] D_test_real_x0: 4.456285, D_test_real_xt: -8.256752, D_test_real_xc: 16.552969
+   1683s | [29/30] D_train_fake_x0: -0.458597, D_train_fake_xt: -8.087861, D_train_fake_xc: 9.806499
+   1683s | saved final DFG checkpoint
+[elapsed 1684s]
+
+$ /usr/bin/python3 /kaggle/working/WSGan/scripts/zerodiff/trunk_eval.py --dataset CUB --dataroot /kaggle/working/zdata --drg '/kaggle/working/zd/out/CUB/zerodiff_DRG_100percent_att:sent_b:64_lr:0.0001_n_T:4_betas:0.1,20_gamma:ADV:1.0_VAE:0.0_x0:1.0_xt:1.0_dist:1.0_num:300_final.tar' --dfg '/kaggle/working/zd/out/CUB/zerodiff_DFG_100percent_att:sent_b:64_lr:0.0001_n_T:4_betas:0.1,20_gamma:ADV:10.0_VAE:1.0_x0:1.0_xt:1.0_dist:2.0_f:1.5_num:1440_final.tar' --seed 0 --tag pilot --draws 3 --out /kaggle/working/WSGan/results/zerodiff_cub_pilot_seed0.json
+    607s | split levels: {'family_7': (2, [0.983, 0.81, 0.212, 0.182, 0.195]), 'order_4': (2, [0.912, 0.234, 0.074, 0.058, 0.056]), 'root': (2, [0.971, 0.269, 0.086, 0.078, 0.075]), 'family_33': (2, [1.0, 0.865, 0.521, 0.483, 0.542]), 'family_14': (3, [0.996, 0.882, 0.287, 0.196, 0.198]), 'family_34': (3, [0.944, 0.741, 0.402, 0.316, 0.348]), 'genus_52': (3, [1.0, 0.914, 0.598, 0.54, 0.478]), 'family_32': (2, [0.98, 0.834, 0.343, 0.272, 0.353]), 'genus_25': (3, [1.0, 0.941, 0.595, 0.5, 0.403]), 'genus_78': (2, [0.878, 0.593, 0.274, 0.345, 0.306]), 'family_10': (2, [0.895, 0.491, 0.143, 0.11, 0.117]), 'genus_82': (4, [0.932, 0.512, 0.658, 0.614, 0.514]), 'family_24': (3, [0.898, 0.754, 0.567, 0.426, 0.442]), 'family_8': (2, [0.965, 0.494, 0.281, 0.258, 0.231]), 'family_5': (2, [0.809, 0.3, 0.167, 0.168, 0.171]), 'genus_88': (2, [0.803, 0.318, 0.192, 0.199, 0.189]), 'family_17': (2, [0.863, 0.224, 0.101, 0.086, 0.101]), 'genus_59': (2, [0.879, 0.438, 0.149, 0.148, 0.059]), 'genus_62': (4, [0.918, 0.719, 0.476, 0.419, 0.558]), 'family_31': (3, [0.978, 0.601, 0.312, 0.26, 0.281]), 'family_3': (4, [1.0, 1.0, 0.555, 0.555, 0.459]), 'genus_96': (4, [0.98, 0.798, 0.463, 0.574, 0.564]), 'genus_51': (3, [0.947, 0.815, 0.579, 0.477, 0.422]), 'order_3': (2, [0.967, 0.661, 0.38, 0.317, 0.337]), 'family_4': (3, [0.993, 0.742, 0.302, 0.206, 0.241]), 'family_13': (4, [0.983, 0.833, 0.471, 0.366, 0.41]), 'family_15': (3, [0.978, 0.834, 0.253, 0.188, 0.195]), 'genus_76': (3, [0.95, 0.832, 0.444, 0.328, 0.247])}
+    629s | seed=0 draw=0 T-noise        final U=76.31 S=81.13 H=78.65 | best-epoch H=79.01 [22s]
+    649s | seed=0 draw=0 T-real_kpred   final U=76.23 S=81.06 H=78.57 | best-epoch H=79.16 [20s]
+    670s | seed=0 draw=0 T-real_k4      final U=76.31 S=81.13 H=78.65 | best-epoch H=79.04 [20s]
+    690s | seed=0 draw=0 T-real_k3      final U=76.27 S=81.09 H=78.60 | best-epoch H=79.07 [20s]
+    711s | seed=0 draw=1 T-noise        final U=77.18 S=80.78 H=78.94 | best-epoch H=79.33 [20s]
+    732s | seed=0 draw=1 T-real_kpred   final U=76.90 S=80.90 H=78.85 | best-epoch H=79.31 [20s]
+    752s | seed=0 draw=1 T-real_k4      final U=77.21 S=80.78 H=78.96 | best-epoch H=79.35 [20s]
+    773s | seed=0 draw=1 T-real_k3      final U=77.28 S=80.84 H=79.02 | best-epoch H=79.45 [20s]
+    793s | seed=0 draw=2 T-noise        final U=76.88 S=81.36 H=79.06 | best-epoch H=79.16 [20s]
+    814s | seed=0 draw=2 T-real_kpred   final U=76.98 S=81.36 H=79.11 | best-epoch H=79.26 [20s]
+    835s | seed=0 draw=2 T-real_k4      final U=76.85 S=81.36 H=79.04 | best-epoch H=79.16 [20s]
+    856s | seed=0 draw=2 T-real_k3      final U=76.82 S=81.26 H=78.98 | best-epoch H=79.28 [20s]
+    856s | Saved /kaggle/working/WSGan/results/zerodiff_cub_pilot_seed0.json
+[elapsed 857s]
