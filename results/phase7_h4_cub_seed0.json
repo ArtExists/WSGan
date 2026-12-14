@@ -1,0 +1,825 @@
+{
+ "dataset": "CUB",
+ "seed": 0,
+ "N": 200,
+ "w": 1.0,
+ "s": 0.75,
+ "records": [
+  {
+   "trunk": "T-real",
+   "source_capture": 0.38829998940229415,
+   "ancestor_capture": 0.5915999840945005,
+   "diversity": 0.7193241327125592,
+   "per_class": {
+    "6": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.2800000011920929,
+     "ancestor_capture": 0.6049999594688416,
+     "diversity": 0.7112994697788695
+    },
+    "18": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.2849999964237213,
+     "ancestor_capture": 0.2849999964237213,
+     "diversity": 0.6769181356330243
+    },
+    "20": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.07999999821186066,
+     "ancestor_capture": 0.8149999976158142,
+     "diversity": 0.7397375098113291
+    },
+    "28": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.26499998569488525,
+     "ancestor_capture": 0.4350000023841858,
+     "diversity": 0.657846799506997
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.48499998450279236,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 0.7032144309112882
+    },
+    "35": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.20499999821186066,
+     "ancestor_capture": 0.5249999761581421,
+     "diversity": 0.8336897575895892
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.38499999046325684,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.9276186402963984
+    },
+    "55": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.17499999701976776,
+     "ancestor_capture": 0.20999999344348907,
+     "diversity": 0.7448004011822827
+    },
+    "61": {
+     "depth": 2,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.28999999165534973,
+     "ancestor_capture": 0.4949999749660492,
+     "diversity": 0.609108944911091
+    },
+    "67": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.1550000011920929,
+     "ancestor_capture": 0.9099999666213989,
+     "diversity": 0.5982530788760746
+    },
+    "68": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.5699999928474426,
+     "ancestor_capture": 0.7999999523162842,
+     "diversity": 0.680734551619118
+    },
+    "71": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.11499999463558197,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.8065179945764678
+    },
+    "78": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.9799999594688416,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.59295281375346
+    },
+    "79": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.10999999940395355,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 0.7377839036438125
+    },
+    "86": {
+     "depth": 3,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.13499999046325684,
+     "ancestor_capture": 0.29499998688697815,
+     "diversity": 0.7475973200432823
+    },
+    "87": {
+     "depth": 3,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.1899999976158142,
+     "ancestor_capture": 0.4599999785423279,
+     "diversity": 0.632421453789697
+    },
+    "90": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.22999998927116394,
+     "ancestor_capture": 0.9350000023841858,
+     "diversity": 0.6711853084831939
+    },
+    "94": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.5349999666213989,
+     "ancestor_capture": 0.625,
+     "diversity": 0.7627429877985541
+    },
+    "97": {
+     "depth": 2,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.7450000047683716,
+     "ancestor_capture": 0.8399999737739563,
+     "diversity": 0.8329959934540807
+    },
+    "99": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.9049999713897705,
+     "ancestor_capture": 0.9049999713897705,
+     "diversity": 0.6773588584406025
+    },
+    "103": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.4949999749660492,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.9368716542028614
+    },
+    "107": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.0,
+     "ancestor_capture": 0.0,
+     "diversity": 0.7474581994446516
+    },
+    "115": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.2199999988079071,
+     "ancestor_capture": 0.4099999964237213,
+     "diversity": 0.8283191604105181
+    },
+    "119": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.4099999964237213,
+     "ancestor_capture": 0.4099999964237213,
+     "diversity": 0.7147907590392197
+    },
+    "121": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.1599999964237213,
+     "ancestor_capture": 0.3799999952316284,
+     "diversity": 0.8035160130805714
+    },
+    "123": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.6349999904632568,
+     "ancestor_capture": 0.6349999904632568,
+     "diversity": 0.6712567732414482
+    },
+    "124": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.2149999886751175,
+     "ancestor_capture": 0.48499998450279236,
+     "diversity": 0.6752086681216409
+    },
+    "128": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.6100000143051147,
+     "ancestor_capture": 0.7249999642372131,
+     "diversity": 0.6247753615977527
+    },
+    "138": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.3400000035762787,
+     "ancestor_capture": 0.5649999976158142,
+     "diversity": 0.6359329279186023
+    },
+    "140": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.4949999749660492,
+     "ancestor_capture": 0.8449999690055847,
+     "diversity": 0.6322327727773773
+    },
+    "141": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.75,
+     "ancestor_capture": 0.75,
+     "diversity": 0.7200935215331088
+    },
+    "149": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.4599999785423279,
+     "ancestor_capture": 0.4599999785423279,
+     "diversity": 0.7915591543451287
+    },
+    "151": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.07499999552965164,
+     "ancestor_capture": 0.07999999821186066,
+     "diversity": 0.699850379955879
+    },
+    "156": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.6899999976158142,
+     "ancestor_capture": 0.9399999976158142,
+     "diversity": 0.6131982927126125
+    },
+    "158": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.29999998211860657,
+     "ancestor_capture": 0.29999998211860657,
+     "diversity": 0.7377635873939385
+    },
+    "159": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.41999998688697815,
+     "ancestor_capture": 0.41999998688697815,
+     "diversity": 0.7706470497388018
+    },
+    "165": {
+     "depth": 3,
+     "t_h": 773,
+     "fallback_root": false,
+     "source_capture": 0.8549999594688416,
+     "ancestor_capture": 0.9399999976158142,
+     "diversity": 0.7770606562146052
+    },
+    "166": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.07999999821186066,
+     "ancestor_capture": 0.3499999940395355,
+     "diversity": 0.5873822914403709
+    },
+    "170": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.5899999737739563,
+     "ancestor_capture": 0.5899999737739563,
+     "diversity": 0.767054819074701
+    },
+    "173": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.044999998062849045,
+     "diversity": 0.6075724454450045
+    },
+    "175": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.2750000059604645,
+     "ancestor_capture": 0.29999998211860657,
+     "diversity": 0.543209209673599
+    },
+    "178": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.7949999570846558,
+     "ancestor_capture": 0.9249999523162842,
+     "diversity": 0.6586836049018738
+    },
+    "181": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.32499998807907104,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 0.6522767624004856
+    },
+    "184": {
+     "depth": 3,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.75,
+     "ancestor_capture": 0.9049999713897705,
+     "diversity": 0.821366020981405
+    },
+    "186": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.5399999618530273,
+     "ancestor_capture": 0.5399999618530273,
+     "diversity": 0.6831186285502157
+    },
+    "188": {
+     "depth": 2,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.6499999761581421,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 0.9834501746177635
+    },
+    "190": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.38999998569488525,
+     "ancestor_capture": 0.6449999809265137,
+     "diversity": 0.8291447440595925
+    },
+    "191": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.14499999582767487,
+     "ancestor_capture": 0.8899999856948853,
+     "diversity": 0.5536995231553246
+    },
+    "192": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.26999998092651367,
+     "ancestor_capture": 0.5149999856948853,
+     "diversity": 0.7399255958696774
+    },
+    "194": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.3149999976158142,
+     "ancestor_capture": 0.3149999976158142,
+     "diversity": 0.8140095296300215
+    }
+   }
+  },
+  {
+   "trunk": "T-rand-out",
+   "source_capture": 0.11509999642148613,
+   "ancestor_capture": 0.24889999194070697,
+   "diversity": 0.7819574839457373,
+   "per_class": {
+    "6": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.07499999552965164,
+     "ancestor_capture": 0.3999999761581421,
+     "diversity": 0.7266193626802103
+    },
+    "18": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.03500000014901161,
+     "ancestor_capture": 0.14999999105930328,
+     "diversity": 0.745509373179058
+    },
+    "20": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.14000000059604645,
+     "ancestor_capture": 0.6349999904632568,
+     "diversity": 0.7803166161140928
+    },
+    "28": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.07000000029802322,
+     "ancestor_capture": 0.03500000014901161,
+     "diversity": 0.6497541993440898
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.1850000023841858,
+     "ancestor_capture": 0.004999999888241291,
+     "diversity": 0.8358066893518751
+    },
+    "35": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.26499998569488525,
+     "diversity": 0.8837940985275616
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.02499999850988388,
+     "ancestor_capture": 0.5399999618530273,
+     "diversity": 0.8307910808709446
+    },
+    "55": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.07999999821186066,
+     "ancestor_capture": 0.019999999552965164,
+     "diversity": 0.794698333605041
+    },
+    "61": {
+     "depth": 2,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.014999999664723873,
+     "ancestor_capture": 0.42499998211860657,
+     "diversity": 0.6371823373181325
+    },
+    "67": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.07499999552965164,
+     "ancestor_capture": 0.5899999737739563,
+     "diversity": 0.6155835167356345
+    },
+    "68": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.11499999463558197,
+     "ancestor_capture": 0.07499999552965164,
+     "diversity": 0.6920029594802954
+    },
+    "71": {
+     "depth": 1,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.03500000014901161,
+     "ancestor_capture": 0.8949999809265137,
+     "diversity": 0.8481326379514597
+    },
+    "78": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.054999999701976776,
+     "ancestor_capture": 0.5600000023841858,
+     "diversity": 0.7379576775150466
+    },
+    "79": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.014999999664723873,
+     "diversity": 0.760393112329331
+    },
+    "86": {
+     "depth": 3,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.004999999888241291,
+     "ancestor_capture": 0.20499999821186066,
+     "diversity": 0.78098075457619
+    },
+    "87": {
+     "depth": 3,
+     "t_h": 963,
+     "fallback_root": false,
+     "source_capture": 0.019999999552965164,
+     "ancestor_capture": 0.3349999785423279,
+     "diversity": 0.6436905569386264
+    },
+    "90": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.019999999552965164,
+     "ancestor_capture": 0.8349999785423279,
+     "diversity": 0.6907724645544154
+    },
+    "94": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.2199999988079071,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 0.8618582353776513
+    },
+    "97": {
+     "depth": 2,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.5049999952316284,
+     "ancestor_capture": 0.029999999329447746,
+     "diversity": 0.7284371811885181
+    },
+    "99": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.3649999797344208,
+     "diversity": 0.8468407339098895
+    },
+    "103": {
+     "depth": 2,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.19999998807907104,
+     "ancestor_capture": 0.5399999618530273,
+     "diversity": 0.9368695620008581
+    },
+    "107": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.11999999731779099,
+     "ancestor_capture": 0.0,
+     "diversity": 0.7655373944103939
+    },
+    "115": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.14000000059604645,
+     "ancestor_capture": 0.0949999988079071,
+     "diversity": 0.9831830964657916
+    },
+    "119": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.08500000089406967,
+     "ancestor_capture": 0.07499999552965164,
+     "diversity": 0.8674469611590913
+    },
+    "121": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.05999999865889549,
+     "ancestor_capture": 0.20999999344348907,
+     "diversity": 0.8644556766244657
+    },
+    "123": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.08999999612569809,
+     "ancestor_capture": 0.09999999403953552,
+     "diversity": 0.7941295177370219
+    },
+    "124": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.044999998062849045,
+     "ancestor_capture": 0.3499999940395355,
+     "diversity": 0.7696578580732935
+    },
+    "128": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.10999999940395355,
+     "ancestor_capture": 0.2199999988079071,
+     "diversity": 0.7604474613144907
+    },
+    "138": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.23499999940395355,
+     "diversity": 0.6058086011643903
+    },
+    "140": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.03999999910593033,
+     "ancestor_capture": 0.5649999976158142,
+     "diversity": 0.6219635371267658
+    },
+    "141": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.02499999850988388,
+     "ancestor_capture": 0.23999999463558197,
+     "diversity": 0.6961050062810108
+    },
+    "149": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.14499999582767487,
+     "ancestor_capture": 0.06499999761581421,
+     "diversity": 1.014227965776874
+    },
+    "151": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.05999999865889549,
+     "ancestor_capture": 0.0,
+     "diversity": 0.7345987359483778
+    },
+    "156": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.03500000014901161,
+     "ancestor_capture": 0.4599999785423279,
+     "diversity": 0.6305957301171029
+    },
+    "158": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.09999999403953552,
+     "ancestor_capture": 0.029999999329447746,
+     "diversity": 0.814298978259174
+    },
+    "159": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.13499999046325684,
+     "ancestor_capture": 0.05999999865889549,
+     "diversity": 0.8609216003900485
+    },
+    "165": {
+     "depth": 3,
+     "t_h": 773,
+     "fallback_root": false,
+     "source_capture": 0.7299999594688416,
+     "ancestor_capture": 0.08500000089406967,
+     "diversity": 1.191591817469987
+    },
+    "166": {
+     "depth": 2,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.029999999329447746,
+     "ancestor_capture": 0.3149999976158142,
+     "diversity": 0.6063981935552066
+    },
+    "170": {
+     "depth": 3,
+     "t_h": 947,
+     "fallback_root": false,
+     "source_capture": 0.03500000014901161,
+     "ancestor_capture": 0.2449999898672104,
+     "diversity": 0.8224040900090585
+    },
+    "173": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.04999999701976776,
+     "ancestor_capture": 0.004999999888241291,
+     "diversity": 0.6473670431973177
+    },
+    "175": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.10499999672174454,
+     "ancestor_capture": 0.06499999761581421,
+     "diversity": 0.6094376355544345
+    },
+    "178": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.14499999582767487,
+     "ancestor_capture": 0.19999998807907104,
+     "diversity": 0.713237547493324
+    },
+    "181": {
+     "depth": 2,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.10499999672174454,
+     "ancestor_capture": 0.35499998927116394,
+     "diversity": 0.7156655842411452
+    },
+    "184": {
+     "depth": 3,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.32499998807907104,
+     "ancestor_capture": 0.1550000011920929,
+     "diversity": 0.9630487503413154
+    },
+    "186": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.08500000089406967,
+     "ancestor_capture": 0.10499999672174454,
+     "diversity": 0.7015561998541574
+    },
+    "188": {
+     "depth": 2,
+     "t_h": 840,
+     "fallback_root": false,
+     "source_capture": 0.5399999618530273,
+     "ancestor_capture": 0.009999999776482582,
+     "diversity": 0.9060054126693158
+    },
+    "190": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.17000000178813934,
+     "ancestor_capture": 0.17000000178813934,
+     "diversity": 1.020762633473711
+    },
+    "191": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.014999999664723873,
+     "ancestor_capture": 0.7249999642372131,
+     "diversity": 0.6135144894954385
+    },
+    "192": {
+     "depth": 3,
+     "t_h": 923,
+     "fallback_root": false,
+     "source_capture": 0.10999999940395355,
+     "ancestor_capture": 0.2549999952316284,
+     "diversity": 0.8173738504633743
+    },
+    "194": {
+     "depth": 3,
+     "t_h": 888,
+     "fallback_root": false,
+     "source_capture": 0.054999999701976776,
+     "ancestor_capture": 0.019999999552965164,
+     "diversity": 0.9581413450718577
+    }
+   }
+  }
+ ]
+}
