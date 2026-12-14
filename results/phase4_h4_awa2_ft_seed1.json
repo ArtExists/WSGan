@@ -1,0 +1,1893 @@
+{
+ "dataset": "AWA2",
+ "seed": 1,
+ "N": 200,
+ "w": 0.0,
+ "t_grid": [
+  500,
+  700,
+  800,
+  850,
+  900,
+  950,
+  980
+ ],
+ "records": [
+  {
+   "trunk": "T-noise",
+   "tag": "T",
+   "ancestor_capture": 0.37399999499320985,
+   "diversity": 1.5276413546990042,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 1000,
+     "ancestor_capture": 0.04999999701976776,
+     "diversity": 1.6456387172526048
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 1000,
+     "ancestor_capture": 0.6899999976158142,
+     "diversity": 1.3846726128357476
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 1000,
+     "ancestor_capture": 0.2549999952316284,
+     "diversity": 1.1839323832526103
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 1000,
+     "ancestor_capture": 0.4599999785423279,
+     "diversity": 1.1554964827826741
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 1000,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2694546575481502
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 1000,
+     "ancestor_capture": 0.3050000071525574,
+     "diversity": 2.350514627137885
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 1000,
+     "ancestor_capture": 0.044999998062849045,
+     "diversity": 1.4310192904975254
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 1000,
+     "ancestor_capture": 0.38999998569488525,
+     "diversity": 2.4234216320632376
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 1000,
+     "ancestor_capture": 0.5099999904632568,
+     "diversity": 0.941930321564014
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 1000,
+     "ancestor_capture": 0.03500000014901161,
+     "diversity": 1.4903328220555947
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=500",
+   "ancestor_capture": 0.9924999952316285,
+   "diversity": 1.5416030922761326,
+   "sibling_capture": 0.9889999806880951,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8276033504896763,
+     "sibling_capture": 1.0
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.9272470244307109,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.1801467297241146,
+     "sibling_capture": 0.98499995470047
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.5764716698862438,
+     "sibling_capture": 0.98499995470047
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 1.9458897559397248,
+     "sibling_capture": 0.9950000047683716
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 3.1597939939062187,
+     "sibling_capture": 0.9950000047683716
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 0.8157457820349584,
+     "sibling_capture": 0.9549999833106995
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 2.7750687295614416,
+     "sibling_capture": 0.9899999499320984
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3223257586436394,
+     "sibling_capture": 1.0
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.8857381281445976,
+     "sibling_capture": 0.98499995470047
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=700",
+   "ancestor_capture": 0.9839999854564667,
+   "diversity": 1.504910964122773,
+   "sibling_capture": 0.9744999766349792,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8015088230706214,
+     "sibling_capture": 1.0
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8678282038182966,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.1589941174045968,
+     "sibling_capture": 0.9649999737739563
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 1.5539937580510248,
+     "sibling_capture": 0.9649999737739563
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 1.913174554469132,
+     "sibling_capture": 0.9799999594688416
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 3.1076398029179098,
+     "sibling_capture": 0.98499995470047
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.8999999761581421,
+     "diversity": 0.7867039539926163,
+     "sibling_capture": 0.8999999761581421
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 2.6997430598026604,
+     "sibling_capture": 0.98499995470047
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.3066838075418383,
+     "sibling_capture": 0.9950000047683716
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9699999690055847,
+     "diversity": 0.8528395601590326,
+     "sibling_capture": 0.9699999690055847
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=800",
+   "ancestor_capture": 0.9749999821186066,
+   "diversity": 1.4594450981914755,
+   "sibling_capture": 0.9584999799728393,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 800,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.7781799979293278,
+     "sibling_capture": 0.9950000047683716
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7977941395713113,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.133393023905512,
+     "sibling_capture": 0.9399999976158142
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 1.5215738985398477,
+     "sibling_capture": 0.9599999785423279
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 1.865631676899133,
+     "sibling_capture": 0.9699999690055847
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 3.0309565782035652,
+     "sibling_capture": 0.9699999690055847
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.8399999737739563,
+     "diversity": 0.7607085968174142,
+     "sibling_capture": 0.8399999737739563
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 2.6058032857942592,
+     "sibling_capture": 0.9799999594688416
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 1.2796675534367685,
+     "sibling_capture": 0.9749999642372131
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 0.8207422308176161,
+     "sibling_capture": 0.9549999833106995
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=850",
+   "ancestor_capture": 0.9629999756813049,
+   "diversity": 1.4173706841992835,
+   "sibling_capture": 0.9364999890327453,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 850,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.7729625994428022,
+     "sibling_capture": 0.9950000047683716
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7458476537678397,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 1.1106293490258057,
+     "sibling_capture": 0.9049999713897705
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 1.4851031680439395,
+     "sibling_capture": 0.9399999976158142
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 1.8027771897050031,
+     "sibling_capture": 0.949999988079071
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 2.939672273516268,
+     "sibling_capture": 0.9350000023841858
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.7799999713897705,
+     "diversity": 0.7522751306543639,
+     "sibling_capture": 0.7799999713897705
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 2.5113688801393628,
+     "sibling_capture": 0.9749999642372131
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 1.2426211967555079,
+     "sibling_capture": 0.9549999833106995
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9300000071525574,
+     "diversity": 0.8104494009419427,
+     "sibling_capture": 0.9300000071525574
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=900",
+   "ancestor_capture": 0.9404999792575837,
+   "diversity": 1.3537025338590536,
+   "sibling_capture": 0.8804999828338623,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 900,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 0.8311839905302609,
+     "sibling_capture": 0.9649999737739563
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6936848291851283,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9749999642372131,
+     "diversity": 1.0766227931940258,
+     "sibling_capture": 0.8399999737739563
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9749999642372131,
+     "diversity": 1.4024735946370805,
+     "sibling_capture": 0.8849999904632568
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 1.6519700804271613,
+     "sibling_capture": 0.8549999594688416
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.949999988079071,
+     "diversity": 2.75043993518122,
+     "sibling_capture": 0.8549999594688416
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 0.7819502527848957,
+     "sibling_capture": 0.6800000071525574
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 2.3478658244594173,
+     "sibling_capture": 0.9399999976158142
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9699999690055847,
+     "diversity": 1.1486062772899255,
+     "sibling_capture": 0.875
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9099999666213989,
+     "diversity": 0.8522277609014186,
+     "sibling_capture": 0.9099999666213989
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=950",
+   "ancestor_capture": 0.7534999847412109,
+   "diversity": 1.3315301600968668,
+   "sibling_capture": 0.5614999890327453,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 950,
+     "ancestor_capture": 0.5249999761581421,
+     "diversity": 1.2434249092595637,
+     "sibling_capture": 0.5249999761581421
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7120377787805119,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.8349999785423279,
+     "diversity": 1.052415428063007,
+     "sibling_capture": 0.6150000095367432
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.8149999976158142,
+     "diversity": 1.2113284478373536,
+     "sibling_capture": 0.4699999988079071
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 950,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3808293089923798,
+     "sibling_capture": 0.4749999940395355
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.7549999952316284,
+     "diversity": 2.4047252863986346,
+     "sibling_capture": 0.5199999809265137
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.44999998807907104,
+     "diversity": 0.9964471602320614,
+     "sibling_capture": 0.44999998807907104
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.8449999690055847,
+     "diversity": 2.1510132536337894,
+     "sibling_capture": 0.6499999761581421
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.7749999761581421,
+     "diversity": 0.9521511352727432,
+     "sibling_capture": 0.375
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.5349999666213989,
+     "diversity": 1.2109288924986241,
+     "sibling_capture": 0.5349999666213989
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "t=980",
+   "ancestor_capture": 0.5169999897480011,
+   "diversity": 1.4545993917529478,
+   "sibling_capture": 0.2519999898970127,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 980,
+     "ancestor_capture": 0.19999998807907104,
+     "diversity": 1.5885890165545826,
+     "sibling_capture": 0.19999998807907104
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.9513681025863251,
+     "sibling_capture": 0.9799999594688416
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.47999998927116394,
+     "diversity": 1.1379192582658813,
+     "sibling_capture": 0.26999998092651367
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.5849999785423279,
+     "diversity": 1.179130244471338,
+     "sibling_capture": 0.09999999403953552
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 980,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3074301340107304,
+     "sibling_capture": 0.14499999582767487
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.4350000023841858,
+     "diversity": 2.3892885790720144,
+     "sibling_capture": 0.14999999105930328
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.1899999976158142,
+     "diversity": 1.3094469364814687,
+     "sibling_capture": 0.1899999976158142
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.5349999666213989,
+     "diversity": 2.280029282569976,
+     "sibling_capture": 0.22499999403953552
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.6100000143051147,
+     "diversity": 0.9293422022753006,
+     "sibling_capture": 0.10499999672174454
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.1550000011920929,
+     "diversity": 1.4734501612418618,
+     "sibling_capture": 0.1550000011920929
+    }
+   }
+  },
+  {
+   "trunk": "T-real",
+   "tag": "s=2.0",
+   "ancestor_capture": 0.42299999184906484,
+   "diversity": 1.6342921865188391,
+   "sibling_capture": 0.15749999433755874,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 993,
+     "ancestor_capture": 0.08500000089406967,
+     "diversity": 1.7845085171067014,
+     "sibling_capture": 0.08500000089406967
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.8549999594688416,
+     "diversity": 1.31139969533669,
+     "sibling_capture": 0.8549999594688416
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 995,
+     "ancestor_capture": 0.2849999964237213,
+     "diversity": 1.3053045780489967,
+     "sibling_capture": 0.11499999463558197
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.5249999761581421,
+     "diversity": 1.2604671568152268,
+     "sibling_capture": 0.03999999910593033
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 993,
+     "ancestor_capture": 1.0,
+     "diversity": 1.4041843412298882,
+     "sibling_capture": 0.06499999761581421
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.35999998450279236,
+     "diversity": 2.5937116823941877,
+     "sibling_capture": 0.05999999865889549
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 990,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 1.478619165836481,
+     "sibling_capture": 0.10999999940395355
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.41999998688697815,
+     "diversity": 2.6003496306852343,
+     "sibling_capture": 0.14499999582767487
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.5450000166893005,
+     "diversity": 1.0030539164231729,
+     "sibling_capture": 0.054999999701976776
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.044999998062849045,
+     "diversity": 1.601323181311811,
+     "sibling_capture": 0.044999998062849045
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=500",
+   "ancestor_capture": 0.9934999942779541,
+   "diversity": 0.8384286662982493,
+   "sibling_capture": 0.9804999768733978,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8276033504896763,
+     "sibling_capture": 1.0
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.9272470244307109,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6944483188034462,
+     "sibling_capture": 0.9649999737739563
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.5716264144570175,
+     "sibling_capture": 0.9899999499320984
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.9685724620394772,
+     "sibling_capture": 0.9350000023841858
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 1.34757019391744,
+     "sibling_capture": 0.9899999499320984
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 0.8157457820349584,
+     "sibling_capture": 0.9549999833106995
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8379822511481596,
+     "sibling_capture": 1.0
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.5077527375170088,
+     "sibling_capture": 0.98499995470047
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.8857381281445976,
+     "sibling_capture": 0.98499995470047
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=700",
+   "ancestor_capture": 0.9854999899864196,
+   "diversity": 0.8045274451078459,
+   "sibling_capture": 0.9684999763965607,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8015088230706214,
+     "sibling_capture": 1.0
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8678282038182966,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6717042123280115,
+     "sibling_capture": 0.949999988079071
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.5469566251502774,
+     "sibling_capture": 0.98499995470047
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.9380203021299434,
+     "sibling_capture": 0.9199999570846558
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2945910205099056,
+     "sibling_capture": 0.98499995470047
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.8999999761581421,
+     "diversity": 0.7867039539926163,
+     "sibling_capture": 0.8999999761581421
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8003248285084785,
+     "sibling_capture": 1.0
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.4847969214112759,
+     "sibling_capture": 0.9749999642372131
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9699999690055847,
+     "diversity": 0.8528395601590326,
+     "sibling_capture": 0.9699999690055847
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=800",
+   "ancestor_capture": 0.9764999866485595,
+   "diversity": 0.7695674094033597,
+   "sibling_capture": 0.9579999804496765,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 800,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.7781799979293278,
+     "sibling_capture": 0.9950000047683716
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7977941395713113,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.6442658746597908,
+     "sibling_capture": 0.949999988079071
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.522502745718029,
+     "sibling_capture": 0.9799999594688416
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.9078181992444985,
+     "sibling_capture": 0.8999999761581421
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2402776819856882,
+     "sibling_capture": 0.98499995470047
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.8399999737739563,
+     "diversity": 0.7607085968174142,
+     "sibling_capture": 0.8399999737739563
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7608593648336666,
+     "sibling_capture": 1.0
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.46252526245625447,
+     "sibling_capture": 0.9749999642372131
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 0.8207422308176161,
+     "sibling_capture": 0.9549999833106995
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=850",
+   "ancestor_capture": 0.966999989748001,
+   "diversity": 0.7516115978207061,
+   "sibling_capture": 0.9434999823570251,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 850,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.7729625994428022,
+     "sibling_capture": 0.9950000047683716
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7458476537678397,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.6278064526604911,
+     "sibling_capture": 0.9449999928474426
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.5114017002965076,
+     "sibling_capture": 0.9799999594688416
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8899138362835224,
+     "sibling_capture": 0.85999995470047
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 1.215192228665611,
+     "sibling_capture": 0.9649999737739563
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.7799999713897705,
+     "diversity": 0.7522751306543639,
+     "sibling_capture": 0.7799999713897705
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7375996763951284,
+     "sibling_capture": 1.0
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.45266729909885184,
+     "sibling_capture": 0.9799999594688416
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9300000071525574,
+     "diversity": 0.8104494009419427,
+     "sibling_capture": 0.9300000071525574
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=900",
+   "ancestor_capture": 0.946999979019165,
+   "diversity": 0.7690077857895711,
+   "sibling_capture": 0.9029999852180481,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 900,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 0.8311839905302609,
+     "sibling_capture": 0.9649999737739563
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6936848291851283,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.6329749574387207,
+     "sibling_capture": 0.9350000023841858
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.5298330383581056,
+     "sibling_capture": 0.9649999737739563
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 0.8973700626711576,
+     "sibling_capture": 0.7149999737739563
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9699999690055847,
+     "diversity": 1.2577078750559691,
+     "sibling_capture": 0.9199999570846558
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 0.7819502527848957,
+     "sibling_capture": 0.6800000071525574
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7453044114224613,
+     "sibling_capture": 1.0
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 0.46784067954759323,
+     "sibling_capture": 0.9399999976158142
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9099999666213989,
+     "diversity": 0.8522277609014186,
+     "sibling_capture": 0.9099999666213989
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=950",
+   "ancestor_capture": 0.7964999854564667,
+   "diversity": 1.0220146803495367,
+   "sibling_capture": 0.6879999816417695,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 950,
+     "ancestor_capture": 0.5249999761581421,
+     "diversity": 1.2434249092595637,
+     "sibling_capture": 0.5249999761581421
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7120377787805119,
+     "sibling_capture": 1.0
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.9049999713897705,
+     "diversity": 0.7943873340797084,
+     "sibling_capture": 0.8349999785423279
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.9300000071525574,
+     "diversity": 0.7500573128039902,
+     "sibling_capture": 0.8199999928474426
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 950,
+     "ancestor_capture": 1.0,
+     "diversity": 1.0288615128256513,
+     "sibling_capture": 0.3999999761581421
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.8299999833106995,
+     "diversity": 1.6770249271099202,
+     "sibling_capture": 0.7249999642372131
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.44999998807907104,
+     "diversity": 0.9964471602320614,
+     "sibling_capture": 0.44999998807907104
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.9199999570846558,
+     "diversity": 1.1755121096510353,
+     "sibling_capture": 0.8799999952316284
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.8700000047683716,
+     "diversity": 0.6314648662542997,
+     "sibling_capture": 0.7099999785423279
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.5349999666213989,
+     "diversity": 1.2109288924986241,
+     "sibling_capture": 0.5349999666213989
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "t=980",
+   "ancestor_capture": 0.5519999921321869,
+   "diversity": 1.3930057357663344,
+   "sibling_capture": 0.3499999910593033,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 980,
+     "ancestor_capture": 0.19999998807907104,
+     "diversity": 1.5885890165545826,
+     "sibling_capture": 0.19999998807907104
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.9513681025863251,
+     "sibling_capture": 0.9799999594688416
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.5550000071525574,
+     "diversity": 1.0754649265497864,
+     "sibling_capture": 0.4749999940395355
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.6800000071525574,
+     "diversity": 1.0839553130018618,
+     "sibling_capture": 0.35999998450279236
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 980,
+     "ancestor_capture": 1.0,
+     "diversity": 1.215338761709484,
+     "sibling_capture": 0.1599999964237213
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.4899999797344208,
+     "diversity": 2.2399807326686605,
+     "sibling_capture": 0.2800000011920929
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.1899999976158142,
+     "diversity": 1.3094469364814687,
+     "sibling_capture": 0.1899999976158142
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.5949999690055847,
+     "diversity": 2.1369150751348296,
+     "sibling_capture": 0.35499998927116394
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.675000011920929,
+     "diversity": 0.8555483317344847,
+     "sibling_capture": 0.3449999988079071
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.1550000011920929,
+     "diversity": 1.4734501612418618,
+     "sibling_capture": 0.1550000011920929
+    }
+   }
+  },
+  {
+   "trunk": "T-real-sim",
+   "tag": "s=2.0",
+   "ancestor_capture": 0.4299999911338091,
+   "diversity": 1.6242053711630835,
+   "sibling_capture": 0.2069999948143959,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 993,
+     "ancestor_capture": 0.08500000089406967,
+     "diversity": 1.7845085171067014,
+     "sibling_capture": 0.08500000089406967
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.8549999594688416,
+     "diversity": 1.31139969533669,
+     "sibling_capture": 0.8549999594688416
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 995,
+     "ancestor_capture": 0.3100000023841858,
+     "diversity": 1.2982556849337026,
+     "sibling_capture": 0.2549999952316284
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.5249999761581421,
+     "diversity": 1.2427474569004715,
+     "sibling_capture": 0.17499999701976776
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 993,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3823670636962488,
+     "sibling_capture": 0.05999999865889549
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.3700000047683716,
+     "diversity": 2.564753247093101,
+     "sibling_capture": 0.10999999940395355
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 990,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 1.478619165836481,
+     "sibling_capture": 0.10999999940395355
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.429999977350235,
+     "diversity": 2.5936746919200204,
+     "sibling_capture": 0.17000000178813934
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.5699999928474426,
+     "diversity": 0.9844050074956074,
+     "sibling_capture": 0.20499999821186066
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.044999998062849045,
+     "diversity": 1.601323181311811,
+     "sibling_capture": 0.044999998062849045
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=500",
+   "ancestor_capture": 0.993999981880188,
+   "diversity": 1.1222559737885622,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6609190176609214
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 0.7512538704100895
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.9301951302985098
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 1.04509823124792
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2795009291288184
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 2.29386406019533
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.6022799919023595
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 1.0,
+     "diversity": 2.140309255377001
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 500,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.8825508790057164
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 500,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.6365883726589552
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=700",
+   "ancestor_capture": 0.9879999756813049,
+   "diversity": 1.1067647476014155,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6540781194064952
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 0.715576458365221
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9899999499320984,
+     "diversity": 0.9322920721732711
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9699999690055847,
+     "diversity": 1.0366566098602008
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 1.267422725471223
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 2.2811642098675438
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.9749999642372131,
+     "diversity": 0.5965369268388836
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 1.0,
+     "diversity": 2.083257189395681
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 700,
+     "ancestor_capture": 0.9749999642372131,
+     "diversity": 0.8736302684796464
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 700,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.6270328961559907
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=800",
+   "ancestor_capture": 0.973499983549118,
+   "diversity": 1.115550084769797,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6634610612550201
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6850004671327392
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.9472812616707836
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 1.0568545014285728
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 800,
+     "ancestor_capture": 1.0,
+     "diversity": 1.296269284633215
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 2.3056160678188773
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9049999713897705,
+     "diversity": 0.6120008230825373
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 2.066892459032287
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 800,
+     "ancestor_capture": 0.9549999833106995,
+     "diversity": 0.8836088435138162
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 800,
+     "ancestor_capture": 0.9799999594688416,
+     "diversity": 0.6385160781301225
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=850",
+   "ancestor_capture": 0.9584999859333039,
+   "diversity": 1.1233620462971292,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 850,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.6857146293427876
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 0.6645849774086656
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.949999988079071,
+     "diversity": 0.9571801679635245
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9449999928474426,
+     "diversity": 1.071050887973705
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 850,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3048923677678137
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9599999785423279,
+     "diversity": 2.3094500183736004
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.8700000047683716,
+     "diversity": 0.6370977150802573
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9749999642372131,
+     "diversity": 2.05176807282145
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 850,
+     "ancestor_capture": 0.9249999523162842,
+     "diversity": 0.8828885578566302
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 850,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 0.6689930683828598
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=900",
+   "ancestor_capture": 0.924999988079071,
+   "diversity": 1.1487971240329562,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 900,
+     "ancestor_capture": 0.9649999737739563,
+     "diversity": 0.7773674510756592
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9950000047683716,
+     "diversity": 0.6534036086501056
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9350000023841858,
+     "diversity": 0.9761700552620064
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9399999976158142,
+     "diversity": 1.0877732351703744
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 900,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2976487895421376
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.9149999618530273,
+     "diversity": 2.301610467696283
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.7699999809265137,
+     "diversity": 0.7037817845707984
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9350000023841858,
+     "diversity": 2.0424874936082626
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 900,
+     "ancestor_capture": 0.85999995470047,
+     "diversity": 0.8742859966416565
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 900,
+     "ancestor_capture": 0.9350000023841858,
+     "diversity": 0.7734423581122789
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=950",
+   "ancestor_capture": 0.7289999812841416,
+   "diversity": 1.2742170833410502,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 950,
+     "ancestor_capture": 0.5649999976158142,
+     "diversity": 1.2031352643813005
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.98499995470047,
+     "diversity": 0.7246891910784935
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.7149999737739563,
+     "diversity": 1.039592710727774
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.7799999713897705,
+     "diversity": 1.1114550656623852
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 950,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2690427841979102
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.7400000095367432,
+     "diversity": 2.3098846865299665
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.4699999988079071,
+     "diversity": 0.9149272943758691
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.7849999666213989,
+     "diversity": 2.0997946408002397
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 950,
+     "ancestor_capture": 0.73499995470047,
+     "diversity": 0.8733153497417108
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 950,
+     "ancestor_capture": 0.5149999856948853,
+     "diversity": 1.1963338459148531
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "t=980",
+   "ancestor_capture": 0.4924999915063381,
+   "diversity": 1.44733139328125,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 980,
+     "ancestor_capture": 0.1599999964237213,
+     "diversity": 1.5543356927742595
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.949999988079071,
+     "diversity": 0.9980049125136579
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.3799999952316284,
+     "diversity": 1.1499045936204504
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.5699999928474426,
+     "diversity": 1.159775905437371
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 980,
+     "ancestor_capture": 1.0,
+     "diversity": 1.2807862377312254
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.4599999785423279,
+     "diversity": 2.4123572608543404
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.2199999988079071,
+     "diversity": 1.2232053337879376
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.47999998927116394,
+     "diversity": 2.3092012546042278
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 980,
+     "ancestor_capture": 0.5849999785423279,
+     "diversity": 0.911190885260094
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 980,
+     "ancestor_capture": 0.11999999731779099,
+     "diversity": 1.4745518562289346
+    }
+   }
+  },
+  {
+   "trunk": "T-gauss",
+   "tag": "s=2.0",
+   "ancestor_capture": 0.4014999896287918,
+   "diversity": 1.6293258884430006,
+   "per_class": {
+    "6": {
+     "depth": 3,
+     "t_h": 993,
+     "ancestor_capture": 0.07499999552965164,
+     "diversity": 1.7428088878932402
+    },
+    "8": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.8349999785423279,
+     "diversity": 1.3673517284242651
+    },
+    "22": {
+     "depth": 2,
+     "t_h": 995,
+     "ancestor_capture": 0.22499999403953552,
+     "diversity": 1.3181195929272294
+    },
+    "23": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.4949999749660492,
+     "diversity": 1.248459749622495
+    },
+    "29": {
+     "depth": 0,
+     "t_h": 993,
+     "ancestor_capture": 1.0,
+     "diversity": 1.3876347566473746
+    },
+    "30": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.3649999797344208,
+     "diversity": 2.6171037040601774
+    },
+    "33": {
+     "depth": 2,
+     "t_h": 990,
+     "ancestor_capture": 0.10999999940395355,
+     "diversity": 1.402473509528046
+    },
+    "40": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.3799999952316284,
+     "diversity": 2.614914203058292
+    },
+    "46": {
+     "depth": 1,
+     "t_h": 993,
+     "ancestor_capture": 0.4899999797344208,
+     "diversity": 0.9948891277901656
+    },
+    "49": {
+     "depth": 2,
+     "t_h": 993,
+     "ancestor_capture": 0.03999999910593033,
+     "diversity": 1.599503624478724
+    }
+   }
+  }
+ ]
+}

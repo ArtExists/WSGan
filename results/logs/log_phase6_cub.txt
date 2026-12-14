@@ -1,0 +1,450 @@
+
+$ /usr/bin/python3 scripts/split_times.py --config configs/cub_test_phase3_ft.yaml --seed 0 --skip-ecom
+CUB test: 50 unseen classes use 28 split nodes
+          root (depth 0, 13 kids, n=7057): E-cls t=960 (logSNR -5.55)  margin=0.050 [343s]
+       order_4 (depth 1, 18 kids, n=4621): E-cls t=960 (logSNR -5.55)  margin=0.050 [399s]
+       order_3 (depth 1, 3 kids, n=936): E-cls t=972 (logSNR -6.26)  margin=0.050 [101s]
+      family_7 (depth 2, 6 kids, n=393): E-cls t=981 (logSNR -7.04)  margin=0.050 [81s]
+     family_33 (depth 2, 2 kids, n=143): E-cls t=960 (logSNR -5.55)  margin=0.071 [43s]
+     family_14 (depth 2, 5 kids, n=232): E-cls t=981 (logSNR -7.04)  margin=0.050 [58s]
+     family_34 (depth 2, 3 kids, n=147): E-cls t=972 (logSNR -6.26)  margin=0.064 [90s]
+     family_32 (depth 2, 3 kids, n=152): E-cls t=987 (logSNR -7.80)  margin=0.063 [54s]
+     family_10 (depth 2, 9 kids, n=702): E-cls t=972 (logSNR -6.26)  margin=0.050 [218s]
+     family_24 (depth 2, 2 kids, n=97): E-cls t=942 (logSNR -4.80)  margin=0.084 [54s]
+      family_8 (depth 2, 4 kids, n=346): E-cls t=960 (logSNR -5.55)  margin=0.050 [109s]
+      family_5 (depth 2, 6 kids, n=644): E-cls t=942 (logSNR -4.80)  margin=0.050 [200s]
+     family_17 (depth 2, 11 kids, n=1009): E-cls t=942 (logSNR -4.80)  margin=0.050 [307s]
+     family_31 (depth 2, 4 kids, n=185): E-cls t=972 (logSNR -6.26)  margin=0.053 [81s]
+      family_3 (depth 2, 2 kids, n=100): E-cls t=972 (logSNR -6.26)  margin=0.083 [40s]
+      family_4 (depth 2, 4 kids, n=243): E-cls t=972 (logSNR -6.26)  margin=0.050 [51s]
+     family_13 (depth 2, 3 kids, n=141): E-cls t=972 (logSNR -6.26)  margin=0.065 [51s]
+     family_15 (depth 2, 5 kids, n=374): E-cls t=981 (logSNR -7.04)  margin=0.050 [80s]
+      genus_52 (depth 3, 2 kids, n=94): E-cls t=972 (logSNR -6.26)  margin=0.085 [44s]
+      genus_25 (depth 3, 2 kids, n=102): E-cls t=972 (logSNR -6.26)  margin=0.082 [33s]
+      genus_78 (depth 3, 3 kids, n=141): E-cls t=972 (logSNR -6.26)  margin=0.065 [90s]
+      genus_82 (depth 3, 2 kids, n=88): E-cls t=942 (logSNR -4.80)  margin=0.088 [51s]
+      genus_88 (depth 3, 5 kids, n=231): E-cls t=942 (logSNR -4.80)  margin=0.050 [130s]
+      genus_59 (depth 3, 9 kids, n=439): E-cls t=972 (logSNR -6.26)  margin=0.050 [179s]
+      genus_62 (depth 3, 2 kids, n=97): E-cls t=960 (logSNR -5.55)  margin=0.084 [69s]
+      genus_96 (depth 3, 2 kids, n=97): E-cls t=972 (logSNR -6.26)  margin=0.084 [50s]
+      genus_51 (depth 3, 2 kids, n=94): E-cls t=972 (logSNR -6.26)  margin=0.085 [59s]
+      genus_76 (depth 3, 3 kids, n=144): E-cls t=972 (logSNR -6.26)  margin=0.065 [76s]
+Saved /kaggle/working/WSGan/results/split_times_cub_ft_test_seed0.json
+Saved /kaggle/working/WSGan/results/figures/phase3_split_times_cub_ft_test_seed0.png
+[elapsed 3158s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/cub_test_ft.yaml --seed 0
+Training CUB (test) seed=0 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.9607, val_loss=1.0717, val_hi_t[800..1000]=1.0076
+  epoch   50/800: train_loss=0.2721, val_loss=0.5806, val_hi_t[800..1000]=0.3354
+  epoch  100/800: train_loss=0.2429, val_loss=0.3611, val_hi_t[800..1000]=0.1048
+  epoch  150/800: train_loss=0.2247, val_loss=0.2788, val_hi_t[800..1000]=0.0378
+  epoch  200/800: train_loss=0.2148, val_loss=0.2463, val_hi_t[800..1000]=0.0190
+  epoch  250/800: train_loss=0.1983, val_loss=0.2319, val_hi_t[800..1000]=0.0137
+  epoch  300/800: train_loss=0.1954, val_loss=0.2249, val_hi_t[800..1000]=0.0120
+  epoch  350/800: train_loss=0.1882, val_loss=0.2215, val_hi_t[800..1000]=0.0113
+  epoch  400/800: train_loss=0.1842, val_loss=0.2201, val_hi_t[800..1000]=0.0110
+  epoch  450/800: train_loss=0.1864, val_loss=0.2199, val_hi_t[800..1000]=0.0107
+  epoch  500/800: train_loss=0.1726, val_loss=0.2205, val_hi_t[800..1000]=0.0105
+  epoch  550/800: train_loss=0.1753, val_loss=0.2218, val_hi_t[800..1000]=0.0103
+  epoch  600/800: train_loss=0.1729, val_loss=0.2237, val_hi_t[800..1000]=0.0102
+  epoch  650/800: train_loss=0.1664, val_loss=0.2259, val_hi_t[800..1000]=0.0100
+  epoch  700/800: train_loss=0.1667, val_loss=0.2284, val_hi_t[800..1000]=0.0099
+  epoch  750/800: train_loss=0.1610, val_loss=0.2312, val_hi_t[800..1000]=0.0098
+  epoch  800/800: train_loss=0.1566, val_loss=0.2343, val_hi_t[800..1000]=0.0098
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_ft_test_seed0.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=0, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=43.79%, S=77.27%, H=55.90%, ZSL=58.99%
+Best T-noise test H: 55.90% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_cub_ft_test_train_loss_seed0.png
+[elapsed 262s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --seed 0
+Loaded selected_state_dict from cub_ft_test_seed0.pt (epoch 800, rule final)
+  seed=0 T-noise_w1.0_N300_s1.0       rep=0: H=54.64 U=42.36 S=76.96 ZSL=57.00 NFE=98 [23s]
+  seed=0 T-noise_w1.0_N300_s1.0       rep=1: H=56.41 U=44.21 S=77.92 ZSL=57.70 NFE=98 [23s]
+  seed=0 T-noise_w1.0_N300_s1.0       rep=2: H=55.68 U=43.42 S=77.57 ZSL=58.96 NFE=98 [21s]
+  seed=0 T-real_w1.0_N300_s0.75       rep=0: H=58.02 U=46.29 S=77.73 ZSL=61.22 NFE=95 [21s]
+  seed=0 T-real_w1.0_N300_s0.75       rep=1: H=56.33 U=44.97 S=75.37 ZSL=59.27 NFE=95 [21s]
+  seed=0 T-real_w1.0_N300_s0.75       rep=2: H=58.06 U=46.24 S=77.99 ZSL=59.91 NFE=95 [21s]
+  seed=0 T-gauss_w1.0_N300_s1.0       rep=0: H=58.11 U=46.13 S=78.49 ZSL=61.56 NFE=97 [234s]
+  seed=0 T-gauss_w1.0_N300_s1.0       rep=1: H=60.02 U=48.66 S=78.30 ZSL=62.44 NFE=97 [24s]
+  seed=0 T-gauss_w1.0_N300_s1.0       rep=2: H=59.02 U=47.36 S=78.27 ZSL=61.08 NFE=97 [22s]
+Saved results/test_cub_ft_seed0.json
+[elapsed 416s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --seed 0
+Loaded selected_state_dict from cub_ft_test_seed0.pt (epoch 800, rule final)
+  seed=0 T-real-sim_w1.0_N300_s0.75     rep=0: H=57.16 U=45.12 S=77.97 ZSL=61.92 NFE=95 [22s]
+  seed=0 T-real-sim_w1.0_N300_s0.75     rep=1: H=56.46 U=44.80 S=76.32 ZSL=60.21 NFE=95 [22s]
+  seed=0 T-real-sim_w1.0_N300_s0.75     rep=2: H=56.74 U=44.12 S=79.47 ZSL=59.84 NFE=95 [21s]
+  seed=0 alpha-mix_w1.0_N300_a0.1       rep=0: H=54.43 U=41.68 S=78.43 ZSL=58.42 NFE=196 [37s]
+  seed=0 alpha-mix_w1.0_N300_a0.1       rep=1: H=55.37 U=42.88 S=78.11 ZSL=58.94 NFE=196 [39s]
+  seed=0 alpha-mix_w1.0_N300_a0.1       rep=2: H=55.55 U=43.00 S=78.43 ZSL=59.67 NFE=196 [38s]
+  H4 T-noise           T: sib=nan anc=0.289 div=1.386
+  H4 T-real        t=500: sib=0.993 anc=0.997 div=1.662
+  H4 T-real        t=700: sib=0.963 anc=0.980 div=1.590
+  H4 T-real        t=800: sib=0.913 anc=0.950 div=1.502
+  H4 T-real        t=850: sib=0.851 anc=0.914 div=1.419
+  H4 T-real        t=900: sib=0.697 anc=0.817 div=1.293
+  H4 T-real        t=950: sib=0.371 anc=0.573 div=1.200
+  H4 T-real        t=980: sib=0.172 anc=0.388 div=1.318
+  H4 T-real       s=0.75: sib=0.328 anc=0.536 div=1.221
+  H4 T-real-sim    t=500: sib=0.995 anc=0.996 div=1.033
+  H4 T-real-sim    t=700: sib=0.969 anc=0.979 div=0.977
+  H4 T-real-sim    t=800: sib=0.925 anc=0.952 div=0.929
+  H4 T-real-sim    t=850: sib=0.880 anc=0.920 div=0.905
+  H4 T-real-sim    t=900: sib=0.764 anc=0.833 div=0.915
+  H4 T-real-sim    t=950: sib=0.483 anc=0.607 div=1.053
+  H4 T-real-sim    t=980: sib=0.252 anc=0.405 div=1.282
+  H4 T-real-sim   s=0.75: sib=0.430 anc=0.565 div=1.121
+  H4 T-gauss       t=500: sib=nan anc=0.954 div=1.204
+  H4 T-gauss       t=700: sib=nan anc=0.940 div=1.165
+  H4 T-gauss       t=800: sib=nan anc=0.915 div=1.141
+  H4 T-gauss       t=850: sib=nan anc=0.878 div=1.125
+  H4 T-gauss       t=900: sib=nan anc=0.780 div=1.119
+  H4 T-gauss       t=950: sib=nan anc=0.570 div=1.170
+  H4 T-gauss       t=980: sib=nan anc=0.382 div=1.323
+  H4 T-gauss       s=1.0: sib=nan anc=0.464 div=1.239
+Saved test4_cub_ft_seed0.json and phase4_h4_cub_ft_seed0.json
+[elapsed 689s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/cub_test_ft.yaml --seed 1
+Training CUB (test) seed=1 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.9396, val_loss=1.0615, val_hi_t[800..1000]=1.0703
+  epoch   50/800: train_loss=0.2771, val_loss=0.5659, val_hi_t[800..1000]=0.3366
+  epoch  100/800: train_loss=0.2385, val_loss=0.3567, val_hi_t[800..1000]=0.1019
+  epoch  150/800: train_loss=0.2230, val_loss=0.2806, val_hi_t[800..1000]=0.0365
+  epoch  200/800: train_loss=0.2058, val_loss=0.2511, val_hi_t[800..1000]=0.0186
+  epoch  250/800: train_loss=0.1978, val_loss=0.2379, val_hi_t[800..1000]=0.0136
+  epoch  300/800: train_loss=0.1942, val_loss=0.2314, val_hi_t[800..1000]=0.0120
+  epoch  350/800: train_loss=0.1853, val_loss=0.2282, val_hi_t[800..1000]=0.0113
+  epoch  400/800: train_loss=0.1859, val_loss=0.2268, val_hi_t[800..1000]=0.0110
+  epoch  450/800: train_loss=0.1776, val_loss=0.2267, val_hi_t[800..1000]=0.0107
+  epoch  500/800: train_loss=0.1772, val_loss=0.2274, val_hi_t[800..1000]=0.0105
+  epoch  550/800: train_loss=0.1707, val_loss=0.2288, val_hi_t[800..1000]=0.0103
+  epoch  600/800: train_loss=0.1698, val_loss=0.2307, val_hi_t[800..1000]=0.0102
+  epoch  650/800: train_loss=0.1638, val_loss=0.2331, val_hi_t[800..1000]=0.0100
+  epoch  700/800: train_loss=0.1605, val_loss=0.2357, val_hi_t[800..1000]=0.0099
+  epoch  750/800: train_loss=0.1643, val_loss=0.2386, val_hi_t[800..1000]=0.0098
+  epoch  800/800: train_loss=0.1527, val_loss=0.2418, val_hi_t[800..1000]=0.0097
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_ft_test_seed1.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=1, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=40.97%, S=79.35%, H=54.04%, ZSL=56.13%
+Best T-noise test H: 54.04% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_cub_ft_test_train_loss_seed1.png
+[elapsed 257s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --seed 1
+Loaded selected_state_dict from cub_ft_test_seed1.pt (epoch 800, rule final)
+  seed=1 T-noise_w1.0_N300_s1.0       rep=0: H=54.12 U=41.51 S=77.76 ZSL=56.31 NFE=98 [23s]
+  seed=1 T-noise_w1.0_N300_s1.0       rep=1: H=53.70 U=40.69 S=78.94 ZSL=54.39 NFE=98 [23s]
+  seed=1 T-noise_w1.0_N300_s1.0       rep=2: H=55.02 U=42.18 S=79.09 ZSL=58.20 NFE=98 [21s]
+  seed=1 T-real_w1.0_N300_s0.75       rep=0: H=58.27 U=46.82 S=77.12 ZSL=60.75 NFE=95 [21s]
+  seed=1 T-real_w1.0_N300_s0.75       rep=1: H=59.46 U=48.01 S=78.09 ZSL=61.03 NFE=95 [22s]
+  seed=1 T-real_w1.0_N300_s0.75       rep=2: H=57.33 U=45.49 S=77.51 ZSL=59.56 NFE=95 [21s]
+  seed=1 T-gauss_w1.0_N300_s1.0       rep=0: H=58.41 U=46.33 S=79.02 ZSL=59.48 NFE=97 [228s]
+  seed=1 T-gauss_w1.0_N300_s1.0       rep=1: H=60.24 U=49.15 S=77.78 ZSL=63.40 NFE=97 [24s]
+  seed=1 T-gauss_w1.0_N300_s1.0       rep=2: H=57.57 U=45.73 S=77.70 ZSL=60.62 NFE=97 [22s]
+Saved results/test_cub_ft_seed1.json
+[elapsed 411s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --seed 1
+Loaded selected_state_dict from cub_ft_test_seed1.pt (epoch 800, rule final)
+  seed=1 T-real-sim_w1.0_N300_s0.75     rep=0: H=58.84 U=46.90 S=78.94 ZSL=61.40 NFE=95 [23s]
+  seed=1 T-real-sim_w1.0_N300_s0.75     rep=1: H=58.91 U=46.94 S=79.07 ZSL=61.39 NFE=95 [22s]
+  seed=1 T-real-sim_w1.0_N300_s0.75     rep=2: H=58.77 U=46.62 S=79.50 ZSL=62.10 NFE=95 [22s]
+  seed=1 alpha-mix_w1.0_N300_a0.1       rep=0: H=53.40 U=40.21 S=79.43 ZSL=55.82 NFE=196 [38s]
+  seed=1 alpha-mix_w1.0_N300_a0.1       rep=1: H=51.54 U=38.04 S=79.87 ZSL=54.36 NFE=196 [40s]
+  seed=1 alpha-mix_w1.0_N300_a0.1       rep=2: H=54.99 U=42.22 S=78.82 ZSL=57.84 NFE=196 [39s]
+  H4 T-noise           T: sib=nan anc=0.289 div=1.400
+  H4 T-real        t=500: sib=0.992 anc=0.995 div=1.653
+  H4 T-real        t=700: sib=0.961 anc=0.975 div=1.583
+  H4 T-real        t=800: sib=0.906 anc=0.941 div=1.498
+  H4 T-real        t=850: sib=0.848 anc=0.905 div=1.420
+  H4 T-real        t=900: sib=0.698 anc=0.810 div=1.306
+  H4 T-real        t=950: sib=0.371 anc=0.570 div=1.221
+  H4 T-real        t=980: sib=0.166 anc=0.380 div=1.334
+  H4 T-real       s=0.75: sib=0.328 anc=0.533 div=1.243
+  H4 T-real-sim    t=500: sib=0.992 anc=0.994 div=1.032
+  H4 T-real-sim    t=700: sib=0.964 anc=0.975 div=0.977
+  H4 T-real-sim    t=800: sib=0.919 anc=0.946 div=0.930
+  H4 T-real-sim    t=850: sib=0.871 anc=0.913 div=0.910
+  H4 T-real-sim    t=900: sib=0.759 anc=0.830 div=0.926
+  H4 T-real-sim    t=950: sib=0.481 anc=0.602 div=1.067
+  H4 T-real-sim    t=980: sib=0.247 anc=0.395 div=1.296
+  H4 T-real-sim   s=0.75: sib=0.431 anc=0.560 div=1.140
+  H4 T-gauss       t=500: sib=nan anc=0.953 div=1.196
+  H4 T-gauss       t=700: sib=nan anc=0.937 div=1.158
+  H4 T-gauss       t=800: sib=nan anc=0.911 div=1.135
+  H4 T-gauss       t=850: sib=nan anc=0.875 div=1.123
+  H4 T-gauss       t=900: sib=nan anc=0.782 div=1.123
+  H4 T-gauss       t=950: sib=nan anc=0.572 div=1.173
+  H4 T-gauss       t=980: sib=nan anc=0.389 div=1.325
+  H4 T-gauss       s=1.0: sib=nan anc=0.469 div=1.246
+Saved test4_cub_ft_seed1.json and phase4_h4_cub_ft_seed1.json
+[elapsed 702s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/cub_test_ft.yaml --seed 2
+Training CUB (test) seed=2 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=1.0607, val_loss=1.1878, val_hi_t[800..1000]=1.2890
+  epoch   50/800: train_loss=0.2799, val_loss=0.6090, val_hi_t[800..1000]=0.4226
+  epoch  100/800: train_loss=0.2441, val_loss=0.3667, val_hi_t[800..1000]=0.1274
+  epoch  150/800: train_loss=0.2184, val_loss=0.2802, val_hi_t[800..1000]=0.0436
+  epoch  200/800: train_loss=0.2071, val_loss=0.2475, val_hi_t[800..1000]=0.0205
+  epoch  250/800: train_loss=0.2048, val_loss=0.2333, val_hi_t[800..1000]=0.0141
+  epoch  300/800: train_loss=0.1939, val_loss=0.2265, val_hi_t[800..1000]=0.0122
+  epoch  350/800: train_loss=0.1850, val_loss=0.2232, val_hi_t[800..1000]=0.0114
+  epoch  400/800: train_loss=0.1838, val_loss=0.2218, val_hi_t[800..1000]=0.0111
+  epoch  450/800: train_loss=0.1773, val_loss=0.2217, val_hi_t[800..1000]=0.0108
+  epoch  500/800: train_loss=0.1724, val_loss=0.2224, val_hi_t[800..1000]=0.0106
+  epoch  550/800: train_loss=0.1711, val_loss=0.2237, val_hi_t[800..1000]=0.0104
+  epoch  600/800: train_loss=0.1646, val_loss=0.2256, val_hi_t[800..1000]=0.0103
+  epoch  650/800: train_loss=0.1678, val_loss=0.2279, val_hi_t[800..1000]=0.0101
+  epoch  700/800: train_loss=0.1640, val_loss=0.2305, val_hi_t[800..1000]=0.0100
+  epoch  750/800: train_loss=0.1610, val_loss=0.2333, val_hi_t[800..1000]=0.0099
+  epoch  800/800: train_loss=0.1554, val_loss=0.2364, val_hi_t[800..1000]=0.0098
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_ft_test_seed2.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=2, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=41.22%, S=78.37%, H=54.03%, ZSL=57.51%
+Best T-noise test H: 54.03% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_cub_ft_test_train_loss_seed2.png
+[elapsed 257s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --seed 2
+Loaded selected_state_dict from cub_ft_test_seed2.pt (epoch 800, rule final)
+  seed=2 T-noise_w1.0_N300_s1.0       rep=0: H=52.99 U=39.75 S=79.43 ZSL=56.70 NFE=98 [23s]
+  seed=2 T-noise_w1.0_N300_s1.0       rep=1: H=50.69 U=37.43 S=78.49 ZSL=54.09 NFE=98 [23s]
+  seed=2 T-noise_w1.0_N300_s1.0       rep=2: H=54.25 U=41.34 S=78.86 ZSL=55.31 NFE=98 [21s]
+  seed=2 T-real_w1.0_N300_s0.75       rep=0: H=56.47 U=44.34 S=77.75 ZSL=61.63 NFE=95 [21s]
+  seed=2 T-real_w1.0_N300_s0.75       rep=1: H=56.07 U=43.97 S=77.37 ZSL=58.06 NFE=95 [22s]
+  seed=2 T-real_w1.0_N300_s0.75       rep=2: H=56.54 U=44.55 S=77.38 ZSL=58.61 NFE=95 [21s]
+  seed=2 T-gauss_w1.0_N300_s1.0       rep=0: H=55.65 U=42.83 S=79.42 ZSL=59.36 NFE=97 [227s]
+  seed=2 T-gauss_w1.0_N300_s1.0       rep=1: H=55.38 U=42.98 S=77.84 ZSL=58.91 NFE=97 [23s]
+  seed=2 T-gauss_w1.0_N300_s1.0       rep=2: H=58.03 U=46.28 S=77.79 ZSL=61.32 NFE=97 [22s]
+Saved results/test_cub_ft_seed2.json
+[elapsed 409s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --seed 2
+Loaded selected_state_dict from cub_ft_test_seed2.pt (epoch 800, rule final)
+  seed=2 T-real-sim_w1.0_N300_s0.75     rep=0: H=57.36 U=44.92 S=79.34 ZSL=61.30 NFE=95 [22s]
+  seed=2 T-real-sim_w1.0_N300_s0.75     rep=1: H=55.32 U=42.80 S=78.18 ZSL=58.83 NFE=95 [22s]
+  seed=2 T-real-sim_w1.0_N300_s0.75     rep=2: H=55.09 U=42.46 S=78.41 ZSL=58.29 NFE=95 [22s]
+  seed=2 alpha-mix_w1.0_N300_a0.1       rep=0: H=52.52 U=39.25 S=79.35 ZSL=56.93 NFE=196 [38s]
+  seed=2 alpha-mix_w1.0_N300_a0.1       rep=1: H=50.92 U=37.68 S=78.52 ZSL=54.69 NFE=196 [39s]
+  seed=2 alpha-mix_w1.0_N300_a0.1       rep=2: H=53.99 U=40.96 S=79.17 ZSL=56.59 NFE=196 [38s]
+  H4 T-noise           T: sib=nan anc=0.283 div=1.400
+  H4 T-real        t=500: sib=0.995 anc=0.997 div=1.659
+  H4 T-real        t=700: sib=0.967 anc=0.981 div=1.590
+  H4 T-real        t=800: sib=0.917 anc=0.950 div=1.505
+  H4 T-real        t=850: sib=0.860 anc=0.916 div=1.428
+  H4 T-real        t=900: sib=0.716 anc=0.826 div=1.309
+  H4 T-real        t=950: sib=0.388 anc=0.585 div=1.221
+  H4 T-real        t=980: sib=0.184 anc=0.398 div=1.336
+  H4 T-real       s=0.75: sib=0.345 anc=0.548 div=1.242
+  H4 T-real-sim    t=500: sib=0.995 anc=0.996 div=1.042
+  H4 T-real-sim    t=700: sib=0.967 anc=0.977 div=0.987
+  H4 T-real-sim    t=800: sib=0.925 anc=0.950 div=0.940
+  H4 T-real-sim    t=850: sib=0.880 anc=0.921 div=0.917
+  H4 T-real-sim    t=900: sib=0.778 anc=0.842 div=0.926
+  H4 T-real-sim    t=950: sib=0.498 anc=0.617 div=1.064
+  H4 T-real-sim    t=980: sib=0.263 anc=0.409 div=1.297
+  H4 T-real-sim   s=0.75: sib=0.444 anc=0.573 div=1.138
+  H4 T-gauss       t=500: sib=nan anc=0.958 div=1.210
+  H4 T-gauss       t=700: sib=nan anc=0.943 div=1.171
+  H4 T-gauss       t=800: sib=nan anc=0.916 div=1.145
+  H4 T-gauss       t=850: sib=nan anc=0.878 div=1.130
+  H4 T-gauss       t=900: sib=nan anc=0.787 div=1.122
+  H4 T-gauss       t=950: sib=nan anc=0.583 div=1.173
+  H4 T-gauss       t=980: sib=nan anc=0.397 div=1.328
+  H4 T-gauss       s=1.0: sib=nan anc=0.481 div=1.246
+Saved test4_cub_ft_seed2.json and phase4_h4_cub_ft_seed2.json
+[elapsed 698s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/cub_test_ft.yaml --seed 3
+Training CUB (test) seed=3 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=0.7721, val_loss=0.8730, val_hi_t[800..1000]=0.6862
+  epoch   50/800: train_loss=0.2767, val_loss=0.4876, val_hi_t[800..1000]=0.2052
+  epoch  100/800: train_loss=0.2368, val_loss=0.3247, val_hi_t[800..1000]=0.0647
+  epoch  150/800: train_loss=0.2188, val_loss=0.2643, val_hi_t[800..1000]=0.0266
+  epoch  200/800: train_loss=0.2093, val_loss=0.2398, val_hi_t[800..1000]=0.0160
+  epoch  250/800: train_loss=0.1965, val_loss=0.2283, val_hi_t[800..1000]=0.0129
+  epoch  300/800: train_loss=0.1906, val_loss=0.2225, val_hi_t[800..1000]=0.0118
+  epoch  350/800: train_loss=0.1889, val_loss=0.2196, val_hi_t[800..1000]=0.0113
+  epoch  400/800: train_loss=0.1836, val_loss=0.2184, val_hi_t[800..1000]=0.0109
+  epoch  450/800: train_loss=0.1781, val_loss=0.2184, val_hi_t[800..1000]=0.0107
+  epoch  500/800: train_loss=0.1761, val_loss=0.2191, val_hi_t[800..1000]=0.0105
+  epoch  550/800: train_loss=0.1737, val_loss=0.2205, val_hi_t[800..1000]=0.0103
+  epoch  600/800: train_loss=0.1693, val_loss=0.2223, val_hi_t[800..1000]=0.0102
+  epoch  650/800: train_loss=0.1672, val_loss=0.2245, val_hi_t[800..1000]=0.0100
+  epoch  700/800: train_loss=0.1630, val_loss=0.2269, val_hi_t[800..1000]=0.0099
+  epoch  750/800: train_loss=0.1620, val_loss=0.2297, val_hi_t[800..1000]=0.0098
+  epoch  800/800: train_loss=0.1594, val_loss=0.2326, val_hi_t[800..1000]=0.0097
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_ft_test_seed3.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=3, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=42.43%, S=78.22%, H=55.02%, ZSL=59.34%
+Best T-noise test H: 55.02% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_cub_ft_test_train_loss_seed3.png
+[elapsed 257s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --seed 3
+Loaded selected_state_dict from cub_ft_test_seed3.pt (epoch 800, rule final)
+  seed=3 T-noise_w1.0_N300_s1.0       rep=0: H=56.10 U=43.47 S=79.09 ZSL=59.54 NFE=98 [23s]
+  seed=3 T-noise_w1.0_N300_s1.0       rep=1: H=54.46 U=41.47 S=79.31 ZSL=58.01 NFE=98 [23s]
+  seed=3 T-noise_w1.0_N300_s1.0       rep=2: H=53.97 U=41.15 S=78.38 ZSL=57.61 NFE=98 [21s]
+  seed=3 T-real_w1.0_N300_s0.75       rep=0: H=56.30 U=44.04 S=78.00 ZSL=58.24 NFE=95 [21s]
+  seed=3 T-real_w1.0_N300_s0.75       rep=1: H=56.75 U=44.30 S=78.91 ZSL=59.14 NFE=95 [21s]
+  seed=3 T-real_w1.0_N300_s0.75       rep=2: H=56.97 U=44.75 S=78.37 ZSL=58.19 NFE=95 [21s]
+  seed=3 T-gauss_w1.0_N300_s1.0       rep=0: H=59.08 U=47.25 S=78.81 ZSL=62.22 NFE=97 [224s]
+  seed=3 T-gauss_w1.0_N300_s1.0       rep=1: H=58.36 U=45.89 S=80.12 ZSL=61.68 NFE=97 [24s]
+  seed=3 T-gauss_w1.0_N300_s1.0       rep=2: H=57.01 U=44.77 S=78.45 ZSL=60.70 NFE=97 [22s]
+Saved results/test_cub_ft_seed3.json
+[elapsed 406s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --seed 3
+Loaded selected_state_dict from cub_ft_test_seed3.pt (epoch 800, rule final)
+  seed=3 T-real-sim_w1.0_N300_s0.75     rep=0: H=55.84 U=42.69 S=80.74 ZSL=58.83 NFE=95 [22s]
+  seed=3 T-real-sim_w1.0_N300_s0.75     rep=1: H=58.56 U=46.12 S=80.17 ZSL=59.64 NFE=95 [22s]
+  seed=3 T-real-sim_w1.0_N300_s0.75     rep=2: H=57.38 U=44.99 S=79.21 ZSL=59.02 NFE=95 [22s]
+  seed=3 alpha-mix_w1.0_N300_a0.1       rep=0: H=54.59 U=41.64 S=79.25 ZSL=59.79 NFE=196 [37s]
+  seed=3 alpha-mix_w1.0_N300_a0.1       rep=1: H=52.67 U=39.35 S=79.59 ZSL=58.20 NFE=196 [40s]
+  seed=3 alpha-mix_w1.0_N300_a0.1       rep=2: H=54.17 U=41.71 S=77.24 ZSL=59.25 NFE=196 [38s]
+  H4 T-noise           T: sib=nan anc=0.287 div=1.399
+  H4 T-real        t=500: sib=0.994 anc=0.996 div=1.662
+  H4 T-real        t=700: sib=0.960 anc=0.975 div=1.593
+  H4 T-real        t=800: sib=0.910 anc=0.942 div=1.508
+  H4 T-real        t=850: sib=0.850 anc=0.905 div=1.429
+  H4 T-real        t=900: sib=0.699 anc=0.808 div=1.311
+  H4 T-real        t=950: sib=0.382 anc=0.582 div=1.211
+  H4 T-real        t=980: sib=0.174 anc=0.388 div=1.325
+  H4 T-real       s=0.75: sib=0.337 anc=0.542 div=1.233
+  H4 T-real-sim    t=500: sib=0.995 anc=0.996 div=1.039
+  H4 T-real-sim    t=700: sib=0.967 anc=0.978 div=0.985
+  H4 T-real-sim    t=800: sib=0.923 anc=0.949 div=0.937
+  H4 T-real-sim    t=850: sib=0.875 anc=0.918 div=0.914
+  H4 T-real-sim    t=900: sib=0.759 anc=0.832 div=0.927
+  H4 T-real-sim    t=950: sib=0.472 anc=0.605 div=1.060
+  H4 T-real-sim    t=980: sib=0.246 anc=0.404 div=1.288
+  H4 T-real-sim   s=0.75: sib=0.424 anc=0.563 div=1.131
+  H4 T-gauss       t=500: sib=nan anc=0.951 div=1.207
+  H4 T-gauss       t=700: sib=nan anc=0.934 div=1.168
+  H4 T-gauss       t=800: sib=nan anc=0.908 div=1.143
+  H4 T-gauss       t=850: sib=nan anc=0.869 div=1.128
+  H4 T-gauss       t=900: sib=nan anc=0.774 div=1.122
+  H4 T-gauss       t=950: sib=nan anc=0.560 div=1.164
+  H4 T-gauss       t=980: sib=nan anc=0.382 div=1.320
+  H4 T-gauss       s=1.0: sib=nan anc=0.462 div=1.238
+Saved test4_cub_ft_seed3.json and phase4_h4_cub_ft_seed3.json
+[elapsed 690s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/cub_test_ft.yaml --seed 4
+Training CUB (test) seed=4 on cuda: seen_train=7057, seen_test=1764, unseen_test=2967
+  epoch    1/800: train_loss=1.2750, val_loss=1.4202, val_hi_t[800..1000]=1.4513
+  epoch   50/800: train_loss=0.2865, val_loss=0.7005, val_hi_t[800..1000]=0.4802
+  epoch  100/800: train_loss=0.2463, val_loss=0.4003, val_hi_t[800..1000]=0.1441
+  epoch  150/800: train_loss=0.2268, val_loss=0.2941, val_hi_t[800..1000]=0.0481
+  epoch  200/800: train_loss=0.2165, val_loss=0.2548, val_hi_t[800..1000]=0.0216
+  epoch  250/800: train_loss=0.2028, val_loss=0.2384, val_hi_t[800..1000]=0.0144
+  epoch  300/800: train_loss=0.1985, val_loss=0.2307, val_hi_t[800..1000]=0.0122
+  epoch  350/800: train_loss=0.1872, val_loss=0.2268, val_hi_t[800..1000]=0.0114
+  epoch  400/800: train_loss=0.1849, val_loss=0.2251, val_hi_t[800..1000]=0.0110
+  epoch  450/800: train_loss=0.1795, val_loss=0.2248, val_hi_t[800..1000]=0.0108
+  epoch  500/800: train_loss=0.1715, val_loss=0.2254, val_hi_t[800..1000]=0.0105
+  epoch  550/800: train_loss=0.1804, val_loss=0.2266, val_hi_t[800..1000]=0.0104
+  epoch  600/800: train_loss=0.1690, val_loss=0.2284, val_hi_t[800..1000]=0.0102
+  epoch  650/800: train_loss=0.1682, val_loss=0.2306, val_hi_t[800..1000]=0.0101
+  epoch  700/800: train_loss=0.1599, val_loss=0.2332, val_hi_t[800..1000]=0.0100
+  epoch  750/800: train_loss=0.1620, val_loss=0.2360, val_hi_t[800..1000]=0.0099
+  epoch  800/800: train_loss=0.1560, val_loss=0.2391, val_hi_t[800..1000]=0.0098
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/cub_ft_test_seed4.pt (selected epoch 800, rule final)
+
+T-noise test evaluation (CUB, seed=4, checkpoint epoch 800):
+  ep=800 w=1.0, N=300: U=37.39%, S=78.38%, H=50.63%, ZSL=56.59%
+Best T-noise test H: 50.63% at w=1.0, N=300
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_cub_ft_test_train_loss_seed4.png
+[elapsed 257s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --seed 4
+Loaded selected_state_dict from cub_ft_test_seed4.pt (epoch 800, rule final)
+  seed=4 T-noise_w1.0_N300_s1.0       rep=0: H=51.52 U=38.36 S=78.42 ZSL=54.40 NFE=98 [23s]
+  seed=4 T-noise_w1.0_N300_s1.0       rep=1: H=49.54 U=36.09 S=78.95 ZSL=52.79 NFE=98 [23s]
+  seed=4 T-noise_w1.0_N300_s1.0       rep=2: H=56.15 U=43.54 S=79.05 ZSL=58.96 NFE=98 [21s]
+  seed=4 T-real_w1.0_N300_s0.75       rep=0: H=56.31 U=44.29 S=77.28 ZSL=59.45 NFE=95 [21s]
+  seed=4 T-real_w1.0_N300_s0.75       rep=1: H=55.17 U=42.96 S=77.08 ZSL=58.45 NFE=95 [22s]
+  seed=4 T-real_w1.0_N300_s0.75       rep=2: H=56.30 U=44.12 S=77.75 ZSL=60.20 NFE=95 [22s]
+  seed=4 T-gauss_w1.0_N300_s1.0       rep=0: H=56.42 U=43.94 S=78.79 ZSL=58.44 NFE=97 [231s]
+  seed=4 T-gauss_w1.0_N300_s1.0       rep=1: H=56.79 U=44.41 S=78.74 ZSL=59.10 NFE=97 [24s]
+  seed=4 T-gauss_w1.0_N300_s1.0       rep=2: H=57.15 U=44.84 S=78.76 ZSL=59.61 NFE=97 [22s]
+Saved results/test_cub_ft_seed4.json
+[elapsed 414s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --seed 4
+Loaded selected_state_dict from cub_ft_test_seed4.pt (epoch 800, rule final)
+  seed=4 T-real-sim_w1.0_N300_s0.75     rep=0: H=56.36 U=43.72 S=79.30 ZSL=59.04 NFE=95 [22s]
+  seed=4 T-real-sim_w1.0_N300_s0.75     rep=1: H=55.70 U=43.24 S=78.26 ZSL=59.61 NFE=95 [22s]
+  seed=4 T-real-sim_w1.0_N300_s0.75     rep=2: H=56.83 U=44.27 S=79.31 ZSL=60.87 NFE=95 [21s]
+  seed=4 alpha-mix_w1.0_N300_a0.1       rep=0: H=52.66 U=39.55 S=78.77 ZSL=55.50 NFE=196 [38s]
+  seed=4 alpha-mix_w1.0_N300_a0.1       rep=1: H=50.11 U=36.75 S=78.76 ZSL=54.69 NFE=196 [40s]
+  seed=4 alpha-mix_w1.0_N300_a0.1       rep=2: H=54.63 U=41.97 S=78.24 ZSL=59.27 NFE=196 [39s]
+  H4 T-noise           T: sib=nan anc=0.293 div=1.405
+  H4 T-real        t=500: sib=0.994 anc=0.997 div=1.658
+  H4 T-real        t=700: sib=0.962 anc=0.977 div=1.592
+  H4 T-real        t=800: sib=0.909 anc=0.946 div=1.508
+  H4 T-real        t=850: sib=0.850 anc=0.911 div=1.430
+  H4 T-real        t=900: sib=0.698 anc=0.815 div=1.309
+  H4 T-real        t=950: sib=0.380 anc=0.583 div=1.215
+  H4 T-real        t=980: sib=0.175 anc=0.394 div=1.323
+  H4 T-real       s=0.75: sib=0.335 anc=0.548 div=1.232
+  H4 T-real-sim    t=500: sib=0.995 anc=0.997 div=1.038
+  H4 T-real-sim    t=700: sib=0.968 anc=0.978 div=0.985
+  H4 T-real-sim    t=800: sib=0.920 anc=0.949 div=0.937
+  H4 T-real-sim    t=850: sib=0.877 anc=0.920 div=0.914
+  H4 T-real-sim    t=900: sib=0.765 anc=0.835 div=0.923
+  H4 T-real-sim    t=950: sib=0.485 anc=0.614 div=1.059
+  H4 T-real-sim    t=980: sib=0.253 anc=0.410 div=1.286
+  H4 T-real-sim   s=0.75: sib=0.432 anc=0.571 div=1.129
+  H4 T-gauss       t=500: sib=nan anc=0.957 div=1.212
+  H4 T-gauss       t=700: sib=nan anc=0.941 div=1.176
+  H4 T-gauss       t=800: sib=nan anc=0.916 div=1.153
+  H4 T-gauss       t=850: sib=nan anc=0.878 div=1.138
+  H4 T-gauss       t=900: sib=nan anc=0.782 div=1.130
+  H4 T-gauss       t=950: sib=nan anc=0.581 div=1.174
+  H4 T-gauss       t=980: sib=nan anc=0.396 div=1.322
+  H4 T-gauss       s=1.0: sib=nan anc=0.477 div=1.243
+Saved test4_cub_ft_seed4.json and phase4_h4_cub_ft_seed4.json
+[elapsed 691s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/cub_test_phase3_ft.yaml --summary
+# Phase 3 H1 table: CUB (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w1.0_N300_s1.0 | 41.13 ± 1.70 | 78.55 ± 0.61 | 53.95 ± 1.38 | 56.66 ± 1.41 | — | — | — | — |
+| T-real_w1.0_N300_s0.75 | 45.01 ± 1.25 | 77.58 ± 0.52 | 56.96 ± 0.96 | 59.58 ± 0.75 | +3.01 | 5/5 | 0.031 / 0.062 | [-0.34, +6.51] |
+| T-gauss_w1.0_N300_s1.0 | 45.77 ± 1.52 | 78.55 ± 0.39 | 57.81 ± 1.19 | 60.66 ± 1.15 | +3.87 | 5/5 | 0.031 / 0.062 | [+1.04, +7.01] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+[elapsed 3s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/cub_test_phase3_ft.yaml --summary
+# Phase 4 Table 2 rows: CUB (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w1.0_N300_s1.0 | 41.13 ± 1.70 | 78.55 ± 0.61 | 53.95 ± 1.38 | 56.66 ± 1.41 | — | — | — | — |
+| T-real_w1.0_N300_s0.75 | 45.01 ± 1.25 | 77.58 ± 0.52 | 56.96 ± 0.96 | 59.58 ± 0.75 | +3.01 | 5/5 | 0.031 / 0.062 | [-0.34, +6.51] |
+| T-gauss_w1.0_N300_s1.0 | 45.77 ± 1.52 | 78.55 ± 0.39 | 57.81 ± 1.19 | 60.66 ± 1.15 | +3.87 | 5/5 | 0.031 / 0.062 | [+1.04, +7.01] |
+| T-real-sim_w1.0_N300_s0.75 | 44.65 ± 1.33 | 78.95 ± 0.77 | 57.02 ± 1.14 | 60.15 ± 1.00 | +3.07 | 5/5 | 0.031 / 0.062 | [-0.27, +6.45] |
+| alpha-mix_w1.0_N300_a0.1 | 40.46 ± 1.32 | 78.80 ± 0.41 | 53.44 ± 1.10 | 57.33 ± 1.57 | -0.51 | 1/5 | 0.969 / 0.125 | [-1.36, +0.39] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_cub_ft.png
+[elapsed 4s]

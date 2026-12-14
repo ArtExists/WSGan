@@ -1,0 +1,470 @@
+
+$ /usr/bin/python3 scripts/split_times.py --config configs/awa2_test_phase3_ft.yaml --seed 0 --skip-ecom
+AWA2 test: 10 unseen classes use 8 split nodes
+          root (depth 0, 9 kids, n=23527): E-cls t=987 (logSNR -7.80)  margin=0.050 [548s]
+  order_Perissodactyla (depth 1, 2 kids, n=1503): E-cls t=987 (logSNR -7.80)  margin=0.050 [49s]
+  order_Cetacea (depth 1, 2 kids, n=796): E-cls t=987 (logSNR -7.80)  margin=0.050 [51s]
+  order_Carnivora (depth 1, 6 kids, n=10059): E-cls t=987 (logSNR -7.80)  margin=0.050 [329s]
+  order_Artiodactyla (depth 1, 4 kids, n=5958): E-cls t=987 (logSNR -7.80)  margin=0.050 [256s]
+  order_Rodentia (depth 1, 4 kids, n=1898): E-cls t=981 (logSNR -7.04)  margin=0.050 [127s]
+  family_Bovidae (depth 2, 3 kids, n=3234): E-cls t=991 (logSNR -8.53)  margin=0.050 [119s]
+  family_Felidae (depth 2, 2 kids, n=3090): E-cls t=987 (logSNR -7.80)  margin=0.050 [49s]
+Saved /kaggle/working/WSGan/results/split_times_awa2_ft_test_seed0.json
+Saved /kaggle/working/WSGan/results/figures/phase3_split_times_awa2_ft_test_seed0.png
+[elapsed 1550s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/awa2_test_ft.yaml --seed 0
+Training AWA2 (test) seed=0 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.9340, val_loss=1.2370, val_hi_t[800..1000]=1.4495
+  epoch   50/1200: train_loss=0.2318, val_loss=0.2739, val_hi_t[800..1000]=0.0349
+  epoch  100/1200: train_loss=0.2115, val_loss=0.2220, val_hi_t[800..1000]=0.0113
+  epoch  150/1200: train_loss=0.2008, val_loss=0.2104, val_hi_t[800..1000]=0.0103
+  epoch  200/1200: train_loss=0.1963, val_loss=0.2049, val_hi_t[800..1000]=0.0099
+  epoch  250/1200: train_loss=0.1895, val_loss=0.2016, val_hi_t[800..1000]=0.0097
+  epoch  300/1200: train_loss=0.1880, val_loss=0.1995, val_hi_t[800..1000]=0.0095
+  epoch  350/1200: train_loss=0.1852, val_loss=0.1981, val_hi_t[800..1000]=0.0093
+  epoch  400/1200: train_loss=0.1825, val_loss=0.1971, val_hi_t[800..1000]=0.0092
+  epoch  450/1200: train_loss=0.1811, val_loss=0.1964, val_hi_t[800..1000]=0.0091
+  epoch  500/1200: train_loss=0.1781, val_loss=0.1961, val_hi_t[800..1000]=0.0091
+  epoch  550/1200: train_loss=0.1755, val_loss=0.1958, val_hi_t[800..1000]=0.0090
+  epoch  600/1200: train_loss=0.1745, val_loss=0.1958, val_hi_t[800..1000]=0.0090
+  epoch  650/1200: train_loss=0.1744, val_loss=0.1958, val_hi_t[800..1000]=0.0089
+  epoch  700/1200: train_loss=0.1724, val_loss=0.1960, val_hi_t[800..1000]=0.0089
+  epoch  750/1200: train_loss=0.1715, val_loss=0.1962, val_hi_t[800..1000]=0.0088
+  epoch  800/1200: train_loss=0.1716, val_loss=0.1965, val_hi_t[800..1000]=0.0088
+  epoch  850/1200: train_loss=0.1714, val_loss=0.1969, val_hi_t[800..1000]=0.0088
+  epoch  900/1200: train_loss=0.1709, val_loss=0.1973, val_hi_t[800..1000]=0.0088
+  epoch  950/1200: train_loss=0.1664, val_loss=0.1977, val_hi_t[800..1000]=0.0087
+  epoch 1000/1200: train_loss=0.1693, val_loss=0.1982, val_hi_t[800..1000]=0.0087
+  epoch 1050/1200: train_loss=0.1692, val_loss=0.1987, val_hi_t[800..1000]=0.0087
+  epoch 1100/1200: train_loss=0.1676, val_loss=0.1992, val_hi_t[800..1000]=0.0087
+  epoch 1150/1200: train_loss=0.1689, val_loss=0.1998, val_hi_t[800..1000]=0.0087
+  epoch 1200/1200: train_loss=0.1647, val_loss=0.2004, val_hi_t[800..1000]=0.0086
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_ft_test_seed0.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=0, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=18.28%, S=90.08%, H=30.39%, ZSL=48.82%
+Best T-noise test H: 30.39% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_awa2_ft_test_train_loss_seed0.png
+[elapsed 1138s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --seed 0
+Loaded selected_state_dict from awa2_ft_test_seed0.pt (epoch 1200, rule final)
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=0: H=27.54 U=16.24 S=90.57 ZSL=43.32 NFE=49 [27s]
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=1: H=25.91 U=15.12 S=90.25 ZSL=41.91 NFE=49 [26s]
+  seed=0 T-noise_w0.0_N3000_s1.0      rep=2: H=27.44 U=16.17 S=90.51 ZSL=42.07 NFE=49 [26s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=0: H=41.16 U=26.68 S=89.97 ZSL=50.10 NFE=50 [26s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=1: H=40.25 U=25.90 S=90.25 ZSL=53.11 NFE=50 [26s]
+  seed=0 T-real_w0.0_N3000_s2.0       rep=2: H=38.58 U=24.48 S=91.01 ZSL=50.83 NFE=50 [27s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=0: H=46.27 U=31.03 S=90.96 ZSL=53.65 NFE=50 [122s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=1: H=37.50 U=23.66 S=90.25 ZSL=46.92 NFE=50 [29s]
+  seed=0 T-gauss_w0.0_N3000_s2.0      rep=2: H=41.13 U=26.55 S=91.26 ZSL=50.90 NFE=50 [27s]
+Saved results/test_awa2_ft_seed0.json
+[elapsed 347s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --seed 0
+Loaded selected_state_dict from awa2_ft_test_seed0.pt (epoch 1200, rule final)
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=0: H=41.05 U=26.60 S=89.97 ZSL=50.57 NFE=50 [27s]
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=1: H=40.93 U=26.46 S=90.37 ZSL=53.83 NFE=50 [27s]
+  seed=0 T-real-sim_w0.0_N3000_s2.0     rep=2: H=39.50 U=25.23 S=91.00 ZSL=51.43 NFE=50 [26s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=0: H=31.98 U=19.28 S=93.70 ZSL=58.21 NFE=98 [40s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=1: H=31.09 U=18.64 S=93.51 ZSL=55.70 NFE=98 [41s]
+  seed=0 alpha-mix_w0.0_N3000_a0.5      rep=2: H=36.08 U=22.38 S=93.04 ZSL=57.13 NFE=98 [41s]
+  H4 T-noise           T: sib=nan anc=0.347 div=1.537
+  H4 T-real        t=500: sib=0.984 anc=0.998 div=1.545
+  H4 T-real        t=700: sib=0.969 anc=0.992 div=1.510
+  H4 T-real        t=800: sib=0.958 anc=0.987 div=1.468
+  H4 T-real        t=850: sib=0.937 anc=0.976 div=1.431
+  H4 T-real        t=900: sib=0.876 anc=0.943 div=1.371
+  H4 T-real        t=950: sib=0.550 anc=0.741 div=1.336
+  H4 T-real        t=980: sib=0.231 anc=0.478 div=1.474
+  H4 T-real        s=2.0: sib=0.130 anc=0.376 div=1.658
+  H4 T-real-sim    t=500: sib=0.993 anc=0.997 div=0.850
+  H4 T-real-sim    t=700: sib=0.981 anc=0.992 div=0.818
+  H4 T-real-sim    t=800: sib=0.970 anc=0.987 div=0.784
+  H4 T-real-sim    t=850: sib=0.954 anc=0.978 div=0.767
+  H4 T-real-sim    t=900: sib=0.914 anc=0.950 div=0.786
+  H4 T-real-sim    t=950: sib=0.694 anc=0.795 div=1.032
+  H4 T-real-sim    t=980: sib=0.331 anc=0.520 div=1.413
+  H4 T-real-sim    s=2.0: sib=0.173 anc=0.380 div=1.649
+  H4 T-gauss       t=500: sib=nan anc=0.993 div=1.118
+  H4 T-gauss       t=700: sib=nan anc=0.986 div=1.100
+  H4 T-gauss       t=800: sib=nan anc=0.971 div=1.107
+  H4 T-gauss       t=850: sib=nan anc=0.958 div=1.116
+  H4 T-gauss       t=900: sib=nan anc=0.914 div=1.144
+  H4 T-gauss       t=950: sib=nan anc=0.719 div=1.270
+  H4 T-gauss       t=980: sib=nan anc=0.471 div=1.459
+  H4 T-gauss       s=2.0: sib=nan anc=0.374 div=1.644
+Saved test4_awa2_ft_seed0.json and phase4_h4_awa2_ft_seed0.json
+[elapsed 342s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/awa2_test_ft.yaml --seed 1
+Training AWA2 (test) seed=1 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.7588, val_loss=1.0101, val_hi_t[800..1000]=0.8548
+  epoch   50/1200: train_loss=0.2324, val_loss=0.2720, val_hi_t[800..1000]=0.0250
+  epoch  100/1200: train_loss=0.2109, val_loss=0.2239, val_hi_t[800..1000]=0.0113
+  epoch  150/1200: train_loss=0.2019, val_loss=0.2124, val_hi_t[800..1000]=0.0104
+  epoch  200/1200: train_loss=0.1950, val_loss=0.2068, val_hi_t[800..1000]=0.0100
+  epoch  250/1200: train_loss=0.1918, val_loss=0.2035, val_hi_t[800..1000]=0.0098
+  epoch  300/1200: train_loss=0.1870, val_loss=0.2014, val_hi_t[800..1000]=0.0096
+  epoch  350/1200: train_loss=0.1830, val_loss=0.2000, val_hi_t[800..1000]=0.0094
+  epoch  400/1200: train_loss=0.1846, val_loss=0.1990, val_hi_t[800..1000]=0.0093
+  epoch  450/1200: train_loss=0.1826, val_loss=0.1984, val_hi_t[800..1000]=0.0093
+  epoch  500/1200: train_loss=0.1804, val_loss=0.1980, val_hi_t[800..1000]=0.0092
+  epoch  550/1200: train_loss=0.1768, val_loss=0.1978, val_hi_t[800..1000]=0.0091
+  epoch  600/1200: train_loss=0.1768, val_loss=0.1978, val_hi_t[800..1000]=0.0091
+  epoch  650/1200: train_loss=0.1725, val_loss=0.1978, val_hi_t[800..1000]=0.0090
+  epoch  700/1200: train_loss=0.1736, val_loss=0.1980, val_hi_t[800..1000]=0.0090
+  epoch  750/1200: train_loss=0.1732, val_loss=0.1983, val_hi_t[800..1000]=0.0089
+  epoch  800/1200: train_loss=0.1724, val_loss=0.1986, val_hi_t[800..1000]=0.0089
+  epoch  850/1200: train_loss=0.1693, val_loss=0.1990, val_hi_t[800..1000]=0.0089
+  epoch  900/1200: train_loss=0.1684, val_loss=0.1994, val_hi_t[800..1000]=0.0089
+  epoch  950/1200: train_loss=0.1684, val_loss=0.1999, val_hi_t[800..1000]=0.0088
+  epoch 1000/1200: train_loss=0.1686, val_loss=0.2004, val_hi_t[800..1000]=0.0088
+  epoch 1050/1200: train_loss=0.1666, val_loss=0.2009, val_hi_t[800..1000]=0.0088
+  epoch 1100/1200: train_loss=0.1666, val_loss=0.2015, val_hi_t[800..1000]=0.0088
+  epoch 1150/1200: train_loss=0.1656, val_loss=0.2021, val_hi_t[800..1000]=0.0088
+  epoch 1200/1200: train_loss=0.1641, val_loss=0.2027, val_hi_t[800..1000]=0.0087
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_ft_test_seed1.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=1, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=12.38%, S=90.08%, H=21.77%, ZSL=37.49%
+Best T-noise test H: 21.77% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_awa2_ft_test_train_loss_seed1.png
+[elapsed 1135s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --seed 1
+Loaded selected_state_dict from awa2_ft_test_seed1.pt (epoch 1200, rule final)
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=0: H=20.48 U=11.54 S=90.94 ZSL=39.50 NFE=49 [27s]
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=1: H=24.72 U=14.31 S=90.89 ZSL=46.86 NFE=49 [27s]
+  seed=1 T-noise_w0.0_N3000_s1.0      rep=2: H=23.98 U=13.82 S=90.35 ZSL=42.71 NFE=49 [26s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=0: H=28.30 U=16.76 S=90.98 ZSL=41.80 NFE=50 [26s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=1: H=29.99 U=17.99 S=90.06 ZSL=45.84 NFE=50 [26s]
+  seed=1 T-real_w0.0_N3000_s2.0       rep=2: H=31.33 U=18.93 S=90.80 ZSL=45.83 NFE=50 [26s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=0: H=29.39 U=17.51 S=91.29 ZSL=42.21 NFE=50 [121s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=1: H=28.87 U=17.19 S=90.17 ZSL=41.44 NFE=50 [29s]
+  seed=1 T-gauss_w0.0_N3000_s2.0      rep=2: H=32.77 U=20.03 S=89.91 ZSL=44.28 NFE=50 [27s]
+Saved results/test_awa2_ft_seed1.json
+[elapsed 345s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --seed 1
+Loaded selected_state_dict from awa2_ft_test_seed1.pt (epoch 1200, rule final)
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=0: H=29.60 U=17.68 S=90.67 ZSL=43.26 NFE=50 [27s]
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=1: H=31.80 U=19.31 S=90.12 ZSL=46.57 NFE=50 [27s]
+  seed=1 T-real-sim_w0.0_N3000_s2.0     rep=2: H=31.29 U=18.90 S=90.90 ZSL=46.84 NFE=50 [26s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=0: H=23.11 U=13.18 S=93.61 ZSL=51.39 NFE=98 [40s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=1: H=22.89 U=13.04 S=93.58 ZSL=49.82 NFE=98 [40s]
+  seed=1 alpha-mix_w0.0_N3000_a0.5      rep=2: H=22.42 U=12.74 S=93.51 ZSL=49.78 NFE=98 [40s]
+  H4 T-noise           T: sib=nan anc=0.374 div=1.528
+  H4 T-real        t=500: sib=0.989 anc=0.992 div=1.542
+  H4 T-real        t=700: sib=0.974 anc=0.984 div=1.505
+  H4 T-real        t=800: sib=0.958 anc=0.975 div=1.459
+  H4 T-real        t=850: sib=0.936 anc=0.963 div=1.417
+  H4 T-real        t=900: sib=0.880 anc=0.940 div=1.354
+  H4 T-real        t=950: sib=0.561 anc=0.753 div=1.332
+  H4 T-real        t=980: sib=0.252 anc=0.517 div=1.455
+  H4 T-real        s=2.0: sib=0.157 anc=0.423 div=1.634
+  H4 T-real-sim    t=500: sib=0.980 anc=0.993 div=0.838
+  H4 T-real-sim    t=700: sib=0.968 anc=0.985 div=0.805
+  H4 T-real-sim    t=800: sib=0.958 anc=0.976 div=0.770
+  H4 T-real-sim    t=850: sib=0.943 anc=0.967 div=0.752
+  H4 T-real-sim    t=900: sib=0.903 anc=0.947 div=0.769
+  H4 T-real-sim    t=950: sib=0.688 anc=0.796 div=1.022
+  H4 T-real-sim    t=980: sib=0.350 anc=0.552 div=1.393
+  H4 T-real-sim    s=2.0: sib=0.207 anc=0.430 div=1.624
+  H4 T-gauss       t=500: sib=nan anc=0.994 div=1.122
+  H4 T-gauss       t=700: sib=nan anc=0.988 div=1.107
+  H4 T-gauss       t=800: sib=nan anc=0.973 div=1.116
+  H4 T-gauss       t=850: sib=nan anc=0.958 div=1.123
+  H4 T-gauss       t=900: sib=nan anc=0.925 div=1.149
+  H4 T-gauss       t=950: sib=nan anc=0.729 div=1.274
+  H4 T-gauss       t=980: sib=nan anc=0.492 div=1.447
+  H4 T-gauss       s=2.0: sib=nan anc=0.401 div=1.629
+Saved test4_awa2_ft_seed1.json and phase4_h4_awa2_ft_seed1.json
+[elapsed 341s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/awa2_test_ft.yaml --seed 2
+Training AWA2 (test) seed=2 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=1.0761, val_loss=1.4213, val_hi_t[800..1000]=1.5853
+  epoch   50/1200: train_loss=0.2379, val_loss=0.2800, val_hi_t[800..1000]=0.0384
+  epoch  100/1200: train_loss=0.2132, val_loss=0.2226, val_hi_t[800..1000]=0.0113
+  epoch  150/1200: train_loss=0.2015, val_loss=0.2107, val_hi_t[800..1000]=0.0103
+  epoch  200/1200: train_loss=0.1945, val_loss=0.2050, val_hi_t[800..1000]=0.0099
+  epoch  250/1200: train_loss=0.1924, val_loss=0.2016, val_hi_t[800..1000]=0.0097
+  epoch  300/1200: train_loss=0.1903, val_loss=0.1994, val_hi_t[800..1000]=0.0095
+  epoch  350/1200: train_loss=0.1863, val_loss=0.1980, val_hi_t[800..1000]=0.0094
+  epoch  400/1200: train_loss=0.1822, val_loss=0.1970, val_hi_t[800..1000]=0.0092
+  epoch  450/1200: train_loss=0.1811, val_loss=0.1963, val_hi_t[800..1000]=0.0092
+  epoch  500/1200: train_loss=0.1802, val_loss=0.1959, val_hi_t[800..1000]=0.0091
+  epoch  550/1200: train_loss=0.1764, val_loss=0.1957, val_hi_t[800..1000]=0.0090
+  epoch  600/1200: train_loss=0.1762, val_loss=0.1956, val_hi_t[800..1000]=0.0090
+  epoch  650/1200: train_loss=0.1741, val_loss=0.1956, val_hi_t[800..1000]=0.0089
+  epoch  700/1200: train_loss=0.1750, val_loss=0.1958, val_hi_t[800..1000]=0.0089
+  epoch  750/1200: train_loss=0.1699, val_loss=0.1960, val_hi_t[800..1000]=0.0089
+  epoch  800/1200: train_loss=0.1729, val_loss=0.1963, val_hi_t[800..1000]=0.0088
+  epoch  850/1200: train_loss=0.1707, val_loss=0.1966, val_hi_t[800..1000]=0.0088
+  epoch  900/1200: train_loss=0.1682, val_loss=0.1970, val_hi_t[800..1000]=0.0088
+  epoch  950/1200: train_loss=0.1685, val_loss=0.1975, val_hi_t[800..1000]=0.0087
+  epoch 1000/1200: train_loss=0.1686, val_loss=0.1980, val_hi_t[800..1000]=0.0087
+  epoch 1050/1200: train_loss=0.1674, val_loss=0.1984, val_hi_t[800..1000]=0.0087
+  epoch 1100/1200: train_loss=0.1682, val_loss=0.1990, val_hi_t[800..1000]=0.0087
+  epoch 1150/1200: train_loss=0.1634, val_loss=0.1995, val_hi_t[800..1000]=0.0087
+  epoch 1200/1200: train_loss=0.1670, val_loss=0.2001, val_hi_t[800..1000]=0.0087
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_ft_test_seed2.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=2, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=13.96%, S=89.69%, H=24.16%, ZSL=40.34%
+Best T-noise test H: 24.16% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_awa2_ft_test_train_loss_seed2.png
+[elapsed 1142s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --seed 2
+Loaded selected_state_dict from awa2_ft_test_seed2.pt (epoch 1200, rule final)
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=0: H=23.66 U=13.62 S=90.16 ZSL=41.96 NFE=49 [27s]
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=1: H=24.39 U=14.08 S=91.37 ZSL=43.92 NFE=49 [26s]
+  seed=2 T-noise_w0.0_N3000_s1.0      rep=2: H=23.38 U=13.41 S=90.99 ZSL=39.82 NFE=49 [26s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=0: H=33.36 U=20.42 S=91.04 ZSL=46.62 NFE=50 [26s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=1: H=34.98 U=21.60 S=91.81 ZSL=48.55 NFE=50 [27s]
+  seed=2 T-real_w0.0_N3000_s2.0       rep=2: H=27.42 U=16.17 S=90.27 ZSL=40.20 NFE=50 [26s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=0: H=29.57 U=17.67 S=90.64 ZSL=40.66 NFE=50 [121s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=1: H=38.38 U=24.38 S=90.08 ZSL=49.56 NFE=50 [29s]
+  seed=2 T-gauss_w0.0_N3000_s2.0      rep=2: H=37.38 U=23.47 S=91.76 ZSL=50.48 NFE=50 [27s]
+Saved results/test_awa2_ft_seed2.json
+[elapsed 345s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --seed 2
+Loaded selected_state_dict from awa2_ft_test_seed2.pt (epoch 1200, rule final)
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=0: H=33.93 U=20.86 S=90.91 ZSL=47.53 NFE=50 [27s]
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=1: H=33.04 U=20.15 S=91.63 ZSL=48.50 NFE=50 [27s]
+  seed=2 T-real-sim_w0.0_N3000_s2.0     rep=2: H=29.12 U=17.36 S=90.28 ZSL=41.11 NFE=50 [26s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=0: H=22.62 U=12.87 S=93.28 ZSL=51.29 NFE=98 [40s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=1: H=22.37 U=12.70 S=93.56 ZSL=46.72 NFE=98 [40s]
+  seed=2 alpha-mix_w0.0_N3000_a0.5      rep=2: H=25.66 U=14.88 S=93.17 ZSL=53.14 NFE=98 [40s]
+  H4 T-noise           T: sib=nan anc=0.362 div=1.521
+  H4 T-real        t=500: sib=0.990 anc=0.999 div=1.552
+  H4 T-real        t=700: sib=0.973 anc=0.987 div=1.518
+  H4 T-real        t=800: sib=0.958 anc=0.979 div=1.476
+  H4 T-real        t=850: sib=0.939 anc=0.970 div=1.438
+  H4 T-real        t=900: sib=0.880 anc=0.943 div=1.375
+  H4 T-real        t=950: sib=0.558 anc=0.751 div=1.328
+  H4 T-real        t=980: sib=0.252 anc=0.513 div=1.449
+  H4 T-real        s=2.0: sib=0.155 anc=0.406 div=1.629
+  H4 T-real-sim    t=500: sib=0.995 anc=0.999 div=0.854
+  H4 T-real-sim    t=700: sib=0.980 anc=0.990 div=0.824
+  H4 T-real-sim    t=800: sib=0.965 anc=0.981 div=0.795
+  H4 T-real-sim    t=850: sib=0.949 anc=0.974 div=0.780
+  H4 T-real-sim    t=900: sib=0.907 anc=0.949 div=0.802
+  H4 T-real-sim    t=950: sib=0.683 anc=0.794 div=1.034
+  H4 T-real-sim    t=980: sib=0.336 anc=0.536 div=1.393
+  H4 T-real-sim    s=2.0: sib=0.189 anc=0.407 div=1.620
+  H4 T-gauss       t=500: sib=nan anc=0.992 div=1.140
+  H4 T-gauss       t=700: sib=nan anc=0.990 div=1.125
+  H4 T-gauss       t=800: sib=nan anc=0.980 div=1.133
+  H4 T-gauss       t=850: sib=nan anc=0.969 div=1.142
+  H4 T-gauss       t=900: sib=nan anc=0.916 div=1.171
+  H4 T-gauss       t=950: sib=nan anc=0.711 div=1.284
+  H4 T-gauss       t=980: sib=nan anc=0.499 div=1.442
+  H4 T-gauss       s=2.0: sib=nan anc=0.400 div=1.622
+Saved test4_awa2_ft_seed2.json and phase4_h4_awa2_ft_seed2.json
+[elapsed 339s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/awa2_test_ft.yaml --seed 3
+Training AWA2 (test) seed=3 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.6951, val_loss=0.9304, val_hi_t[800..1000]=0.7249
+  epoch   50/1200: train_loss=0.2286, val_loss=0.2690, val_hi_t[800..1000]=0.0224
+  epoch  100/1200: train_loss=0.2130, val_loss=0.2242, val_hi_t[800..1000]=0.0112
+  epoch  150/1200: train_loss=0.2021, val_loss=0.2130, val_hi_t[800..1000]=0.0104
+  epoch  200/1200: train_loss=0.1958, val_loss=0.2077, val_hi_t[800..1000]=0.0100
+  epoch  250/1200: train_loss=0.1928, val_loss=0.2045, val_hi_t[800..1000]=0.0097
+  epoch  300/1200: train_loss=0.1886, val_loss=0.2024, val_hi_t[800..1000]=0.0095
+  epoch  350/1200: train_loss=0.1819, val_loss=0.2010, val_hi_t[800..1000]=0.0094
+  epoch  400/1200: train_loss=0.1804, val_loss=0.2001, val_hi_t[800..1000]=0.0093
+  epoch  450/1200: train_loss=0.1812, val_loss=0.1995, val_hi_t[800..1000]=0.0092
+  epoch  500/1200: train_loss=0.1792, val_loss=0.1991, val_hi_t[800..1000]=0.0091
+  epoch  550/1200: train_loss=0.1762, val_loss=0.1989, val_hi_t[800..1000]=0.0091
+  epoch  600/1200: train_loss=0.1780, val_loss=0.1989, val_hi_t[800..1000]=0.0090
+  epoch  650/1200: train_loss=0.1716, val_loss=0.1990, val_hi_t[800..1000]=0.0090
+  epoch  700/1200: train_loss=0.1754, val_loss=0.1991, val_hi_t[800..1000]=0.0089
+  epoch  750/1200: train_loss=0.1729, val_loss=0.1994, val_hi_t[800..1000]=0.0089
+  epoch  800/1200: train_loss=0.1720, val_loss=0.1997, val_hi_t[800..1000]=0.0089
+  epoch  850/1200: train_loss=0.1714, val_loss=0.2001, val_hi_t[800..1000]=0.0088
+  epoch  900/1200: train_loss=0.1706, val_loss=0.2005, val_hi_t[800..1000]=0.0088
+  epoch  950/1200: train_loss=0.1659, val_loss=0.2010, val_hi_t[800..1000]=0.0088
+  epoch 1000/1200: train_loss=0.1685, val_loss=0.2015, val_hi_t[800..1000]=0.0088
+  epoch 1050/1200: train_loss=0.1657, val_loss=0.2020, val_hi_t[800..1000]=0.0087
+  epoch 1100/1200: train_loss=0.1646, val_loss=0.2025, val_hi_t[800..1000]=0.0087
+  epoch 1150/1200: train_loss=0.1668, val_loss=0.2031, val_hi_t[800..1000]=0.0087
+  epoch 1200/1200: train_loss=0.1673, val_loss=0.2037, val_hi_t[800..1000]=0.0087
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_ft_test_seed3.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=3, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=17.53%, S=89.99%, H=29.34%, ZSL=40.81%
+Best T-noise test H: 29.34% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_awa2_ft_test_train_loss_seed3.png
+[elapsed 1141s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --seed 3
+Loaded selected_state_dict from awa2_ft_test_seed3.pt (epoch 1200, rule final)
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=0: H=28.04 U=16.60 S=90.32 ZSL=37.58 NFE=49 [27s]
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=1: H=25.69 U=14.95 S=91.11 ZSL=39.51 NFE=49 [26s]
+  seed=3 T-noise_w0.0_N3000_s1.0      rep=2: H=27.55 U=16.29 S=89.15 ZSL=43.39 NFE=49 [26s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=0: H=38.72 U=24.69 S=89.69 ZSL=45.75 NFE=50 [26s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=1: H=32.50 U=19.78 S=91.01 ZSL=44.80 NFE=50 [26s]
+  seed=3 T-real_w0.0_N3000_s2.0       rep=2: H=40.62 U=26.24 S=89.78 ZSL=46.54 NFE=50 [26s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=0: H=37.46 U=23.63 S=90.26 ZSL=48.35 NFE=50 [120s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=1: H=37.21 U=23.49 S=89.49 ZSL=40.71 NFE=50 [28s]
+  seed=3 T-gauss_w0.0_N3000_s2.0      rep=2: H=37.39 U=23.60 S=90.02 ZSL=42.79 NFE=50 [27s]
+Saved results/test_awa2_ft_seed3.json
+[elapsed 343s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --seed 3
+Loaded selected_state_dict from awa2_ft_test_seed3.pt (epoch 1200, rule final)
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=0: H=38.61 U=24.57 S=90.00 ZSL=45.71 NFE=50 [27s]
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=1: H=33.80 U=20.75 S=91.21 ZSL=46.32 NFE=50 [27s]
+  seed=3 T-real-sim_w0.0_N3000_s2.0     rep=2: H=42.83 U=28.12 S=89.82 ZSL=48.90 NFE=50 [26s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=0: H=26.63 U=15.53 S=93.28 ZSL=52.48 NFE=98 [40s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=1: H=25.72 U=14.91 S=93.42 ZSL=50.68 NFE=98 [41s]
+  seed=3 alpha-mix_w0.0_N3000_a0.5      rep=2: H=25.65 U=14.88 S=92.87 ZSL=54.18 NFE=98 [40s]
+  H4 T-noise           T: sib=nan anc=0.379 div=1.521
+  H4 T-real        t=500: sib=0.987 anc=0.998 div=1.549
+  H4 T-real        t=700: sib=0.970 anc=0.988 div=1.514
+  H4 T-real        t=800: sib=0.951 anc=0.977 div=1.470
+  H4 T-real        t=850: sib=0.931 anc=0.966 div=1.429
+  H4 T-real        t=900: sib=0.870 anc=0.942 div=1.358
+  H4 T-real        t=950: sib=0.558 anc=0.768 div=1.314
+  H4 T-real        t=980: sib=0.239 anc=0.518 div=1.439
+  H4 T-real        s=2.0: sib=0.130 anc=0.411 div=1.632
+  H4 T-real-sim    t=500: sib=0.993 anc=0.997 div=0.863
+  H4 T-real-sim    t=700: sib=0.976 anc=0.986 div=0.830
+  H4 T-real-sim    t=800: sib=0.959 anc=0.976 div=0.796
+  H4 T-real-sim    t=850: sib=0.943 anc=0.967 div=0.778
+  H4 T-real-sim    t=900: sib=0.909 anc=0.950 div=0.789
+  H4 T-real-sim    t=950: sib=0.703 anc=0.823 div=1.006
+  H4 T-real-sim    t=980: sib=0.361 anc=0.558 div=1.373
+  H4 T-real-sim    s=2.0: sib=0.205 anc=0.427 div=1.620
+  H4 T-gauss       t=500: sib=nan anc=0.990 div=1.132
+  H4 T-gauss       t=700: sib=nan anc=0.984 div=1.115
+  H4 T-gauss       t=800: sib=nan anc=0.977 div=1.120
+  H4 T-gauss       t=850: sib=nan anc=0.967 div=1.127
+  H4 T-gauss       t=900: sib=nan anc=0.933 div=1.147
+  H4 T-gauss       t=950: sib=nan anc=0.747 div=1.261
+  H4 T-gauss       t=980: sib=nan anc=0.525 div=1.445
+  H4 T-gauss       s=2.0: sib=nan anc=0.418 div=1.635
+Saved test4_awa2_ft_seed3.json and phase4_h4_awa2_ft_seed3.json
+[elapsed 339s]
+
+$ /usr/bin/python3 scripts/train.py --config configs/awa2_test_ft.yaml --seed 4
+Training AWA2 (test) seed=4 on cuda: seen_train=23527, seen_test=5882, unseen_test=7913
+  epoch    1/1200: train_loss=0.6841, val_loss=0.8995, val_hi_t[800..1000]=0.7587
+  epoch   50/1200: train_loss=0.2300, val_loss=0.2653, val_hi_t[800..1000]=0.0232
+  epoch  100/1200: train_loss=0.2104, val_loss=0.2210, val_hi_t[800..1000]=0.0112
+  epoch  150/1200: train_loss=0.2017, val_loss=0.2098, val_hi_t[800..1000]=0.0104
+  epoch  200/1200: train_loss=0.1966, val_loss=0.2044, val_hi_t[800..1000]=0.0100
+  epoch  250/1200: train_loss=0.1947, val_loss=0.2012, val_hi_t[800..1000]=0.0097
+  epoch  300/1200: train_loss=0.1892, val_loss=0.1991, val_hi_t[800..1000]=0.0095
+  epoch  350/1200: train_loss=0.1849, val_loss=0.1977, val_hi_t[800..1000]=0.0094
+  epoch  400/1200: train_loss=0.1843, val_loss=0.1968, val_hi_t[800..1000]=0.0093
+  epoch  450/1200: train_loss=0.1827, val_loss=0.1962, val_hi_t[800..1000]=0.0092
+  epoch  500/1200: train_loss=0.1781, val_loss=0.1958, val_hi_t[800..1000]=0.0091
+  epoch  550/1200: train_loss=0.1773, val_loss=0.1956, val_hi_t[800..1000]=0.0090
+  epoch  600/1200: train_loss=0.1732, val_loss=0.1955, val_hi_t[800..1000]=0.0090
+  epoch  650/1200: train_loss=0.1734, val_loss=0.1956, val_hi_t[800..1000]=0.0089
+  epoch  700/1200: train_loss=0.1737, val_loss=0.1958, val_hi_t[800..1000]=0.0089
+  epoch  750/1200: train_loss=0.1717, val_loss=0.1960, val_hi_t[800..1000]=0.0089
+  epoch  800/1200: train_loss=0.1727, val_loss=0.1963, val_hi_t[800..1000]=0.0088
+  epoch  850/1200: train_loss=0.1725, val_loss=0.1967, val_hi_t[800..1000]=0.0088
+  epoch  900/1200: train_loss=0.1696, val_loss=0.1971, val_hi_t[800..1000]=0.0088
+  epoch  950/1200: train_loss=0.1686, val_loss=0.1976, val_hi_t[800..1000]=0.0088
+  epoch 1000/1200: train_loss=0.1695, val_loss=0.1980, val_hi_t[800..1000]=0.0087
+  epoch 1050/1200: train_loss=0.1665, val_loss=0.1985, val_hi_t[800..1000]=0.0087
+  epoch 1100/1200: train_loss=0.1666, val_loss=0.1991, val_hi_t[800..1000]=0.0087
+  epoch 1150/1200: train_loss=0.1645, val_loss=0.1997, val_hi_t[800..1000]=0.0087
+  epoch 1200/1200: train_loss=0.1664, val_loss=0.2003, val_hi_t[800..1000]=0.0087
+Saved checkpoint to /kaggle/working/WSGan/data/checkpoints/awa2_ft_test_seed4.pt (selected epoch 1200, rule final)
+
+T-noise test evaluation (AWA2, seed=4, checkpoint epoch 1200):
+  ep=1200 w=0.0, N=3000: U=18.04%, S=91.07%, H=30.11%, ZSL=40.57%
+Best T-noise test H: 30.11% at w=0.0, N=3000
+Saved loss curve to /kaggle/working/WSGan/results/figures/phase6_awa2_ft_test_train_loss_seed4.png
+[elapsed 1140s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --seed 4
+Loaded selected_state_dict from awa2_ft_test_seed4.pt (epoch 1200, rule final)
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=0: H=25.98 U=15.15 S=91.08 ZSL=43.06 NFE=49 [27s]
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=1: H=29.13 U=17.36 S=90.52 ZSL=41.54 NFE=49 [26s]
+  seed=4 T-noise_w0.0_N3000_s1.0      rep=2: H=29.01 U=17.26 S=90.82 ZSL=40.91 NFE=49 [26s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=0: H=32.82 U=20.05 S=90.43 ZSL=43.94 NFE=50 [25s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=1: H=36.39 U=22.84 S=89.52 ZSL=45.80 NFE=50 [26s]
+  seed=4 T-real_w0.0_N3000_s2.0       rep=2: H=31.01 U=18.75 S=89.72 ZSL=40.13 NFE=50 [27s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=0: H=32.30 U=19.66 S=90.42 ZSL=45.80 NFE=50 [122s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=1: H=37.49 U=23.71 S=89.53 ZSL=45.57 NFE=50 [29s]
+  seed=4 T-gauss_w0.0_N3000_s2.0      rep=2: H=37.28 U=23.54 S=89.52 ZSL=45.38 NFE=50 [27s]
+Saved results/test_awa2_ft_seed4.json
+[elapsed 346s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --seed 4
+Loaded selected_state_dict from awa2_ft_test_seed4.pt (epoch 1200, rule final)
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=0: H=35.64 U=22.21 S=90.12 ZSL=45.53 NFE=50 [27s]
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=1: H=38.44 U=24.47 S=89.59 ZSL=46.92 NFE=50 [27s]
+  seed=4 T-real-sim_w0.0_N3000_s2.0     rep=2: H=31.60 U=19.18 S=89.61 ZSL=41.12 NFE=50 [26s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=0: H=29.20 U=17.31 S=93.46 ZSL=55.98 NFE=98 [40s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=1: H=27.98 U=16.45 S=93.51 ZSL=51.16 NFE=98 [40s]
+  seed=4 alpha-mix_w0.0_N3000_a0.5      rep=2: H=22.76 U=12.95 S=93.60 ZSL=48.76 NFE=98 [41s]
+  H4 T-noise           T: sib=nan anc=0.350 div=1.513
+  H4 T-real        t=500: sib=0.989 anc=0.997 div=1.556
+  H4 T-real        t=700: sib=0.983 anc=0.994 div=1.519
+  H4 T-real        t=800: sib=0.966 anc=0.986 div=1.473
+  H4 T-real        t=850: sib=0.947 anc=0.976 div=1.432
+  H4 T-real        t=900: sib=0.882 anc=0.941 div=1.362
+  H4 T-real        t=950: sib=0.585 anc=0.761 div=1.317
+  H4 T-real        t=980: sib=0.230 anc=0.483 div=1.442
+  H4 T-real        s=2.0: sib=0.127 anc=0.380 div=1.635
+  H4 T-real-sim    t=500: sib=0.990 anc=0.997 div=0.848
+  H4 T-real-sim    t=700: sib=0.982 anc=0.994 div=0.817
+  H4 T-real-sim    t=800: sib=0.968 anc=0.987 div=0.785
+  H4 T-real-sim    t=850: sib=0.951 anc=0.980 div=0.768
+  H4 T-real-sim    t=900: sib=0.910 anc=0.958 div=0.786
+  H4 T-real-sim    t=950: sib=0.694 anc=0.808 div=1.032
+  H4 T-real-sim    t=980: sib=0.319 anc=0.514 div=1.385
+  H4 T-real-sim    s=2.0: sib=0.175 anc=0.389 div=1.625
+  H4 T-gauss       t=500: sib=nan anc=0.993 div=1.114
+  H4 T-gauss       t=700: sib=nan anc=0.989 div=1.099
+  H4 T-gauss       t=800: sib=nan anc=0.980 div=1.106
+  H4 T-gauss       t=850: sib=nan anc=0.965 div=1.114
+  H4 T-gauss       t=900: sib=nan anc=0.922 div=1.139
+  H4 T-gauss       t=950: sib=nan anc=0.746 div=1.253
+  H4 T-gauss       t=980: sib=nan anc=0.478 div=1.437
+  H4 T-gauss       s=2.0: sib=nan anc=0.376 div=1.633
+Saved test4_awa2_ft_seed4.json and phase4_h4_awa2_ft_seed4.json
+[elapsed 340s]
+
+$ /usr/bin/python3 scripts/test_phase3.py --config configs/awa2_test_phase3_ft.yaml --summary
+# Phase 3 H1 table: AWA2 (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 15.06 ± 1.50 | 90.60 ± 0.28 | 25.79 ± 2.21 | 41.87 ± 1.07 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 21.42 ± 3.17 | 90.42 ± 0.44 | 34.49 ± 4.10 | 45.99 ± 3.13 | +8.70 | 5/5 | 0.031 / 0.062 | [+5.33, +12.35] |
+| T-gauss_w0.0_N3000_s2.0 | 22.61 ± 3.19 | 90.37 ± 0.48 | 36.03 ± 4.08 | 45.91 ± 3.02 | +10.23 | 5/5 | 0.031 / 0.062 | [+6.52, +13.81] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+[elapsed 3s]
+
+$ /usr/bin/python3 scripts/phase4_gpu.py --config configs/awa2_test_phase3_ft.yaml --summary
+# Phase 4 Table 2 rows: AWA2 (test split, 5 seeds, 3 sampling draws per seed)
+
+| method | U | S | H | ZSL | dH vs T-noise | seeds better | Wilcoxon p (greater / two-sided) | dH 95% CI (classes) |
+|---|---|---|---|---|---|---|---|---|
+| T-noise_w0.0_N3000_s1.0 | 15.06 ± 1.50 | 90.60 ± 0.28 | 25.79 ± 2.21 | 41.87 ± 1.07 | — | — | — | — |
+| T-real_w0.0_N3000_s2.0 | 21.42 ± 3.17 | 90.42 ± 0.44 | 34.49 ± 4.10 | 45.99 ± 3.13 | +8.70 | 5/5 | 0.031 / 0.062 | [+5.33, +12.35] |
+| T-gauss_w0.0_N3000_s2.0 | 22.61 ± 3.19 | 90.37 ± 0.48 | 36.03 ± 4.08 | 45.91 ± 3.02 | +10.23 | 5/5 | 0.031 / 0.062 | [+6.52, +13.81] |
+| T-real-sim_w0.0_N3000_s2.0 | 22.12 ± 3.19 | 90.41 ± 0.42 | 35.41 ± 4.08 | 46.94 ± 2.93 | +9.62 | 5/5 | 0.031 / 0.062 | [+7.08, +12.41] |
+| alpha-mix_w0.0_N3000_a0.5 | 15.45 ± 2.82 | 93.41 ± 0.15 | 26.41 ± 4.05 | 52.43 ± 2.73 | +0.62 | 1/5 | 0.781 / 0.625 | [-3.84, +5.41] |
+
+Mean ± std over seeds (each seed averaged over its sampling draws). With 5 seeds the smallest possible Wilcoxon p is 0.031 one-sided and 0.062 two-sided.
+Bootstrap CI resamples seen and unseen classes (per-class accuracy averaged over seeds and draws).
+
+Saved /kaggle/working/WSGan/results/figures/phase4_h4_awa2_ft.png
+[elapsed 4s]

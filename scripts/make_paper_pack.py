@@ -33,11 +33,15 @@ FIGURES = {
     "Fig6_leakage_vs_gain_per_class.png": "phase4_h3h4_capture_vs_gain.png",
     "App_train_loss_CUB_val.png": "phase3_cub_val_train_loss_seed0.png",
     "App_train_loss_AWA2_val.png": "phase3_awa2_val_n3000_train_loss_seed0.png",
+    "App_H4_ft_features_CUB.png": "phase4_h4_cub_ft.png",
+    "App_H4_ft_features_AWA2.png": "phase4_h4_awa2_ft.png",
 }
 TABLES = ["phase3_h1_cub.md", "phase3_h1_awa2.md", "phase4_table2_cub.md", "phase4_table2_awa2.md",
-          "phase4_h3.md", "phase4_h3h4.md", "phase4_val_ablation.md", "phase4_compute.md"]
+          "phase4_h3.md", "phase4_h3h4.md", "phase4_val_ablation.md", "phase4_compute.md",
+          "phase4_table2_cub_ft.md", "phase4_table2_awa2_ft.md"]
 CONTEXT = ["phase1_fixes.md", "phase3_gate.md", "phase4_gate.md", "DATA_VERSIONS.md",
-           "phase5_pilot_prereg.md", "phase5_pilot.md", "phase5_zerodiff_notes.md"]
+           "phase5_pilot_prereg.md", "phase5_pilot.md", "phase5_zerodiff_notes.md",
+           "phase6_strong_features_plan.md", "phase6_strong_features.md"]
 
 
 def write_csv(path: Path, header: list, rows: list) -> None:
@@ -79,7 +83,8 @@ def main() -> None:
     for f in (ROOT / "trees").glob("*"):
         shutil.copy2(f, P / "context" / "trees" / f.name)
     for c in ("cub_test.yaml", "awa2_test.yaml", "cub_test_phase3.yaml", "awa2_test_phase3.yaml",
-              "cub_val.yaml", "awa2_val.yaml", "cub_val_phase3.yaml", "awa2_val_phase3.yaml"):
+              "cub_val.yaml", "awa2_val.yaml", "cub_val_phase3.yaml", "awa2_val_phase3.yaml",
+              "cub_test_ft.yaml", "awa2_test_ft.yaml", "cub_test_phase3_ft.yaml", "awa2_test_phase3_ft.yaml"):
         if (ROOT / "configs" / c).exists():
             shutil.copy2(ROOT / "configs" / c, P / "context" / "configs" / c)
 
@@ -210,6 +215,28 @@ def main() -> None:
     lines += ["", "Pre-registered rule (context/phase5_pilot_prereg.md): continue only if mean ΔH(T-real_kpred) >= +1.0",
               "on a dataset with ΔH > 0 on all 3 draws. Not met on either dataset, so ZeroDiff training stopped."]
     (P / "tables" / "phase5_zerodiff_pilot.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # 9. Phase 6: same generator on ZeroDiff's fine-tuned ce_ce features (frozen settings, 5 seeds x 3 draws)
+    rows, rows_seed = [], []
+    for ds, d in DS.items():
+        for feat, tag in (("res101", ""), ("ce_ce", "_ft")):
+            t = json.load(open(R / f"phase4_table2_{d}{tag}.json", encoding="utf-8"))
+            for key, m in t["methods"].items():
+                dh = m.get("dH_vs_T-noise", {}).get("mean")
+                ci = m.get("dH_ci95_classes") or [None, None]
+                rows.append([ds, feat, m["config"]["trunk"],
+                             *(round(m[k]["mean"], 2) for k in ("U", "S", "H", "ZSL")), round(m["H"]["std"], 2),
+                             None if dh is None else round(dh, 2),
+                             None if ci[0] is None else round(ci[0], 2), None if ci[1] is None else round(ci[1], 2),
+                             m.get("n_seeds_better"), m.get("wilcoxon_greater_p"), m.get("wilcoxon_two_sided_p")])
+                if tag:
+                    for k, h in zip(t["seeds"], m["H"]["per_seed"]):
+                        rows_seed.append([ds, m["config"]["trunk"], k, round(h, 3)])
+    write_csv(P / "data" / "strong_features_test.csv",
+              ["dataset", "features", "method", "U", "S", "H", "ZSL", "H_std_over_seeds", "dH_vs_T-noise",
+               "dH_ci95_lo_classes", "dH_ci95_hi_classes", "seeds_better", "wilcoxon_p_one_sided",
+               "wilcoxon_p_two_sided"], rows)
+    write_csv(P / "data" / "per_seed_H_test_ft.csv", ["dataset", "method", "seed", "H"], rows_seed)
 
     print(f"paper_pack built at {P}")
     for sub in ("figures", "tables", "data", "data/raw", "context"):

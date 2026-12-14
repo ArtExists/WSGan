@@ -1,8 +1,9 @@
-# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4 + Phase 5 ZeroDiff pilot, 2026-12-14)
+# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4 + Phase 5 ZeroDiff pilot + Phase 6 strong features, 2026-12-14)
 
 This folder is everything needed to write the paper from the results we have so far. Read this file
 first; it points to every table, figure and data file. Phase 5 (ZeroDiff) is a pre-registered pilot with a
-negative result (Section 4b). SUN is **not** in here.
+negative result (Section 4b). Phase 6 reruns our generator on fine-tuned features (Section 4c).
+SUN is **not** in here.
 
 ## 0. Rules for whoever writes from this pack
 
@@ -228,12 +229,63 @@ schedule: a feasibility check, not a main-table result. Report in the appendix, 
 - Cost measured on a Kaggle T4: full 300 + 300-epoch training is about 8 GPU-hours per seed on CUB and 16 on
   AWA2 (`results/logs/log_phase5_*_timing.txt` in the repo).
 
+## 4c. Phase 6: our generator on fine-tuned (strong) features (pre-registered, test)
+
+Source: `context/phase6_strong_features_plan.md` (frozen before any run), `context/phase6_strong_features.md`,
+`tables/phase4_table2_{cub,awa2}_ft.md`, `data/strong_features_test.csv`, `data/per_seed_H_test_ft.csv`.
+
+- **Question:** does the warm start still help when the same generator works on stronger features? This answers
+  the objection "it only helps a weak model".
+- **One change:** the visual features are ZeroDiff's `ce_ce.mat` (ResNet-101 fine-tuned on trainval images only).
+  Every other setting is frozen from the res101 validation runs. There was no re-tuning, because validation is
+  leaked by the trainval fine-tuning. E-cls split times were recomputed (model-free, seen classes only).
+- **Design:** 5 seeds × 3 draws, with the same statistics as Table 2.
+
+| Dataset | Features | T-noise H | T-real H | ΔH | Seeds better | ΔH 95% CI (classes) |
+|---|---|---|---|---|---|---|
+| CUB | res101 | 40.39 | 42.09 | +1.71 | 5/5 | [-0.50, +3.98] |
+| CUB | ce_ce | 53.95 | 56.96 | +3.01 | 5/5 | [-0.34, +6.51] |
+| AWA2 | res101 | 40.22 | 43.41 | +3.19 | 5/5 | [+1.25, +5.66] |
+| AWA2 | ce_ce | 25.79 | 34.49 | +8.70 | 5/5 | [+5.33, +12.35] |
+
+Wilcoxon p is 0.031 one-sided and 0.062 two-sided in every row (5/5 seeds).
+
+**Reading under the pre-registered rule.** The rule says "the gain survives strong features" if the primary
+CI excludes 0.
+- **CUB: not met.** The base model is much stronger here (H 53.95 vs 40.39), and ΔH is positive on every seed
+  and larger than with res101. The CI still includes 0, so report this as a limitation. Phrase it as "the gain
+  persists in direction and size, not significant at class level", never as "survives".
+- **AWA2: met, but only with its caveat.** The base model collapsed under the frozen settings: H fell from
+  40.22 to 25.79, as U fell from 26.40 to 15.06 while S rose to 90.60. The +8.70 is mostly the warm start
+  repairing a badly configured baseline. It is **not** evidence about a strong base model, and must not be
+  presented as such.
+
+**Secondary results (vs T-noise):**
+
+| Method | CUB ΔH (CI) | AWA2 ΔH (CI) |
+|---|---|---|
+| T-gauss | +3.87 [+1.04, +7.01] | +10.23 [+6.52, +13.81] |
+| T-real-sim | +3.07 [-0.27, +6.45] | +9.62 [+7.08, +12.41] |
+| α-mix | -0.51 [-1.36, +0.39], 1/5 seeds | +0.62 [-3.84, +5.41], 1/5 seeds |
+
+- On CUB, T-gauss is the only CI that excludes 0, but it is a secondary comparison. With res101 it was -0.45
+  on CUB, so the ordering of trunk variants is not stable across features.
+- The train-time α-mix gives nothing on these features. The sampling-time warm start does.
+
+**Caveats:**
+- The features are fine-tuned on trainval images. The test is inductive (no test images, no unseen classes),
+  which is the same assumption as ZeroDiff's.
+- Our attributes are not ZeroDiff's: CUB uses 312-d attributes, not 1024-d text embeddings. These H values are
+  not comparable with ZeroDiff's published numbers.
+
 ## 5. Limitations and negatives (must appear in the paper)
 
 1. **Weak base generator.** Our T-noise H (~40) is far below recent published GZSL methods (Section 8).
    The contribution is a controlled study of one change, not a SOTA result. On ZeroDiff (strong, one-step)
    the warm start did not help in a pre-registered pilot (Section 4b), so the gain is shown only for our
-   multi-step generator.
+   multi-step generator. On fine-tuned features (Section 4c) our base model reaches H 53.95 on CUB, and the
+   gain there is +3.01 on 5/5 seeds, but its class-level CI includes 0. On AWA2 the frozen settings broke the
+   base model (H 25.79), so the AWA2 gain on those features says nothing about strong base models.
 2. **Modest statistics.** 5 seeds → two-sided p cannot go below 0.062. CUB class-level CI includes 0.
 3. **H3 fails as stated; H2 only partly holds** (late, narrow optimum; late simultaneous splits).
 4. **Mechanism shown at group level only** (per-class ρ not significant).
@@ -260,6 +312,7 @@ schedule: a feasibility check, not a main-table result. Report in the appendix, 
 | `Fig5_H4_leakage_diversity_{CUB,AWA2}.png` | Fig 5 | Test: sibling capture, ancestor capture and diversity vs handover log-SNR; 5 seeds, shaded = std. |
 | `Fig6_leakage_vs_gain_per_class.png` | Fig 5b / App. | Per-class sibling capture at the frozen handover vs gain, coloured by ancestor level. |
 | `App_train_loss_{CUB,AWA2}_val.png` | App. | Denoiser training loss curves (validation models). |
+| `App_H4_ft_features_{CUB,AWA2}.png` | App. | H4 curves on the fine-tuned features (Phase 6). |
 
 ## 7. Tables (`tables/`)
 
@@ -269,6 +322,7 @@ schedule: a feasibility check, not a main-table result. Report in the appendix, 
 - `phase4_h3.md` — H3 by depth (T-real and T-gauss). `phase4_h3h4.md` — capture by depth vs gain.
 - `phase4_compute.md` — NFE and wall-clock (appendix).
 - `phase5_zerodiff_pilot.md` — Phase 5 pilot (appendix): ZeroDiff with and without the warm start.
+- `phase4_table2_{cub,awa2}_ft.md` — Phase 6: all methods on fine-tuned features (Section 4c).
 - Missing for Table 2: split-time estimator (E-cls vs E-com) on test.
 
 ## 8. Related work and positioning (VERIFY EVERY ITEM before citing)
@@ -303,8 +357,8 @@ Warm-Start Diffusion (arXiv 2507.09212).
 
 ## 10. File index
 
-- `figures/` — 13 PNGs (Section 6).
-- `tables/` — 9 markdown tables (Section 7).
+- `figures/` — 15 PNGs (Section 6).
+- `tables/` — 11 markdown tables (Section 7).
 - `data/main_results_test.csv` — all test rows with statistics.
 - `data/per_seed_H_test.csv` — H per seed and method.
 - `data/per_class_gain_depth_leakage_test.csv` — per unseen class: name, ancestor level, gains, captures.
@@ -313,9 +367,11 @@ Warm-Start Diffusion (arXiv 2507.09212).
 - `data/split_times_by_node.csv` — E-cls (and validation E-com) split time for every tree node.
 - `data/alpha_mix_validation_curve.csv` — α-mix tuning curves.
 - `data/zerodiff_pilot_test.csv` — Phase 5 pilot, every draw and method (final and best classifier epoch).
+- `data/strong_features_test.csv` — Phase 6: res101 vs ce_ce rows, all methods, with statistics.
+- `data/per_seed_H_test_ft.csv` — Phase 6 H per seed and method.
 - `data/results.csv` — the full experiment log (every run, git commit, config hash).
 - `data/raw/` — the original JSON outputs (per seed, per class, per draw).
-- `context/` — PLAN.md, phase gate reports, Phase 5 pre-registration, outcome and ZeroDiff notes,
+- `context/` — PLAN.md, phase gate reports, Phase 5 and Phase 6 pre-registrations and outcomes, ZeroDiff notes,
   data-version note, frozen configs, class trees + provenance.
 
 Code: github.com/ArtExists/WSGan, branch `phase3`. Rebuild this pack: `python scripts/make_paper_pack.py`.
