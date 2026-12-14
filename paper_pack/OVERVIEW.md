@@ -1,7 +1,8 @@
-# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4, 2026-12-14)
+# Paper pack: "Seen Trunk, Unseen Branch" (results through Phase 4 + Phase 5 ZeroDiff pilot, 2026-12-14)
 
 This folder is everything needed to write the paper from the results we have so far. Read this file
-first; it points to every table, figure and data file. ZeroDiff (Phase 5) and SUN are **not** in here yet.
+first; it points to every table, figure and data file. Phase 5 (ZeroDiff) is a pre-registered pilot with a
+negative result (Section 4b). SUN is **not** in here.
 
 ## 0. Rules for whoever writes from this pack
 
@@ -186,11 +187,53 @@ each N (max over other settings, seed 0): **T-real** beats T-noise at every w �
 tried, on both datasets. T-gauss does not always: it is below T-noise at CUB N = 100 (38.34 vs 38.86),
 AWA2 w = 2 (29.65 vs 29.66) and AWA2 N = 3000 (46.29 vs 47.06).
 
+## 4b. Phase 5: warm start on ZeroDiff (pre-registered pilot, negative result)
+
+Files: `tables/phase5_zerodiff_pilot.md`, `data/zerodiff_pilot_test.csv`, `data/raw/zerodiff_*_pilot_seed0.json`,
+`context/phase5_pilot_prereg.md` (written and committed before the runs), `context/phase5_pilot.md` (outcome),
+`context/phase5_zerodiff_notes.md` (integration notes).
+
+**Setup.** Official ZeroDiff code (github.com/FouriYe/ZeroDiff_ICLR25, commit f34750d) with its official
+hyper-parameters and the authors' fine-tuned features, trained 30 + 30 epochs (DRG then DFG), final-epoch
+checkpoints, training seed 0. ZeroDiff samples in one step from the last of its 4 noise levels. From the
+same trained model we generate unseen features with ZeroDiff's default start (T-noise, x_4 ~ N(0, I)) and
+with our warm start (x_k = sqrt(abar_k) x_rel + sqrt(1 - abar_k) eps, x_rel a seen feature under the deepest
+seen ancestor, k predicted by E-cls on trainval features). 3 paired draws (same noise and classifier seed for
+every method). Classifier: ZeroDiff's own GZSL softmax classifier; primary H at its final epoch.
+
+**Result (test H, mean of 3 draws).** CUB: T-noise 78.88, T-real_kpred 78.84, ΔH −0.04 (per draw −0.08,
+−0.09, +0.05). AWA2: T-noise 65.87, T-real_kpred 66.12, ΔH +0.25 (per draw +0.14, +0.19, +0.41). Fixed levels:
+CUB k4 −0.00, k3 −0.02; AWA2 k4 −0.02, k3 +0.16. The pre-registered rule (continue only if ΔH >= +1.0 with
+all 3 draws positive) was not met, so full-length ZeroDiff training was not run.
+
+**Predicted handover levels.** CUB: k = 2 for 29 unseen classes, 3 for 14, 4 for 7. AWA2: k = 3 for 6, 2 for 4.
+At k = 2 the warm start keeps sqrt(abar) = 0.28 of the seen relative, so the generator's input clearly
+differed from noise, yet H barely moved.
+
+**How to write it.** A scope limit, not a failure of the main result: the warm start helps a 1000-step
+denoiser sampled with 50 DDIM steps (Section 3), but not a one-step, strongly conditioned generator
+(ZeroDiff conditions on class semantics and a contrastive representation). Our explanation, that ZeroDiff's
+output depends little on its noisy input, is a **hypothesis, not tested**. One training seed and a short
+schedule: a feasibility check, not a main-table result. Report in the appendix, with the pre-registration.
+
+**Side observations (do not over-claim).**
+- After only 30 + 30 epochs ZeroDiff reaches final-epoch H 78.88 on CUB (published 81.6, selected on test).
+- On AWA2 the final-epoch H (65.87) is far below the best classifier epoch (76.26, mean of 3 draws): ZeroDiff's
+  AWA2 numbers depend strongly on picking the classifier epoch on test.
+- The released code did not run as published: four crash bugs (a class attribute read from the wrong
+  object, a variable used before assignment, a checkpoint key mismatch, NumPy `.copy()` on torch tensors),
+  plus a folder name clash with the `datasets` package. Its own evaluation (about 20 classifiers per
+  evaluation) grew host RAM past 32 GB on Kaggle. All fixes are in `scripts/zerodiff/patch_zerodiff.py` and
+  leave training unchanged. State these neutrally; do not speculate on how the published numbers were made.
+- Cost measured on a Kaggle T4: full 300 + 300-epoch training is about 8 GPU-hours per seed on CUB and 16 on
+  AWA2 (`results/logs/log_phase5_*_timing.txt` in the repo).
+
 ## 5. Limitations and negatives (must appear in the paper)
 
 1. **Weak base generator.** Our T-noise H (~40) is far below recent published GZSL methods (Section 8).
-   The contribution is a controlled study of one change, not a SOTA result. ZeroDiff integration is
-   pending.
+   The contribution is a controlled study of one change, not a SOTA result. On ZeroDiff (strong, one-step)
+   the warm start did not help in a pre-registered pilot (Section 4b), so the gain is shown only for our
+   multi-step generator.
 2. **Modest statistics.** 5 seeds → two-sided p cannot go below 0.062. CUB class-level CI includes 0.
 3. **H3 fails as stated; H2 only partly holds** (late, narrow optimum; late simultaneous splits).
 4. **Mechanism shown at group level only** (per-class ρ not significant).
@@ -225,6 +268,7 @@ AWA2 w = 2 (29.65 vs 29.66) and AWA2 N = 3000 (46.29 vs 47.06).
 - `phase4_val_ablation.md` — Table 2 validation part: guidance w and N.
 - `phase4_h3.md` — H3 by depth (T-real and T-gauss). `phase4_h3h4.md` — capture by depth vs gain.
 - `phase4_compute.md` — NFE and wall-clock (appendix).
+- `phase5_zerodiff_pilot.md` — Phase 5 pilot (appendix): ZeroDiff with and without the warm start.
 - Missing for Table 2: split-time estimator (E-cls vs E-com) on test.
 
 ## 8. Related work and positioning (VERIFY EVERY ITEM before citing)
@@ -252,15 +296,15 @@ Warm-Start Diffusion (arXiv 2507.09212).
 
 ## 9. Still to come
 
-- **ZeroDiff integration** (Phase 5): replace ZeroDiff's v_T ~ N(0, I) with our trunk at t_h → a second,
-  strong-generator result. Will add rows to Tables 1–2.
+- ZeroDiff: closed by the pilot (Section 4b). Not planned unless the authors' trained models become
+  available (their README mentions released models but gives no link).
 - SUN (only if a verified scene hierarchy is found).
 - Optional: 10 seeds for H1 (two-sided p < 0.05 becomes possible); E-cls vs E-com on test; Fig 1 schematic.
 
 ## 10. File index
 
 - `figures/` — 13 PNGs (Section 6).
-- `tables/` — 8 markdown tables (Section 7).
+- `tables/` — 9 markdown tables (Section 7).
 - `data/main_results_test.csv` — all test rows with statistics.
 - `data/per_seed_H_test.csv` — H per seed and method.
 - `data/per_class_gain_depth_leakage_test.csv` — per unseen class: name, ancestor level, gains, captures.
@@ -268,8 +312,10 @@ Warm-Start Diffusion (arXiv 2507.09212).
 - `data/validation_sweep_all_settings.csv` — every validation setting (trunk, w, N, s, absolute t).
 - `data/split_times_by_node.csv` — E-cls (and validation E-com) split time for every tree node.
 - `data/alpha_mix_validation_curve.csv` — α-mix tuning curves.
+- `data/zerodiff_pilot_test.csv` — Phase 5 pilot, every draw and method (final and best classifier epoch).
 - `data/results.csv` — the full experiment log (every run, git commit, config hash).
 - `data/raw/` — the original JSON outputs (per seed, per class, per draw).
-- `context/` — PLAN.md, phase gate reports, data-version note, frozen configs, class trees + provenance.
+- `context/` — PLAN.md, phase gate reports, Phase 5 pre-registration, outcome and ZeroDiff notes,
+  data-version note, frozen configs, class trees + provenance.
 
 Code: github.com/ArtExists/WSGan, branch `phase3`. Rebuild this pack: `python scripts/make_paper_pack.py`.

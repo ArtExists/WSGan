@@ -36,7 +36,8 @@ FIGURES = {
 }
 TABLES = ["phase3_h1_cub.md", "phase3_h1_awa2.md", "phase4_table2_cub.md", "phase4_table2_awa2.md",
           "phase4_h3.md", "phase4_h3h4.md", "phase4_val_ablation.md", "phase4_compute.md"]
-CONTEXT = ["phase1_fixes.md", "phase3_gate.md", "phase4_gate.md", "DATA_VERSIONS.md"]
+CONTEXT = ["phase1_fixes.md", "phase3_gate.md", "phase4_gate.md", "DATA_VERSIONS.md",
+           "phase5_pilot_prereg.md", "phase5_pilot.md", "phase5_zerodiff_notes.md"]
 
 
 def write_csv(path: Path, header: list, rows: list) -> None:
@@ -72,7 +73,7 @@ def main() -> None:
     shutil.copy2(R / "results.csv", P / "data" / "results.csv")
     for pat in ("test_*_seed*.json", "test4_*_seed*.json", "phase4_h4_*_seed*.json", "sweep_*_val_*.json",
                 "split_times_*.json", "phase4_alpha_*_val.json", "phase3_h1_*.json", "phase4_table2_*.json",
-                "phase4_h3.json", "phase4_h3h4.json", "phase4_compute.json"):
+                "phase4_h3.json", "phase4_h3h4.json", "phase4_compute.json", "zerodiff_*_pilot_seed*.json"):
         for f in R.glob(pat):
             shutil.copy2(f, P / "data" / "raw" / f.name)
     for f in (ROOT / "trees").glob("*"):
@@ -184,6 +185,31 @@ def main() -> None:
         for al, h in a["val_H_by_alpha"].items():
             rows.append([ds, float(al), round(h * 100, 2), a["alpha"]])
     write_csv(P / "data" / "alpha_mix_validation_curve.csv", ["dataset", "alpha", "val_H", "alpha_chosen"], rows)
+
+    # 8. Phase 5: ZeroDiff pilot (warm start on ZeroDiff, 30 + 30 epochs, seed 0, 3 paired draws)
+    rows, summ = [], {}
+    for ds, d in DS.items():
+        z = json.load(open(R / f"zerodiff_{d}_pilot_seed0.json", encoding="utf-8"))
+        for dr in z["draws"]:
+            base = dr["methods"]["T-noise"]["final"]["H"]
+            for m, v in dr["methods"].items():
+                f, b = v["final"], v["best"]
+                rows.append([ds, dr["draw"], m, round(f["U"], 2), round(f["S"], 2), round(f["H"], 2),
+                             round(f["H"] - base, 2), round(b["H"], 2)])
+                summ.setdefault((ds, m), []).append((f["H"], f["H"] - base, b["H"]))
+    write_csv(P / "data" / "zerodiff_pilot_test.csv",
+              ["dataset", "draw", "method", "U_final", "S_final", "H_final", "dH_vs_T-noise_final",
+               "H_best_classifier_epoch"], rows)
+    lines = ["# Phase 5 pilot: warm start on ZeroDiff (test, H %, seed 0, 30 + 30 epochs, mean of 3 paired draws)",
+             "", "| Dataset | Method | H (final epoch) | ΔH vs T-noise | ΔH per draw | H (best classifier epoch) |",
+             "|---|---|---|---|---|---|"]
+    for (ds, m), v in summ.items():
+        n = len(v)
+        lines.append(f"| {ds} | {m} | {sum(x[0] for x in v) / n:.2f} | {sum(x[1] for x in v) / n:+.2f} | "
+                     f"{', '.join(f'{x[1]:+.2f}' for x in v)} | {sum(x[2] for x in v) / n:.2f} |")
+    lines += ["", "Pre-registered rule (context/phase5_pilot_prereg.md): continue only if mean ΔH(T-real_kpred) >= +1.0",
+              "on a dataset with ΔH > 0 on all 3 draws. Not met on either dataset, so ZeroDiff training stopped."]
+    (P / "tables" / "phase5_zerodiff_pilot.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"paper_pack built at {P}")
     for sub in ("figures", "tables", "data", "data/raw", "context"):
